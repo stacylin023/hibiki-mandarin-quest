@@ -123,7 +123,6 @@ button{touch-action:manipulation}
 .sws{display:flex;flex-wrap:wrap;gap:8px}
 .paint .slots{margin:0}.paint .slots button{width:auto;height:auto;border-radius:99px;padding:6px 12px;border:2px solid var(--line)}
 .paint .slots button[aria-pressed=true]{outline:0}
-#plate{font:inherit;font-weight:900;font-size:18px;text-transform:uppercase;width:180px;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 @media(max-width:430px){.top>div{gap:6px;padding:6px 10px}.top b{font-size:14px}.top .face,.top .face svg{width:38px;height:38px}.pill{padding:5px 8px;font-size:14px}.mute{width:40px;height:40px}}
 
 /* food */
@@ -324,8 +323,6 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .copt{padding:6px}.copt .cpic{border-radius:11px}.opy{display:block;font-size:14px;font-weight:700;color:var(--muted);font-family:var(--font)}
 .no-py .opy,.all-zh .opy{display:none}
 .huge .cpic{width:min(300px,80vw);margin:0 auto}
-.ownsay{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:8px 12px;cursor:pointer}
-.paint .ownsay{width:100%;height:auto;border-radius:14px;border-width:2px;padding:8px 12px;font-weight:700}.ownsay b{display:block;font-size:19px}
 .cred{font-size:13px;color:var(--muted);margin-top:12px;text-align:left}.cred summary{cursor:pointer;font-weight:800;padding:8px 0}.cred ul{margin:0;padding-left:18px}.cred a,.hint a{color:var(--blue)}
 
 /* dream cars, one for each year */
