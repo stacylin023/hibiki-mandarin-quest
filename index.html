@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibiki and Friends' Mandarin Quest | Learn Traditional Chinese for Kids</title>
+<meta name="description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free Traditional Chinese games, sentences, dialogues and worksheets for primary school kids.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hibiki and Friends' Mandarin Quest">
+<meta property="og:title" content="Hibiki and Friends' Mandarin Quest">
+<meta property="og:description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free Traditional Chinese games, sentences, dialogues and worksheets for primary school kids.">
+<!-- If you move to your own domain, change this address here and in sitemap.xml and robots.txt -->
+<link rel="canonical" href="https://stacylin023.github.io/hibiki-mandarin-quest/">
+<meta property="og:url" content="https://stacylin023.github.io/hibiki-mandarin-quest/">
+<meta property="og:image" content="https://stacylin023.github.io/hibiki-mandarin-quest/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
+<link rel="stylesheet" href="pets.css">
+<link rel="stylesheet" href="learn.css">
+
+<style>
+:root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
+--font:"Nunito","Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;--zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1814;--surface:#2a231d;--surface2:#382d24;--ink:#f6ece1;--muted:#c4b3a2;--line:#4d4034;--red:#ef6a5f;--red-ink:#1d1814;--gold:#f5c556;--green:#4cc28c;--blue:#7fb0ec}}
+:root[data-theme="dark"]{--bg:#1d1814;--surface:#2a231d;--surface2:#382d24;--ink:#f6ece1;--muted:#c4b3a2;--line:#4d4034;--red:#ef6a5f;--red-ink:#1d1814;--gold:#f5c556;--green:#4cc28c;--blue:#7fb0ec}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;overflow-x:hidden}
+.zh{font-family:var(--zh)}
+.chip{font:inherit;font-weight:800;font-size:15px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+</style>
+</head>
+<body>
+<header>
+<div style="max-width:960px;margin:0 auto;padding:28px 16px 8px">
+<p style="margin:0 0 6px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--red)">Traditional Mandarin · Prep to Year 6</p>
+<h1 style="margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15">Hibiki and Friends' <span style="display:block;font-size:.7em">Mandarin Quest <span class="zh" style="color:var(--red);white-space:nowrap">中文大冒險</span></span></h1>
+<p style="margin:10px 0 18px;color:var(--muted);max-width:620px">Pick a pet buddy, learn new words, build sentences, have a chat and race your friends. Every bit of XP levels your buddy up and unlocks clothes, bikes and cars. Made for primary students in NSW, VIC and QLD, starting from the very basics.</p>
+<div id="petPanel"></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px">
+<div id="lvlBadge" title="Level" style="width:58px;height:58px;border-radius:50%;background:var(--gold);color:#2b2118;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none">1</div>
+<div style="flex:1;min-width:190px">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800"><span id="rank"><span class="zh">小腳印</span> Little Paw</span><span id="xpText" style="color:var(--muted);font-weight:700">0 / 100 XP</span></div>
+<div style="height:14px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:6px"><div id="xpBar" style="height:100%;width:4%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .5s"></div></div>
+<div id="badges" style="margin-top:8px;font-size:14px;color:var(--muted)">Badges: none yet. Get 10 right in a topic to earn one.</div>
+</div>
+</div>
+<p style="margin:18px 0 8px;font-weight:800">Choose your year</p>
+<div id="bands" style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="chip" data-band="p2" aria-pressed="true">Prep – Year 2</button>
+<button class="chip" data-band="34" aria-pressed="false">Years 3 – 4</button>
+<button class="chip" data-band="56" aria-pressed="false">Years 5 – 6</button>
+<button class="chip" data-band="all" aria-pressed="false">All topics</button>
+</div>
+<nav style="display:flex;gap:18px;margin-top:18px;font-weight:800;flex-wrap:wrap"><a href="#units" style="color:var(--blue)">Topics</a><a href="#sent" style="color:var(--blue)">Sentences</a><a href="#talks" style="color:var(--blue)">Dialogues</a><a href="#play" style="color:var(--blue)">Mini games</a><a href="#fest" style="color:var(--blue)">Traditional games</a><a href="#sheets" style="color:var(--blue)">Worksheets</a><a href="#about" style="color:var(--blue)">For grown-ups</a></nav>
+</div>
+</header>
+
+<style>
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.h2{font-size:26px;margin:34px 0 4px}
+.lead{margin:0 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.unit{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:opacity .2s}
+.unit.off{opacity:.45}
+.unit h3{margin:0;font-size:20px}
+.band{margin:2px 0 10px;font-size:13px;font-weight:800;color:var(--muted)}
+.words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.words li{background:var(--surface2);border-radius:12px;padding:6px 9px;cursor:pointer;display:flex;flex-direction:column;line-height:1.25}
+.words li:hover{outline:2px solid var(--gold)}
+.words b{font-family:var(--zh);font-size:22px;font-weight:700}
+.words i{font-style:normal;font-size:13px;color:var(--red);font-weight:800}
+.words span{font-size:13px;color:var(--muted)}
+</style>
+<section id="units">
+<div class="wrap">
+<h2 class="h2">Topics <span class="zh">主題</span></h2>
+<p class="lead">Tap any word to hear it. Topics for your year are highlighted.</p>
+<div class="grid">
+
+<article class="unit" data-unit="greet" data-band="p2" data-zh="問候" data-en="Greetings">
+<h3><span class="zh">問候</span> Greetings</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="你好" data-py="nǐ hǎo" data-en="hello" data-pic="😊"><b>你好</b><i>nǐ hǎo</i><span>😊 hello</span></li>
+<li data-zh="再見" data-py="zàijiàn" data-en="goodbye" data-pic="👋"><b>再見</b><i>zàijiàn</i><span>👋 goodbye</span></li>
+<li data-zh="謝謝" data-py="xièxie" data-en="thank you" data-pic="🙏"><b>謝謝</b><i>xièxie</i><span>🙏 thank you</span></li>
+<li data-zh="老師好" data-py="lǎoshī hǎo" data-en="hello, teacher" data-pic="🧑‍🏫"><b>老師好</b><i>lǎoshī hǎo</i><span>🧑‍🏫 hello, teacher</span></li>
+<li data-zh="早安" data-py="zǎo'ān" data-en="good morning" data-pic="🌅"><b>早安</b><i>zǎo'ān</i><span>🌅 good morning</span></li>
+<li data-zh="對不起" data-py="duìbuqǐ" data-en="sorry" data-pic="😔"><b>對不起</b><i>duìbuqǐ</i><span>😔 sorry</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="num" data-band="p2" data-zh="數字" data-en="Numbers">
+<h3><span class="zh">數字</span> Numbers 1–10</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="一" data-py="yī" data-en="one" data-pic="1️⃣"><b>一</b><i>yī</i><span>1 one</span></li>
+<li data-zh="二" data-py="èr" data-en="two" data-pic="2️⃣"><b>二</b><i>èr</i><span>2 two</span></li>
+<li data-zh="三" data-py="sān" data-en="three" data-pic="3️⃣"><b>三</b><i>sān</i><span>3 three</span></li>
+<li data-zh="四" data-py="sì" data-en="four" data-pic="4️⃣"><b>四</b><i>sì</i><span>4 four</span></li>
+<li data-zh="五" data-py="wǔ" data-en="five" data-pic="5️⃣"><b>五</b><i>wǔ</i><span>5 five</span></li>
+<li data-zh="六" data-py="liù" data-en="six" data-pic="6️⃣"><b>六</b><i>liù</i><span>6 six</span></li>
+<li data-zh="七" data-py="qī" data-en="seven" data-pic="7️⃣"><b>七</b><i>qī</i><span>7 seven</span></li>
+<li data-zh="八" data-py="bā" data-en="eight" data-pic="8️⃣"><b>八</b><i>bā</i><span>8 eight</span></li>
+<li data-zh="九" data-py="jiǔ" data-en="nine" data-pic="9️⃣"><b>九</b><i>jiǔ</i><span>9 nine</span></li>
+<li data-zh="十" data-py="shí" data-en="ten" data-pic="🔟"><b>十</b><i>shí</i><span>10 ten</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="colour" data-band="p2" data-zh="顏色" data-en="Colours">
+<h3><span class="zh">顏色</span> Colours</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="紅色" data-py="hóngsè" data-en="red" data-pic="🔴"><b>紅色</b><i>hóngsè</i><span>🔴 red</span></li>
+<li data-zh="藍色" data-py="lánsè" data-en="blue" data-pic="🔵"><b>藍色</b><i>lánsè</i><span>🔵 blue</span></li>
+<li data-zh="黃色" data-py="huángsè" data-en="yellow" data-pic="🟡"><b>黃色</b><i>huángsè</i><span>🟡 yellow</span></li>
+<li data-zh="綠色" data-py="lǜsè" data-en="green" data-pic="🟢"><b>綠色</b><i>lǜsè</i><span>🟢 green</span></li>
+<li data-zh="白色" data-py="báisè" data-en="white" data-pic="⚪"><b>白色</b><i>báisè</i><span>⚪ white</span></li>
+<li data-zh="黑色" data-py="hēisè" data-en="black" data-pic="⚫"><b>黑色</b><i>hēisè</i><span>⚫ black</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="animal" data-band="p2" data-zh="動物" data-en="Animals">
+<h3><span class="zh">動物</span> Animals</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="狗" data-py="gǒu" data-en="dog" data-pic="🐶"><b>狗</b><i>gǒu</i><span>🐶 dog</span></li>
+<li data-zh="貓" data-py="māo" data-en="cat" data-pic="🐱"><b>貓</b><i>māo</i><span>🐱 cat</span></li>
+<li data-zh="魚" data-py="yú" data-en="fish" data-pic="🐟"><b>魚</b><i>yú</i><span>🐟 fish</span></li>
+<li data-zh="鳥" data-py="niǎo" data-en="bird" data-pic="🐦"><b>鳥</b><i>niǎo</i><span>🐦 bird</span></li>
+<li data-zh="馬" data-py="mǎ" data-en="horse" data-pic="🐴"><b>馬</b><i>mǎ</i><span>🐴 horse</span></li>
+<li data-zh="袋鼠" data-py="dàishǔ" data-en="kangaroo" data-pic="🦘"><b>袋鼠</b><i>dàishǔ</i><span>🦘 kangaroo</span></li>
+<li data-zh="無尾熊" data-py="wúwěixióng" data-en="koala" data-pic="🐨"><b>無尾熊</b><i>wúwěixióng</i><span>🐨 koala</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="family" data-band="34" data-zh="家人" data-en="Family">
+<h3><span class="zh">家人</span> Family</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="爸爸" data-py="bàba" data-en="dad" data-pic="👨"><b>爸爸</b><i>bàba</i><span>👨 dad</span></li>
+<li data-zh="媽媽" data-py="māma" data-en="mum" data-pic="👩"><b>媽媽</b><i>māma</i><span>👩 mum</span></li>
+<li data-zh="哥哥" data-py="gēge" data-en="older brother" data-pic="👦"><b>哥哥</b><i>gēge</i><span>👦 older brother</span></li>
+<li data-zh="姐姐" data-py="jiějie" data-en="older sister" data-pic="👧"><b>姐姐</b><i>jiějie</i><span>👧 older sister</span></li>
+<li data-zh="弟弟" data-py="dìdi" data-en="younger brother" data-pic="🧒"><b>弟弟</b><i>dìdi</i><span>🧒 younger brother</span></li>
+<li data-zh="妹妹" data-py="mèimei" data-en="younger sister" data-pic="👶"><b>妹妹</b><i>mèimei</i><span>👶 younger sister</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="food" data-band="34" data-zh="食物" data-en="Food and drink">
+<h3><span class="zh">食物</span> Food and drink</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="米飯" data-py="mǐfàn" data-en="rice" data-pic="🍚"><b>米飯</b><i>mǐfàn</i><span>🍚 rice</span></li>
+<li data-zh="麵" data-py="miàn" data-en="noodles" data-pic="🍜"><b>麵</b><i>miàn</i><span>🍜 noodles</span></li>
+<li data-zh="水果" data-py="shuǐguǒ" data-en="fruit" data-pic="🍇"><b>水果</b><i>shuǐguǒ</i><span>🍇 fruit</span></li>
+<li data-zh="蘋果" data-py="píngguǒ" data-en="apple" data-pic="🍎"><b>蘋果</b><i>píngguǒ</i><span>🍎 apple</span></li>
+<li data-zh="牛奶" data-py="niúnǎi" data-en="milk" data-pic="🥛"><b>牛奶</b><i>niúnǎi</i><span>🥛 milk</span></li>
+<li data-zh="水" data-py="shuǐ" data-en="water" data-pic="💧"><b>水</b><i>shuǐ</i><span>💧 water</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="school" data-band="56" data-zh="學校" data-en="At school">
+<h3><span class="zh">學校</span> At school</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="學校" data-py="xuéxiào" data-en="school" data-pic="🏫"><b>學校</b><i>xuéxiào</i><span>🏫 school</span></li>
+<li data-zh="書" data-py="shū" data-en="book" data-pic="📖"><b>書</b><i>shū</i><span>📖 book</span></li>
+<li data-zh="筆" data-py="bǐ" data-en="pen" data-pic="✏️"><b>筆</b><i>bǐ</i><span>✏️ pen</span></li>
+<li data-zh="同學" data-py="tóngxué" data-en="classmate" data-pic="🧑‍🤝‍🧑"><b>同學</b><i>tóngxué</i><span>🧑‍🤝‍🧑 classmate</span></li>
+<li data-zh="上課" data-py="shàngkè" data-en="class starts" data-pic="🔔"><b>上課</b><i>shàngkè</i><span>🔔 class starts</span></li>
+<li data-zh="功課" data-py="gōngkè" data-en="homework" data-pic="📝"><b>功課</b><i>gōngkè</i><span>📝 homework</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="talk" data-band="56" data-zh="說句子" data-en="Simple sentences">
+<h3><span class="zh">說句子</span> Simple sentences</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="我叫小明" data-py="wǒ jiào Xiǎomíng" data-en="my name is Xiaoming" data-pic="🙋"><b>我叫小明</b><i>wǒ jiào Xiǎomíng</i><span>🙋 my name is Xiaoming</span></li>
+<li data-zh="你叫什麼名字" data-py="nǐ jiào shénme míngzi" data-en="what's your name?" data-pic="❓"><b>你叫什麼名字</b><i>nǐ jiào shénme míngzi</i><span>❓ what's your name?</span></li>
+<li data-zh="我是澳洲人" data-py="wǒ shì Àozhōu rén" data-en="I am Australian" data-pic="🇦🇺"><b>我是澳洲人</b><i>wǒ shì Àozhōu rén</i><span>🇦🇺 I am Australian</span></li>
+<li data-zh="我喜歡狗" data-py="wǒ xǐhuan gǒu" data-en="I like dogs" data-pic="❤️"><b>我喜歡狗</b><i>wǒ xǐhuan gǒu</i><span>❤️ I like dogs</span></li>
+<li data-zh="今天很熱" data-py="jīntiān hěn rè" data-en="it's very hot today" data-pic="☀️"><b>今天很熱</b><i>jīntiān hěn rè</i><span>☀️ it's very hot today</span></li>
+<li data-zh="下雨了" data-py="xià yǔ le" data-en="it's raining" data-pic="🌧️"><b>下雨了</b><i>xià yǔ le</i><span>🌧️ it's raining</span></li>
+</ul>
+</article>
+
+</div>
+</div>
+</section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.bar label{font-weight:800}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:18px 14px;min-height:340px;text-align:center}
+.hint{margin:0 0 6px;color:var(--muted);font-size:14px;font-weight:700}
+.big{display:block;font-family:var(--zh);font-size:clamp(58px,17vw,104px);line-height:1.15;margin:6px 0}
+.big2{font-size:34px;font-weight:800;color:var(--red);margin:10px 0}
+.huge{font-size:72px;line-height:1.1;margin:6px 0}
+.en{font-size:20px;font-weight:800;margin:4px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:14px auto 0}
+.opt{font:inherit;font-size:20px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;font-weight:800;word-break:break-word}
+.opt.zhopt{font-family:var(--zh);font-size:28px}
+.opt.good{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{background:#c0332a;border-color:#c0332a;color:#fff;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.btn{font:inherit;font-weight:800;font-size:16px;padding:10px 16px;border-radius:14px;border:2px solid var(--red);background:var(--red);color:var(--red-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.flash{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(100%,340px);min-height:200px;margin:8px auto 0;border-radius:24px;border:3px solid var(--gold);background:var(--surface2);color:var(--ink);cursor:pointer;padding:14px}
+.flash .py{font-size:28px;font-weight:900;color:var(--red)}
+.flash .pic{font-size:54px}
+.flash .small{font-family:var(--zh);font-size:30px}
+.fb{min-height:28px;font-weight:800;margin:12px 0 0}
+.stars{font-size:32px;margin:0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:460px;margin:10px auto 0}
+@media (max-width:420px){.mem{grid-template-columns:repeat(3,1fr)}}
+.mcard{font:inherit;aspect-ratio:1;border-radius:14px;border:2px solid var(--line);cursor:pointer;background:repeating-linear-gradient(45deg,var(--gold) 0 8px,var(--red) 8px 16px);color:var(--ink);font-size:30px;padding:2px;overflow:hidden}
+.mcard.z{font-family:var(--zh);font-size:22px;font-weight:700}
+.mcard span{visibility:hidden}
+.mcard.up{background:var(--surface2)}
+.mcard.up span{visibility:visible}
+.mcard.done{background:var(--green);border-color:var(--green);color:#fff}
+.badge{display:inline-block;background:var(--surface2);border-radius:99px;padding:2px 8px;margin:2px 2px 0 0;color:var(--ink);font-weight:700}
+</style>
+<section id="sent">
+<div class="wrap">
+<h2 class="h2">Sentence patterns <span class="zh">句型</span></h2>
+<p class="lead">See how a sentence fits together, swap the words, then build your own.</p>
+<div class="pick" id="patPick"></div>
+<div class="panel" id="patBox"></div>
+</div>
+</section>
+
+<section id="talks">
+<div class="wrap">
+<h2 class="h2">Dialogues <span class="zh">對話</span></h2>
+<p class="lead">Have a chat with your pet buddy. Listen, then choose what to say back.</p>
+<div class="pick" id="talkPick"></div>
+<div><label class="tog"><input type="checkbox" id="tPy" checked> Show pinyin</label><label class="tog"><input type="checkbox" id="tEn" checked> Show English</label></div>
+<div class="panel" id="talkBox"></div>
+</div>
+</section>
+
+<section id="play">
+<div class="wrap">
+<h2 class="h2">Mini games <span class="zh">遊戲</span></h2>
+<p class="lead">Every right answer earns XP. Fill your bar to reach the next level.</p>
+<div class="bar"><label for="gameUnit">Topic</label><select id="gameUnit"><option>Greetings 問候</option></select></div>
+<div class="tabs" id="tabs">
+<button class="chip tab" data-game="cards" aria-pressed="true">🃏 Flashcards</button>
+<button class="chip tab" data-game="pic" aria-pressed="false">🖼️ Picture quiz</button>
+<button class="chip tab" data-game="listen" aria-pressed="false">👂 Listen and pick</button>
+<button class="chip tab" data-game="tone" aria-pressed="false">🎵 Tone detective</button>
+<button class="chip tab" data-game="memory" aria-pressed="false">🧠 Memory match</button>
+</div>
+<div id="cheer" class="cheer"></div>
+<div id="stage" class="stage">
+<p class="hint">Card 1 of 6 · tap the card to flip</p>
+<div class="flash"><span class="big">你好</span></div>
+<p class="fb">nǐ hǎo · hello</p>
+</div>
+</div>
+</section>
+
+<style>
+.sheet{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:18px 16px}
+.sheet h3{margin:0 0 6px}
+.sheet h4{margin:20px 0 8px;font-size:18px}
+.lines{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-weight:700}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.srow .n{font-weight:800;color:var(--muted);width:24px}
+.szh{font-family:var(--zh);font-size:26px;min-width:84px}
+.radios{display:flex;flex-wrap:wrap;gap:12px}
+.radios label{font-weight:700;cursor:pointer}
+.mark{font-weight:900;font-size:20px}
+.mark.ok{color:var(--green)}
+.mark.no{color:var(--bad,var(--red))}
+.trace{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tbox{width:62px;height:62px;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--zh);font-size:44px;color:var(--ink);background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+.tbox.faint{color:var(--line)}
+</style>
+<section id="fest">
+<div class="wrap">
+<h2 class="h2">Traditional games <span class="zh">傳統遊戲</span></h2>
+<p class="lead">Festival and night market favourites. Compete with the other pets using the words you know.</p>
+<div class="pick" id="festPick"></div>
+<div class="bar" id="festUnitBox"><label for="festUnit">Words</label><select id="festUnit"></select></div>
+<div class="cheer"></div>
+<div class="stage" id="festStage"></div>
+</div>
+</section>
+
+<section id="sheets">
+<div class="wrap">
+<h2 class="h2">Worksheets <span class="zh">練習單</span></h2>
+<p class="lead">Make a worksheet, fill it in here and check it for XP, or print it for the classroom.</p>
+<div class="bar"><label for="sheetUnit">Topic</label><select id="sheetUnit"><option>Greetings 問候</option></select><button class="btn" id="newSheet">New worksheet</button><button class="btn ghost" id="printSheet">🖨️ Print</button></div>
+<div id="sheet" class="sheet"><p class="hint">Pick a topic and press New worksheet.</p></div>
+</div>
+</section>
+
+<style>
+#about .card{background:var(--surface2);border-radius:18px;padding:16px;margin:0 0 40px}
+#about ul{margin:6px 0 0;padding-left:20px}
+#about li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;transition:transform .25s;z-index:9;max-width:calc(100% - 32px);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#toast.big{font-size:18px;background:var(--red);color:var(--red-ink);border-radius:22px;width:max-content}
+@media print{header,#units,#play,#about,#toast,.noprint,#sheets .bar,#sheets .lead{display:none!important}body{background:#fff;color:#000}.sheet{border:none;padding:0}.tbox.faint{color:#ccc}}
+</style>
+<section id="about">
+<div class="wrap">
+<h2 class="h2">For parents and teachers</h2>
+<div class="card">
+<ul>
+<li>Topics follow the everyday themes taught in primary Chinese programs across NSW, VIC and QLD: greetings, numbers, colours, animals, family, food, school and simple sentences. I grouped them into Prep–2, Years 3–4 and Years 5–6 myself, and they aren't matched to specific syllabus outcomes yet.</li>
+<li>All characters are Traditional (繁體字) with Hanyu Pinyin. Words follow Taiwan usage, such as 無尾熊 for koala and 澳洲 for Australia.</li>
+<li>Sound uses one gentle female Taiwan Mandarin voice where there is one: Google's in Chrome, or the device's own in other browsers. Some devices have no Chinese voice installed.</li>
+<li>XP, levels, badges, pets and outfits are saved in this browser only.</li>
+<li>XP goes to whichever pet is chosen at the time, so each pet has its own level. Outfits and rides unlock by total XP and are shared by all four. Every item says its Chinese name when tapped.</li>
+</ul>
+<p style="margin:14px 0 0"><button class="btn ghost" id="petAll" aria-pressed="false">Preview every item</button></p>
+</div>
+</div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="pets.js"></script>
+<script src="learn.js"></script>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var UNITS=$$('.unit').map(function(u){return{id:u.dataset.unit,band:u.dataset.band,zh:u.dataset.zh,en:u.dataset.en,el:u,words:$$('li',u).map(function(li){return{zh:li.dataset.zh,py:li.dataset.py,en:li.dataset.en,pic:li.dataset.pic}})}});
+var byId={};UNITS.forEach(function(u){byId[u.id]=u});
+var KEY='mandarin-quest-v1',S={xp:0,seen:{},right:{},badges:{},band:'p2'};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)S[k]=saved[k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+var RANKS=[[0,'小腳印','Little Paw'],[100,'好奇寶寶','Curious Cub'],[250,'小幫手','Little Helper'],[450,'冒險家','Explorer'],[700,'中文高手','Mandarin Pro'],[1000,'中文大師','Mandarin Master'],[1500,'超級明星','Superstar']];
+function rankOf(xp){var i=0;for(var j=0;j<RANKS.length;j++)if(xp>=RANKS[j][0])i=j;return i}
+function render(){var i=rankOf(S.xp),r=RANKS[i],next=RANKS[i+1];
+$('#lvlBadge').textContent=i+1;
+$('#rank').innerHTML='<span class="zh">'+r[1]+'</span> '+r[2];
+if(next){$('#xpText').textContent=S.xp+' / '+next[0]+' XP';$('#xpBar').style.width=Math.max(4,(S.xp-r[0])/(next[0]-r[0])*100)+'%'}
+else{$('#xpText').textContent=S.xp+' XP · top level!';$('#xpBar').style.width='100%'}
+var b=Object.keys(S.badges).filter(function(id){return byId[id]}).map(function(id){var u=byId[id];return '<span class="badge">🏅 <span class="zh">'+u.zh+'</span> '+u.en+'</span>'});
+$('#badges').innerHTML=b.length?'Badges: '+b.join(' '):'Badges: none yet. Get 10 right in a topic to earn one.'}
+var toastT;
+function toast(msg,big){var t=$('#toast');t.innerHTML=msg;t.className='show'+(big?' big':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},big?2800:1300)}
+function addXP(n,why){var before=rankOf(S.xp),was=S.xp;S.xp+=n;var news=Pets.gain(n,was,S.xp);save();render();var after=rankOf(S.xp);
+if(after>before)toast('🎉 Level up! You are now <span class="zh">'+RANKS[after][1]+'</span> '+RANKS[after][2]+(news?'<br>'+news:''),true);else if(news)toast(news,true);else toast('+'+n+' XP'+(why?' · '+why:''))}
+function correct(id){S.right[id]=(S.right[id]||0)+1;if(S.right[id]>=10&&!S.badges[id]){S.badges[id]=1;save();render();toast('🏅 New badge: '+byId[id].en+'!',true)}else save()}
+
+var voice=null,hasTTS='speechSynthesis' in window;
+// Browsers don't say whether a voice is female, so known voice names are used. Order: female Taiwan, female Mandarin, unknown, male.
+var SOFT=/mei-?jia|美佳|hsiao|曉|hanhan|yating|ting-?ting|婷婷|xiao(xiao|yi|chen|han|meng|mo|qiu|rui|shuang|yan|you|zhen)|晓|huihui|yaoyao|yu-?shu|li-?li|語舒|语舒|google|female/i,OKAY=/flo\b|sandy|shelley|grandma/i,MALE=/eddy|reed|rocko|grandpa|li-?mu|李牧|yun|zhiwei|kangkang|雲|云|(^|[^e])male/i;
+function voiceScore(v){var n=v.name,tw=/TW|Hant/i.test(v.lang);return (SOFT.test(n)?40:OKAY.test(n)?20:MALE.test(n)?0:10)+(tw?15:0)+(/google/i.test(n)?5:/premium|enhanced|natural|siri/i.test(n)?3:0)}
+function pickVoice(){var vs=speechSynthesis.getVoices().filter(function(v){return /^(zh|cmn)/i.test(v.lang)&&!/HK|MO|yue/i.test(v.lang)}).sort(function(a,b){return voiceScore(b)-voiceScore(a)});
+voice=vs[0]||null}
+function isMale(v){return MALE.test(v.name)&&!SOFT.test(v.name)}
+if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){if(!hasTTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'zh-TW';if(voice)u.voice=voice;u.rate=.75;u.pitch=voice&&isMale(voice)?1.4:1.05;speechSynthesis.speak(u)}catch(e){}}
+
+var TONES={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
+function toneVariants(py){for(var i=0;i<py.length;i++){var ch=py[i].toLowerCase();for(var v in TONES){if(TONES[v].indexOf(ch)>-1){var up=py[i]!==ch;return TONES[v].split('').map(function(m){return py.slice(0,i)+(up?m.toUpperCase():m)+py.slice(i+1)})}}}return [py]}
+
+$$('.words li').forEach(function(li){li.title='Tap to hear';li.onclick=function(){speak(li.dataset.zh)}});
+
+var game='cards';
+function unit(){return byId[$('#gameUnit').value]||UNITS[0]}
+function startGame(){$$('#tabs .tab').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.game===game?'true':'false')});
+({cards:cards,pic:function(){quiz('pic')},listen:function(){quiz('listen')},tone:function(){quiz('tone')},memory:memory})[game]()}
+
+function cards(){var u=unit(),i=0,flipped=false,st=$('#stage');
+function draw(){var w=u.words[i];
+st.innerHTML='<p class="hint">Card '+(i+1)+' of '+u.words.length+' · tap the card to flip</p><button class="flash" id="flash">'+(flipped?'<span class="pic">'+w.pic+'</span><span class="small">'+w.zh+'</span><span class="py">'+w.py+'</span><span class="en">'+w.en+'</span>':'<span class="big">'+w.zh+'</span>')+'</button><div class="row"><button class="btn ghost" id="prev">◀ Back</button><button class="btn" id="hear">🔊 Hear it</button><button class="btn ghost" id="next">Next ▶</button></div>';
+$('#flash').onclick=function(){flipped=!flipped;if(flipped){speak(w.zh);var key=u.id+':'+w.zh;if(!S.seen[key]){S.seen[key]=1;addXP(2,'new word')}}draw()};
+$('#hear').onclick=function(){speak(w.zh)};
+$('#prev').onclick=function(){i=(i-1+u.words.length)%u.words.length;flipped=false;draw()};
+$('#next').onclick=function(){i=(i+1)%u.words.length;flipped=false;draw()}}
+draw()}
+
+function quiz(kind){var u=unit(),st=$('#stage'),order=shuffle(u.words.slice()).slice(0,5),q=0,score=0,hearts=3;
+function ask(){if(q>=order.length)return done();
+var w=order[q],opts,prompt,cls='opt zhopt';
+if(kind==='tone'){opts=shuffle(toneVariants(w.py));cls='opt';prompt='<span class="big">'+w.zh+'</span><p class="en">'+w.pic+' '+w.en+'</p><p class="hint">Which pinyin has the right tone?</p>'}
+else{var others=shuffle(u.words.filter(function(x){return x!==w})).slice(0,3);opts=shuffle([w].concat(others)).map(function(x){return x.zh});
+if(kind==='pic')prompt='<div class="huge">'+w.pic+'</div><p class="en">'+w.en+'</p><p class="hint">Find the Chinese word</p>';
+else prompt=(hasTTS?'<div class="row"><button class="btn" id="again">🔊 Play again</button></div>':'<p class="big2">'+w.py+'</p>')+'<p class="hint">'+(hasTTS?'Listen, then pick the word you heard':'Sound is off on this device, so read the pinyin instead')+'</p>'}
+var answer=kind==='tone'?w.py:w.zh;
+st.innerHTML='<div id="hearts">'+Pets.hearts(hearts)+'</div><p class="hint">Question '+(q+1)+' of '+order.length+' · score '+score+'</p>'+prompt+'<div class="opts">'+opts.map(function(o){return '<button class="'+cls+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div><p id="fb" class="fb" aria-live="polite"></p>';
+if(kind==='listen'){speak(w.zh);var a=$('#again');if(a)a.onclick=function(){speak(w.zh)}}
+var locked=false,missed=false,live=$('#fb');
+$$('.opt',st).forEach(function(b){b.onclick=function(){if(locked)return;locked=true;var ok=b.dataset.v===answer;
+if(!ok){missed=true;hearts--;$('#hearts').innerHTML=Pets.hearts(hearts);if(hearts){b.classList.add('bad');b.disabled=true;Pets.cheer('no');$('#fb').textContent='Not that one. You have '+hearts+(hearts===1?' heart':' hearts')+' left. Try again!';if(kind==='listen')speak(w.zh);locked=false;return}}
+$$('.opt',st).forEach(function(x){if(x.dataset.v===answer)x.classList.add('good')});
+if(ok){if(!missed)score++;addXP(missed?5:10);correct(u.id);Pets.cheer('yes');$('#fb').innerHTML='✅ Great! <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
+else{b.classList.add('bad');Pets.cheer('out');$('#fb').innerHTML='Out of hearts! It was <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
+speak(w.zh);setTimeout(function(){if(!st.contains(live))return;q++;if(hearts)ask();else done()},ok?1400:2600)}})}
+function done(){var perfect=score===order.length;
+st.innerHTML='<div class="podium'+(score>=4?' hop':'')+'">'+Pets.mini(null,false,hearts?'happy':'')+'</div><h3>'+(hearts?'':'Out of hearts this time. ')+'You got '+score+' out of '+order.length+' on the first try</h3><p class="stars">'+(score>=5?'⭐⭐⭐':score>=3?'⭐⭐':score>=1?'⭐':'Keep trying!')+'</p>'+(perfect?'<p>Perfect round! +15 bonus XP</p>':'')+'<div class="row"><button class="btn" id="re">Play again</button></div>';
+if(perfect)addXP(15,'perfect round');$('#re').onclick=function(){quiz(kind)}}
+ask()}
+
+function memory(){var u=unit(),st=$('#stage'),ws=shuffle(u.words.slice()).slice(0,6),deck=[];
+ws.forEach(function(w,i){deck.push({k:i,t:w.zh,z:1});deck.push({k:i,t:w.pic})});shuffle(deck);
+var open=[],found=0,moves=0,busy=false;
+st.innerHTML='<p class="hint">Match each Chinese word with its picture</p><div class="mem">'+deck.map(function(c,i){return '<button class="mcard'+(c.z?' z':'')+'" data-i="'+i+'" aria-label="Card '+(i+1)+'"><span>'+c.t+'</span></button>'}).join('')+'</div><p id="fb" class="fb"></p>';
+$$('.mcard',st).forEach(function(b){b.onclick=function(){if(busy||b.classList.contains('up'))return;var c=deck[b.dataset.i];b.classList.add('up');if(c.z)speak(c.t);open.push(b);
+if(open.length===2){moves++;var a=deck[open[0].dataset.i],d=deck[open[1].dataset.i];
+if(a.k===d.k){open.forEach(function(x){x.classList.add('done')});open=[];found++;Pets.cheer('yes');
+if(found===ws.length){addXP(28,'board cleared');$('#fb').innerHTML='🎉 All matched in '+moves+' tries! <button class="btn" id="re">Play again</button>';$('#re').onclick=memory}else addXP(3,'match')}
+else{busy=true;setTimeout(function(){open.forEach(function(x){x.classList.remove('up')});open=[];busy=false},900)}}}})}
+
+var sheetChecked=false;
+function makeSheet(){var u=byId[$('#sheetUnit').value]||UNITS[0],ws=shuffle(u.words.slice()),el=$('#sheet');sheetChecked=false;
+var meanings=shuffle(u.words.map(function(w){return w.en}));
+var A=ws.map(function(w,i){return '<div class="srow"><span class="n">'+(i+1)+'.</span><span class="szh">'+w.zh+'</span><select data-a="'+w.en+'" aria-label="Meaning of '+w.zh+'"><option value="">choose…</option>'+meanings.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select><span class="mark"></span></div>'}).join('');
+var B=ws.slice(0,4).map(function(w,i){var vs=shuffle(toneVariants(w.py)).slice(0,3);if(vs.indexOf(w.py)<0)vs[0]=w.py;shuffle(vs);
+return '<div class="srow" data-b="'+i+'" data-a="'+w.py+'"><span class="n">'+(i+1)+'.</span><span class="szh">'+w.zh+'</span><span class="radios">'+vs.map(function(v){return '<label><input type="radio" name="b'+i+'" value="'+v+'"> '+v+'</label>'}).join('')+'</span><span class="mark"></span></div>'}).join('');
+var C=ws.slice(0,4).map(function(w){var chars=Array.from(w.zh).filter(function(c){return /[\u4e00-\u9fff]/.test(c)}).slice(0,2);
+return '<div><span class="hint">'+w.py+' · '+w.en+'</span><div class="trace">'+chars.map(function(c){return [0,1,2,3].map(function(k){return '<span class="tbox'+(k===1||k===2?' faint':'')+'">'+(k<3?c:'')+'</span>'}).join('')}).join('<span style="width:10px"></span>')+'</div></div>'}).join('');
+el.innerHTML='<h3>'+u.en+' <span class="zh">'+u.zh+'</span> worksheet</h3><div class="lines"><span>Name ____________</span><span>Class ______</span><span>Date ______</span></div><h4>A. Match the meaning</h4>'+A+'<h4>B. Pick the right pinyin</h4>'+B+'<h4>C. Trace, then write it yourself</h4>'+C+'<div class="row noprint"><button class="btn" id="checkSheet">Check my answers</button></div><p id="sheetFb" class="fb noprint" aria-live="polite"></p>';
+$('#checkSheet').onclick=checkSheet}
+function checkSheet(){var el=$('#sheet'),right=0,total=0;
+$$('select',el).forEach(function(s){total++;var ok=s.value===s.dataset.a,m=s.parentNode.querySelector('.mark');m.textContent=s.value?(ok?'✓':'✗'):'?';m.className='mark '+(ok?'ok':'no');if(ok)right++});
+$$('.srow[data-b]',el).forEach(function(r){total++;var c=r.querySelector('input:checked'),ok=c&&c.value===r.dataset.a,m=r.querySelector('.mark');m.textContent=c?(ok?'✓':'✗'):'?';m.className='mark '+(ok?'ok':'no');if(ok)right++});
+var msg='You got '+right+' out of '+total+'.'+(right===total?' Amazing work! 🌟':' Fix the ✗ ones and check again.');
+if(!sheetChecked&&right>0){sheetChecked=true;addXP(right*3,'worksheet');msg+=' +'+(right*3)+' XP'}
+$('#sheetFb').textContent=msg}
+
+function fill(sel){sel.innerHTML=UNITS.map(function(u){return '<option value="'+u.id+'">'+u.en+' '+u.zh+'</option>'}).join('')}
+function setBand(b){if(b!=='all'&&!UNITS.some(function(u){return u.band===b}))b='p2';S.band=b;save();
+$$('#bands .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.band===b?'true':'false')});
+UNITS.forEach(function(u){u.el.classList.toggle('off',b!=='all'&&u.band!==b)});
+var first=UNITS.filter(function(u){return b==='all'||u.band===b})[0]||UNITS[0];$('#gameUnit').value=first.id;$('#sheetUnit').value=first.id;startGame();makeSheet();Learn.band(b)}
+
+fill($('#gameUnit'));fill($('#sheetUnit'));render();
+$$('#bands .chip').forEach(function(c){c.onclick=function(){setBand(c.dataset.band)}});
+$$('#tabs .tab').forEach(function(t){t.onclick=function(){game=t.dataset.game;startGame()}});
+$('#gameUnit').onchange=startGame;$('#sheetUnit').onchange=makeSheet;
+$('#newSheet').onclick=makeSheet;$('#printSheet').onclick=function(){window.print()};
+Pets.start({S:S,save:save,speak:speak});
+Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
+setBand(S.band||'p2');
+})();
+</script>
+</body>
+</html>
