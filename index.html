@@ -570,8 +570,10 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <script src="app.js"></script>
 <script src="path.js"></script>
 <script src="speak.js"></script>
+<script src="map.js"></script>
 <script src="culture.js"></script>
 <script src="food.js"></script>
+<script src="guide.js"></script>
 
 <script>
 (function(){
@@ -694,7 +696,7 @@ Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuff
 setBand(S.band||'p2');
 App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 var KIT={S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS};
-Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);
+Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);TMap.start(KIT);Guide.start(KIT);
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>

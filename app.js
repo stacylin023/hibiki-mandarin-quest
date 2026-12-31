@@ -39,7 +39,7 @@ function sfx(k){beep(SFX[k],k==='no'||k==='out'?'sawtooth':'triangle',k==='no'||
 /* ---------- hooks into the pets ---------- */
 var cheer0=Pets.cheer,gain0=Pets.gain;
 Pets.cheer=function(k){if(SFX[k])sfx(k);cheer0(k)};
-Pets.gain=function(n,a,b){var m=gain0(n,a,b),w=week(),t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(bar,0);if(note){m=(m?m+' · ':'')+note;note=''}
+Pets.gain=function(n,a,b){var m=gain0(n,a,b),ar=window.TMap?TMap.arrive(Pets.learner(a),Pets.learner(b)):'',w=week();if(ar)m=(m?m+' · ':'')+ar;var t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(function(){bar();if(window.TMap)TMap.card()},0);if(note){m=(m?m+' · ':'')+note;note=''}
  if(t1>t0){Pets.pay([30,60,100][t1-1]);sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
 /* ---------- game levels: win rounds to level up a game and earn coins ---------- */
 var WIN={'speed challenge':['speed',25,'Speed challenge'],'dragon boat':['boat',30,'Dragon boat race'],'scissors, rock, paper':['rps',20,'Scissors, rock, paper'],'ring toss':['ring',17,'Ring toss'],shuttlecock:['kick',12,'Shuttlecock kick'],'lantern riddles':['lamp',16,'Lantern riddles'],review:['review',20,'Daily review'],'board cleared':['memory',0,'Memory match'],speaking:['talk',16,'Everyday speaking'],stall:['serve',19,'Night market stall'],ordering:['order',18,'Order food'],sentences:['sent',10,'Sentence building'],dialogue:['dial',10,'Dialogues']};

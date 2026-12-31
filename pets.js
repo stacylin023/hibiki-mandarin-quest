@@ -348,7 +348,7 @@ window.Pets={
   css();theme();
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petScene'))petTap()});
   $('#petPanel').innerHTML='<div class="pp"><div class="scene"><div id="petScene"></div><div class="petinfo" id="petInfo"></div></div><div class="closet"><h3>Choose your buddy <span class="zh">選寵物</span></h3><div class="picker" id="petPick"></div><h3>Dress up <span class="zh">打扮</span></h3><div class="slots" id="petSlots"></div><div class="items" id="petItems"></div><div class="paint" id="petPaint"></div><p class="say" id="petSay" aria-live="polite">Tap something to hear its name and put it on. Tap again to take it off.</p></div></div>';
-  var t=$('#petAll');if(t)t.onclick=function(){all=!all;t.setAttribute('aria-pressed',all);t.textContent=all?'Lock items again':'Preview every item';redraw()};
+  var t=$('#petAll');if(t)t.onclick=function(){all=!all;t.setAttribute('aria-pressed',all);t.textContent=all?'Lock items again':'Preview every item';redraw();if(window.TMap)TMap.draw()};
   redraw()},
  gain:function(n,before,after){var id=S.buddy,a=level(S.pxp[id]);S.pxp[id]=(S.pxp[id]||0)+n;var b=level(S.pxp[id]);
   var l0=learner(before),l1=learner(after),got=ITEMS.filter(function(i){return S.keep.indexOf(i.id)<0&&(i.pl?i.pl>a&&i.pl<=b:i.lv>l0&&i.lv<=l1)}),m=[];
@@ -356,6 +356,6 @@ window.Pets={
   if(b>a)m.push('🐾 '+PETS[id].name+' is now level '+b);
   var cash=100*(l1-l0)+50*(b-a);if(cash){pay(cash);m.push('🪙 +'+cash+' coins')}
   drawPet();drawPicker();if(got.length)drawItems();return m.join(' · ')},
- cheer:cheer,mini:mini,hearts:hearts,xpFor:xpFor,pay:pay
+ cheer:cheer,mini:mini,hearts:hearts,xpFor:xpFor,pay:pay,learner:learner,all:function(){return all},name:function(){return PETS[S.buddy].name}
 };
 })();
