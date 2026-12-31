@@ -91,7 +91,7 @@ function swap(){var m=make(pat,sel);
  $('#patHear').onclick=function(){Q.speak(m.zh)};
  all('#swap .chip').forEach(function(b){b.onclick=function(){sel[b.dataset.i]=+b.dataset.j;swap();Q.speak(make(pat,sel).zh);$('#swap [data-i="'+b.dataset.i+'"][data-j="'+b.dataset.j+'"]').focus()}})}
 function build(n,score,last){var P=pat,el=$('#build');
- if(n>=3){mark('pat',P.id);chips($('#patPick'),PATTERNS,P,'pat',openPat);put(el,'<p class="q">You built '+score+' of 3 on the first try! '+'⭐'.repeat(score)+'</p><div class="row"><button class="btn" id="bAgain">Build 3 more</button></div>');$('#bAgain').onclick=function(){build(0,0)};Q.addXP(5+score*5,'sentences');return}
+ if(n>=3){mark('pat',P.id);chips($('#patPick'),PATTERNS,P,'pat',openPat);put(el,'<p class="q">You built '+score+' of 3 on the first try! '+'⭐'.repeat(score)+'</p><div class="row"><button class="btn" id="bAgain">Build 3 more</button></div>');$('#bAgain').onclick=function(){build(0,0)};Levels.v=P.id;Q.addXP(5+score*5,'sentences');return}
  var s,m,g=0;do{s=slots(P).map(function(x){return Math.floor(Math.random()*x.o.length)});m=make(P,s)}while(m.zh===last&&g++<9);
  var sl=slots(P),k=sl.length-1,ex=sl[k].o[(s[k]+1)%sl[k].o.length]; // one extra tile that doesn't belong
  var T=sh(m.parts.map(function(x){return[x.zh,x.py]}).concat([[ex[0],ex[1]]])),use=[],tries=0;
@@ -121,7 +121,7 @@ function talkStep(i,score,quiet){var el=$('#talkBox'),t=talk,L=t.l,end=i>=L.leng
  else h+='<p class="hint" style="text-align:right">What do you say?</p><div class="replies">'+sh(L[i].y.map(function(r,j){return '<button class="opt" data-r="'+j+'">'+r[0]+'<small class="py">'+r[1]+'</small></button>'})).join('')+'</div>';
  put(el,h+'<p class="fb" id="tFb" aria-live="polite"></p>');
  all('.bub',el).forEach(function(b){b.onclick=function(){Q.speak(lineOf(+b.dataset.l)[0])}});
- if(end){Q.addXP(score*5+5,'dialogue');$('#tAgain').onclick=function(){openTalk(t)};$('#tPlay').onclick=function(){clearTimeout(playT);var n=0;(function go(){if(talk!==t||n>=L.length)return;var s=lineOf(n);all('.bub',el).forEach(function(b){b.style.outline=+b.dataset.l===n?'3px solid var(--gold)':''});Q.speak(s[0]);n++;playT=setTimeout(go,1300+s[0].length*330)})()};return}
+ if(end){Levels.v=t.id;Q.addXP(score*5+5,'dialogue');$('#tAgain').onclick=function(){openTalk(t)};$('#tPlay').onclick=function(){clearTimeout(playT);var n=0;(function go(){if(talk!==t||n>=L.length)return;var s=lineOf(n);all('.bub',el).forEach(function(b){b.style.outline=+b.dataset.l===n?'3px solid var(--gold)':''});Q.speak(s[0]);n++;playT=setTimeout(go,1300+s[0].length*330)})()};return}
  if(!quiet)Q.speak(lineOf(i-1)[0]);
  var miss=0,lock=false;all('.opt',el).forEach(function(b){b.onclick=function(){if(lock)return;var r=L[i].y[b.dataset.r];
   if(b.dataset.r==='0'){lock=true;b.classList.add('good');react('happy');Q.speak(r[0]);$('#tFb').textContent='Yes! "'+r[2]+'" Say it out loud too.';setTimeout(function(){if(talk===t&&el.contains(b))talkStep(i+1,score+(miss?0:1))},1500+r[0].length*200)}

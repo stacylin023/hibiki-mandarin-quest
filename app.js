@@ -40,15 +40,29 @@ function sfx(k){beep(SFX[k],k==='no'||k==='out'?'sawtooth':'triangle',k==='no'||
 /* ---------- hooks into the pets ---------- */
 var cheer0=Pets.cheer,gain0=Pets.gain;
 Pets.cheer=function(k){if(SFX[k])sfx(k);cheer0(k)};
-Pets.gain=function(n,a,b){var m=gain0(n,a,b),ar=window.TMap?TMap.arrive(Pets.learner(a),Pets.learner(b)):'',w=week();if(ar)m=(m?m+' · ':'')+ar;var dk=new Date().toDateString(),day=S.day!==dk&&n>=5?100:0;if(day)S.day=dk;Pets.pay(2*n+day);m=(m?m+' · ':'')+'🪙 +'+(2*n+day)+' coins'+(day?' · ☀️ First game today!':'');var t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(function(){bar();if(window.TMap)TMap.card();if(window.Path&&!$('header').hidden)Path.draw();if(window.Map3D&&!$('header').hidden)Map3D.update()},0);if(note){m=(m?m+' · ':'')+note;note=''}
- if(t1>t0){Pets.pay([30,60,100][t1-1]);sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
-/* ---------- game levels: win rounds to level up a game and earn coins ---------- */
+Pets.gain=function(n,a,b){var m=gain0(n,a,b),ar=window.TMap?TMap.arrive(Pets.learner(a),Pets.learner(b)):'',w=week();if(ar)m=(m?m+' · ':'')+ar;var t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(function(){bar();if(window.TMap)TMap.card();if(window.Path&&!$('header').hidden)Path.draw();if(window.Map3D&&!$('header').hidden)Map3D.update()},0);if(note){m=(m?m+' · ':'')+note;note=''}
+ if(t1>t0){sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
+/* ---------- game levels and stamps ----------
+   Every level (one game with one topic, or one difficulty) has a stamp. Clearing it the first time gives the stamp and its coins.
+   Playing it again is good practice and still gives XP, but never coins. COIN: what each stamp pays, by difficulty. */
+var COIN={cards:[30,45,60],pic:[50,75,100],listen:[50,75,100],read:[50,75,100],tone:[50,75,100],memory:[50,75,100],speed:[80,120,160],serve:[100,160,240],brand:[60,90,120],order:[120],boat:[60,80,100],rps:[60,80,100],ring:[60,80,100],kick:[60,80,100],lamp:[60,80,100],sent:[50,60,70],dial:[80,90,100],talk:[80,90,100]};
 var WIN={'speed challenge':['speed',25,'Speed challenge'],'dragon boat':['boat',30,'Dragon boat race'],'scissors, rock, paper':['rps',20,'Scissors, rock, paper'],'ring toss':['ring',17,'Ring toss'],shuttlecock:['kick',12,'Shuttlecock kick'],'lantern riddles':['lamp',16,'Lantern riddles'],review:['review',20,'Daily review'],'board cleared':['memory',0,'Memory match'],speaking:['talk',16,'Everyday speaking'],stall:['serve',19,'Night market stall'],ordering:['order',18,'Order food'],'car brands':['brand',26,'Car brands'],sentences:['sent',10,'Sentence building'],dialogue:['dial',10,'Dialogues']};
 var note='';
-window.Levels={of:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][0]:1},need:function(l){return 2+Math.floor(l/3)},won:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][1]:0},
+window.Levels={v:0,last:null,of:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][0]:1},need:function(l){return 2+Math.floor(l/3)},won:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][1]:0},
+ // which stamp a game is playing for right now, and how hard it is (0, 1, 2)
+ at:function(id){var B=[];Q.UNITS.forEach(function(u){if(B.indexOf(u.band)<0)B.push(u.band)});function hard(b){return Math.max(0,B.indexOf(b))}
+  if('cards pic listen read tone memory'.indexOf(id)>-1){var u=$('#gameUnit').value,x=Q.UNITS.filter(function(k){return k.id===u})[0];return[u,hard(x&&x.band)]}
+  if(id==='speed'||id==='serve'||id==='brand')return[this.v+(id==='speed'?'-'+S.band:''),this.v];if(id==='order')return['1',0];
+  if(id==='sent'||id==='dial')return[this.v,hard(S.band)];return[S.band,hard(S.band)]},
+ has:function(id,v){return !!(S.clear||{})[id+':'+v]},worth:function(id,h){var c=COIN[id]||[50];return c[Math.min(h,c.length-1)]},
+ stamps:function(id){return Object.keys(S.clear||{}).filter(function(k){return !id||k.indexOf(id+':')===0}).length+(id?0:Object.keys(S.stamps||{}).length)},
+ tag:function(id,v,h){return '<small class="lvtag" data-raw>'+(this.has(id,v)?'🏁 '+(Lang.zh?'有印章了':'Stamped'):'🪙 '+this.worth(id,h))+'</small>'},
+ clear:function(id,v,h){S.clear=S.clear||{};if(this.has(id,v)){this.last=this.last&&this.last.coins?this.last:{had:1};return 0}var c=this.worth(id,h);S.clear[id+':'+v]=1;Pets.pay(c);this.last={coins:c+(this.last&&this.last.coins||0)};note='🏁 🪙 +'+this.last.coins+' coins';return c},
  did:function(why,n,kind){if(!Q)return;var g=why==='perfect round'||why==='good round'?[kind,0,(GAMES.filter(function(x){return x[0]===kind})[0]||[])[3]]:WIN[why];
-  if(why&&why.indexOf('plan week')===0){Pets.pay(150);note='🪙 +150 coins'}if(!g||n<g[1])return;S.gl=S.gl||{};var r=S.gl[g[0]]||(S.gl[g[0]]=[1,0]);if(r[0]>=20)return;r[1]++;
-  if(r[1]>=this.need(r[0])){r[0]++;r[1]=0;var c=50+10*r[0];Pets.pay(c);note='🎮 '+g[2]+' level '+r[0]+' · 🪙 +'+c+' coins'}}};
+  if(why&&why.indexOf('plan week')===0){Pets.pay(150);note='🪙 +150 coins'}if(!g||n<g[1])return;
+  if(g[0]!=='review'&&g[0]!=='talk'){var a=this.at(g[0]);this.clear(g[0],a[0],a[1])}
+  S.gl=S.gl||{};var r=S.gl[g[0]]||(S.gl[g[0]]=[1,0]);if(r[0]>=20)return;r[1]++;
+  if(r[1]>=this.need(r[0])){r[0]++;r[1]=0;note=(note?note+' · ':'')+'🎮 '+g[2]+' level '+r[0]}}};
 function tier(x){return CERT.filter(function(c){return x>=c[0]}).length}
 function week(){var d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(!S)S={};if(!S.week||S.week.k!==k)S.week={k:k,xp:0};return S.week}
 
@@ -61,6 +75,7 @@ function exit(){stop();if(view!=='play'||from==='learn')return Trail.open('trail
 function doing(b){return view==='play'?game:b.closest('#speak')?'speak':b.closest('#sent')?'sent':b.closest('#talks')?'talk':'stamp'}
 function endings(){all(ENDS).forEach(function(b){var row=b.closest('.row')||b.parentNode;if(row.dataset.nav)return;row.dataset.nav=1;b.classList.add('ghost');
  var n=Path.next(doing(b)),h=document.createElement('div');h.className='endnav';h.innerHTML='<button class="btn cnext" data-e="n">Next ▶<small>'+(n?n.t:'See my path')+'</small></button>';
+ var id=doing(b),L=Levels.last,s=document.createElement('p');Levels.last=null;s.className='stampline'+(L&&L.coins?' new':'');s.setAttribute('data-raw','');if(id!=='stamp'){s.innerHTML=L&&L.coins?(Lang.zh?'🏁 得到印章！🪙 +'+L.coins:'🏁 Stamp earned! 🪙 +'+L.coins+' coins'):L?(Lang.zh?'🏁 你已經有這個印章了。去新的關卡才有金幣！':'🏁 You already have this stamp. New levels earn more coins!'):id==='review'?(Lang.zh?'複習讓你記得更久。':'Reviews keep your words fresh and earn XP.'):id==='speak'?(Lang.zh?'學完一組句子，就有印章和金幣。':'Learn a whole set of phrases to earn its stamp and coins.'):(Lang.zh?'還沒過關。再試一次，就有印章和金幣！':'Not cleared yet. Try again to earn the stamp and coins!');row.parentNode.insertBefore(s,row)}
  row.parentNode.insertBefore(h,row);var x=document.createElement('button');x.className='btn ghost';x.textContent='✕ Exit';x.onclick=exit;row.appendChild(x);
  h.firstChild.onclick=function(){stop();n?n.go():Trail.open('trail')};setTimeout(Path.claim,2600)})}
 window.Shell={exit:exit,play:function(id,unit){var f=view;if(location.hash!=='#play'){view='play';location.hash='play';}show('play');if(unit)$('#gameUnit').value=unit;play(id);if(f!=='play')from=f},go:function(v){location.hash=v;show(v)},id:function(){return run},stop:function(){return ++run}};
@@ -71,16 +86,17 @@ function show(v){if(!VIEWS[v])v='home';view=v;stop();
  window.scrollTo(0,0)}
 function stop(){run++;var b=$('#festPick [aria-pressed=true]');if(b)b.click()} // also resets any traditional game that is running
 function lobby(){game=null;from='play';['#gbar','#speed','#play','#fest'].forEach(function(s){$(s).hidden=true});$('#lobby').hidden=false;
- $('#lobbyGrid').innerHTML=GAMES.map(function(g,i){return '<button class="game'+(i?'':' hero')+'" data-g="'+g[0]+'" style="background:'+g[5]+'"><span aria-hidden="true">'+g[2]+'</span><b>'+g[3]+'</b><i>'+g[4]+'</i>'+(g[0]==='cards'?'':'<small class="glv">Level '+Levels.of(g[0])+' · '+'●'.repeat(Levels.won(g[0]))+'○'.repeat(Math.max(0,Levels.need(Levels.of(g[0]))-Levels.won(g[0])))+'</small>')+(i?'':'<em>60 seconds. Three hearts. Beat the other pets!</em><div class="crew">'+Object.keys(PET).map(function(p){return Pets.mini(p,true)}).join('')+'</div>')+'</button>'}).join('');
+ $('#lobbyGrid').innerHTML=GAMES.map(function(g,i){return '<button class="game'+(i?'':' hero')+'" data-g="'+g[0]+'" style="background:'+g[5]+'"><span aria-hidden="true">'+g[2]+'</span><b>'+g[3]+'</b><i>'+g[4]+'</i>'+(g[0]==='cards'?'':'<small class="glv">Level '+Levels.of(g[0])+' · '+'●'.repeat(Levels.won(g[0]))+'○'.repeat(Math.max(0,Levels.need(Levels.of(g[0]))-Levels.won(g[0])))+'</small>')+(g[0]==='review'?'':'<small class="glv" data-raw>🏁 '+Levels.stamps(g[0])+(Lang.zh?"":" stamped")+'</small>')+(i?'':'<em>60 seconds. Three hearts. Beat the other pets!</em><div class="crew">'+Object.keys(PET).map(function(p){return Pets.mini(p,true)}).join('')+'</div>')+'</button>'}).join('');
  all('.game').forEach(function(b){b.onclick=function(){play(b.dataset.g)}})}
 function play(id){var g=GAMES.filter(function(x){return x[0]===id})[0];game=id;run++;sfx('tick');$('#lobby').hidden=true;
  ['#speed','#play','#fest'].forEach(function(s){$(s).hidden=s!==g[1]});$('#gbar').hidden=false;$('#gname').innerHTML=g[2]+' '+g[3]+' <span class="zh">'+g[4]+'</span>';
  if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else if(id==='review')Path.review();else if(id==='serve')Food.serve();else if(id==='order')Food.order();else if(id==='brand')Cars.menu();else menu();
- window.scrollTo(0,0);$('#gback').focus({preventScroll:true})}
+ worth_();window.scrollTo(0,0);$('#gback').focus({preventScroll:true})}
+function worth_(){var e=$('#stampNow');if(!e||!game)return;var x=GAMES.filter(function(g){return g[0]===game})[0];if(!x||x[1]!=='#play'){e.innerHTML='';return}var a=Levels.at(game);e.innerHTML=Levels.tag(game,a[0],a[1])}
 
 /* ---------- speed challenge ---------- */
 function best(id){return (S.best&&S.best[id])||0}
-function menu(){run++;$('#speedStage').innerHTML='<p class="en">Answer as many as you can in 60 seconds!</p><p class="note" style="margin:0 auto;max-width:52ch">Five right in a row starts <b>double points</b>. A wrong answer costs a heart, then you can try again. The other pets are played by the computer.</p><div class="levels">'+LEVELS.map(function(l,i){return '<button class="level" data-i="'+i+'" style="background:'+l.col+'"><b><span class="zh">'+l.zh+'</span> '+l.en+'</b>'+l.how+(best(l.id)?' · Best: '+best(l.id):'')+'</button>'}).join('')+'</div>';
+function menu(){run++;$('#speedStage').innerHTML='<p class="en">Answer as many as you can in 60 seconds!</p><p class="note" style="margin:0 auto;max-width:52ch">Five right in a row starts <b>double points</b>. A wrong answer costs a heart, then you can try again. The other pets are played by the computer.</p><div class="levels">'+LEVELS.map(function(l,i){return '<button class="level" data-i="'+i+'" style="background:'+l.col+'"><b><span class="zh">'+l.zh+'</span> '+l.en+'</b>'+l.how+(best(l.id)?' · Best: '+best(l.id):'')+Levels.tag('speed',i+'-'+S.band,i)+'</button>'}).join('')+'</div>';
  all('.level').forEach(function(b){b.onclick=function(){count(LEVELS[b.dataset.i])}})}
 function count(L){var me=++run,n=3,st=$('#speedStage');(function t(){if(run!==me)return;if(!n){sfx('go');return race(L,me)}
  st.innerHTML='<div class="count" aria-live="assertive">'+['','一','二','三'][n]+'</div><p class="en">'+['','yī','èr','sān'][n]+'</p>';sfx('tick');n--;setTimeout(t,850)})()}
@@ -105,10 +121,10 @@ function race(L,me){var hard=1+.03*(Levels.of('speed')-1),st=$('#speedStage'),id
   var ord=[0,1,2,3].sort(function(a,b){return sc[b]-sc[a]||a-b}),pl=ord.indexOf(0),rec=sc[0]>best(L.id);S.best=S.best||{};if(rec)S.best[L.id]=sc[0];Q.save();sfx(pl?'yes':'win');
   st.innerHTML='<h3>'+(hp?'':'Out of hearts! ')+['🏆 You won!','🥈 Second place!','🥉 Third place!','Good try! Fourth place.'][pl]+'</h3><div class="podium3">'+[1,0,2].map(function(k){var i=ord[k],id=ids[i];return '<div>'+Pets.mini(id,i>0,k===0?'happy':'')+(i?PET[id][0]:'You')+'<p style="background:'+PET[id][1]+';height:'+[110,76,54][k]+'px">'+sc[i]+'</p></div>'}).join('')+'</div><p class="en">'+sc[0]+' points · '+ok+' right'+(rec&&sc[0]?' · New record!':'')+'</p>'+(miss.length?'<p class="hint">Practise these. Tap to hear:</p><div class="miss">'+miss.map(function(w){return '<button class="chip" data-z="'+w.zh+'"><span class="zh">'+w.zh+'</span> '+w.py+' · '+w.en+'</button>'}).join('')+'</div>':'')+'<div class="row"><button class="btn" id="sRe">Race again</button><button class="btn ghost" id="sLv">Change level</button></div>';
   all('.miss .chip').forEach(function(b){b.onclick=function(){Q.speak(b.dataset.z)}});$('#sRe').onclick=function(){count(L)};$('#sLv').onclick=menu;
-  if(ok)Q.addXP(Math.min(60,sc[0])+[15,8,5,3][pl],'speed challenge')}
+  Levels.v=LEVELS.indexOf(L);if(ok)Q.addXP(Math.min(60,sc[0])+[15,8,5,3][pl],'speed challenge')}
  draw();q()}
 
-window.App={bar:function(){bar()},start:function(q){Q=q;S=q.S;new MutationObserver(endings).observe(document.body,{childList:true,subtree:true});week();
+window.App={bar:function(){bar()},start:function(q){Q=q;S=q.S;$('#gameUnit').insertAdjacentHTML('afterend','<span id="stampNow"></span>');$('#gameUnit').addEventListener('change',function(){worth_()});new MutationObserver(endings).observe(document.body,{childList:true,subtree:true});week();
  var on=$('header nav');if(on)on.remove();
  document.body.insertAdjacentHTML('afterbegin','<div class="top"><div><span class="face" id="topFace"></span><b>Hibiki and Friends\'<br>Mandarin Quest</b><span class="pill" id="topXp" title="XP"></span><button class="pill coin" id="topCoin" title="Coins: open the special garage"></button><button class="mute" id="mute"></button></div></div><nav class="tabsbar" aria-label="Main">'+TABS.map(function(t){return '<a href="#'+t[0]+'" data-v="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+'</a>'}).join('')+'</nav>');
  $('#play').insertAdjacentHTML('beforebegin','<section id="lobby"><div class="wrap"><h2 class="h2">Choose a game <span class="zh">選遊戲</span></h2><p class="lead">Words come from the level you picked on Home.</p><div class="lobby" id="lobbyGrid"></div></div></section><div id="gbar"><div class="wrap gbar"><button class="btn ghost" id="gback">◀ All games</button><h2 id="gname"></h2></div></div><section id="speed"><div class="wrap"><div class="cheer"></div><div class="stage" id="speedStage"></div></div></section>');

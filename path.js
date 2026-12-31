@@ -34,17 +34,18 @@ function draw(){var el=$('#plan');if(!el)return;
  el.innerHTML=h;all('#plan .todo button').forEach(function(b){b.onclick=function(){week(p.w).k[b.dataset.i][3]()}});
  var d=$('#plan details');d.ontoggle=function(){S.map=d.open;Q.save()};review_()}
 /* ---------- dream cars: hard work reaches milestones, and each milestone wins a car the learner picked.
-   words = words learned, say = phrases spoken, xp = total XP, top = dearest car allowed (left out: any car) */
+   words = different words learned, say = different phrases learned, stamps = levels cleared, top = dearest car allowed (left out: any car).
+   Nothing here grows by repeating an easy level */
 var MILES=[
- {id:'m1',pic:'🔰',zh:'新手上路',en:'First drive',words:15,say:30,xp:300,top:1200},
- {id:'m2',pic:'🏙️',zh:'城市駕駛',en:'City driver',words:40,say:100,xp:1000,top:1800},
- {id:'m3',pic:'🌟',zh:'夢想車',en:'Dream car',words:80,say:250,xp:2500},
- {id:'m4',pic:'🏁',zh:'超級車手',en:'Super driver',words:130,say:500,xp:5000},
+ {id:'m1',pic:'🔰',zh:'新手上路',en:'First drive',words:15,say:8,stamps:6,top:1200},
+ {id:'m2',pic:'🏙️',zh:'城市駕駛',en:'City driver',words:40,say:20,stamps:20,top:1800},
+ {id:'m3',pic:'🌟',zh:'夢想車',en:'Dream car',words:80,say:40,stamps:45},
+ {id:'m4',pic:'🏁',zh:'超級車手',en:'Super driver',words:130,say:60,stamps:90},
  {id:'m5',pic:'🎓',zh:'完成一年',en:'Whole year',stops:40}
 ];
 function T(en,zh){return Lang.zh?zh:en}
 function goals(M){var y=0;Object.keys(S.path||{}).forEach(function(b){var p=S.path[b];y=Math.max(y,Math.min(40,(p.w||0)+(p.ok?1:0)))});
- return M.stops?[['🐾',y,M.stops,T('stops on the path','站')]]:[['📖',Object.keys(S.seen).length,M.words,T('words learned','個字')],['🗣️',S.said||0,M.say,T('phrases spoken','句中文')],['⭐',S.xp,M.xp,T('XP','分')]]}
+ return M.stops?[['🐾',y,M.stops,T('stops on the path','站')]]:[['📖',Object.keys(S.seen).length,M.words,T('words learned','個字')],['🗣️',Object.keys(S.srs||{}).filter(function(k){return k.indexOf('p:')===0}).length,M.say,T('phrases learned','句中文')],['🏁',Levels.stamps(),M.stamps,T('levels stamped','個印章')]]}
 function reached(M){return goals(M).every(function(g){return g[1]>=g[2]})}
 function part(M){var g=goals(M);return g.reduce(function(a,x){return a+Math.min(1,x[1]/x[2])},0)/g.length}
 function prize(M){S.dream=S.dream||{};var z=S.dream[M.id]||(S.dream[M.id]={});if(z.id&&!z.got&&(!Pets.item(z.id)||Pets.owns(z.id)))delete z.id;return z} // bought with coins already, so choose another
@@ -97,9 +98,9 @@ function review(){var run=Shell.stop(),d=Q.shuffle(deck()),n=0,first=0,st=$('#sp
 
 window.Path={
  start:function(q){Q=q;S=q.S;var x=$('#goal');x.insertAdjacentHTML('beforebegin','<div class="goal plan" id="plan"></div><div class="goal" id="prize"></div>');$('#goPlay').insertAdjacentHTML('beforebegin','<button class="btn ghost go" id="goReview"></button>');$('#goReview').onclick=function(){Shell.play('review')};
-  if(S.said===undefined)S.said=Object.keys(S.path||{}).reduce(function(a,b){var p=S.path[b];return a+15*(p.w||0)+((p.c||{}).speak||0)},0);delete S.prize; // phrases from stops already finished
+  delete S.prize;
   window.addEventListener('hashchange',function(){draw();if(!$('header').hidden)setTimeout(claim,900)});check();setTimeout(function(){if(!$('header').hidden)claim()},1800)},
- right:function(u,kind){if(!Q)return;if(kind==='speak'){S.said=(S.said||0)+1;Q.save()}if(kind==='review'||kind==='speak')return add(kind);if(!kind)return add('game');var p=S.band!=='all'&&units().length?me():null;if(p&&p.w<40){var W=week(p.w);if(W.u&&W.u.id===u&&W.mode===kind)add('mode')}},
+ right:function(u,kind){if(!Q)return;if(kind==='review'||kind==='speak')return add(kind);if(!kind)return add('game');var p=S.band!=='all'&&units().length?me():null;if(p&&p.w<40){var W=week(p.w);if(W.u&&W.u.id===u&&W.mode===kind)add('mode')}},
  did:function(why){if(!Q)return;var k={sentences:'sent',dialogue:'talk',worksheet:'sheet',stamp:'stamp'}[why];if(k)add(k);if(why==='new word')setTimeout(check,0)},
  draw:function(){if(Q)check()},
  // the next unfinished task at this stop, leaving out the one just played

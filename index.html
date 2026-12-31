@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://stacylin023.github.io/hibiki-mandarin-quest/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
-<link rel="stylesheet" href="pets.css?v=21">
-<link rel="stylesheet" href="learn.css?v=21">
+<link rel="stylesheet" href="pets.css?v=22">
+<link rel="stylesheet" href="learn.css?v=22">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 
 <style>
 :root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
@@ -566,21 +566,21 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="users.js?v=21"></script>
-<script src="cars.js?v=21"></script>
-<script src="pets.js?v=21"></script>
-<script src="learn.js?v=21"></script>
-<script src="app.js?v=21"></script>
-<script src="path.js?v=21"></script>
-<script src="speak.js?v=21"></script>
-<script src="map.js?v=21"></script>
-<script src="map3d.js?v=21"></script>
-<script src="culture.js?v=21"></script>
-<script src="food.js?v=21"></script>
-<script src="stall.js?v=21"></script>
-<script src="trail.js?v=21"></script>
-<script src="guide.js?v=21"></script>
-<script src="lang.js?v=21"></script>
+<script src="users.js?v=22"></script>
+<script src="cars.js?v=22"></script>
+<script src="pets.js?v=22"></script>
+<script src="learn.js?v=22"></script>
+<script src="app.js?v=22"></script>
+<script src="path.js?v=22"></script>
+<script src="speak.js?v=22"></script>
+<script src="map.js?v=22"></script>
+<script src="map3d.js?v=22"></script>
+<script src="culture.js?v=22"></script>
+<script src="food.js?v=22"></script>
+<script src="stall.js?v=22"></script>
+<script src="trail.js?v=22"></script>
+<script src="guide.js?v=22"></script>
+<script src="lang.js?v=22"></script>
 
 <script>
 (function(){
@@ -637,8 +637,8 @@ $('#flash').onclick=function(){if(flipped){flipped=false;draw()}else flip()};
 $('#hear').onclick=function(){speak(w.zh)};$('#cOut').onclick=toPath;
 if(i)$('#prev').onclick=function(){i--;flipped=false;draw()};
 $('#next').onclick=function(){if(!flipped){flip();$('#next').focus({preventScroll:true});return}if(last)return end();i++;flipped=false;draw();$('#next').focus({preventScroll:true})}}
-function end(){Pets.cheer('yes');speak('你要試試看嗎？');
-st.innerHTML='<div class="podium hop">'+Pets.mini(null,false,'happy')+'</div><h3>You finished all '+n+' cards! 🎉</h3><p class="ctest"><b>Would you like to test your skills?</b><br><span class="zh">你要試試看嗎？</span></p><div class="row"><button class="btn cnext" id="cTest">💪 Yes, test me!</button></div><div class="row"><button class="btn ghost" id="cRe">🔁 See the cards again</button><button class="btn ghost" id="cOut">✕ Exit</button></div>';
+function end(){var a=Levels.at('cards'),got=Levels.clear('cards',a[0],a[1]);Levels.last=null;save();App.bar();Pets.cheer('yes');speak('你要試試看嗎？');
+st.innerHTML='<div class="podium hop">'+Pets.mini(null,false,'happy')+'</div><h3>You finished all '+n+' cards! 🎉</h3>'+(got?'<p class="stampline new" data-raw>'+(Lang.zh?'🏁 得到印章！🪙 +'+got:'🏁 Stamp earned! 🪙 +'+got+' coins')+'</p>':'')+'<p class="ctest"><b>Would you like to test your skills?</b><br><span class="zh">你要試試看嗎？</span></p><div class="row"><button class="btn cnext" id="cTest">💪 Yes, test me!</button></div><div class="row"><button class="btn ghost" id="cRe">🔁 See the cards again</button><button class="btn ghost" id="cOut">✕ Exit</button></div>';
 $('#cTest').onclick=function(){Shell.play('pic',u.id)};$('#cRe').onclick=cards;$('#cOut').onclick=toPath;$('#cTest').focus({preventScroll:true})}
 draw()}
 

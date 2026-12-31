@@ -397,3 +397,6 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .stop.cur{width:84px;height:84px;margin:-42px 0 0 -42px;background:conic-gradient(var(--green) var(--p),var(--gold) 0)}.stop.cur span{width:68px;height:68px;background:#fff}.stop.cur svg{width:46px;height:46px;display:block}
 .stop[aria-pressed=true]{outline-color:#fff;outline-offset:2px}
 .tpet{margin-top:-46px}
+
+.stampline{margin:8px auto;font-weight:800;font-size:16px;color:var(--muted);max-width:44ch}.stampline.new{font-size:21px;color:var(--ink);background:color-mix(in srgb,var(--gold) 45%,var(--surface));border-radius:99px;padding:8px 18px;width:max-content;max-width:100%;box-sizing:border-box}
+.lvtag{display:inline-block;font-size:14px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--surface2);color:var(--ink)}.level .lvtag{display:block;width:max-content;margin-top:6px;background:#fff;color:#2b2118}

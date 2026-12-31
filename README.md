@@ -47,5 +47,5 @@ The Corolla picture is based on a public domain photo by OSX on Wikimedia Common
 
 ## Dream cars and coins
 
-`MILES` in `path.js` lists the milestones that win a car: words learned, phrases spoken and XP. Lower the numbers to make cars come sooner.
-Every game pays 2 coins for each XP, plus 100 for the first game each day (in `app.js`). Car prices are `cost` in `cars.js`.
+`MILES` in `path.js` lists the milestones that win a car: different words learned, different phrases learned and levels stamped. Lower the numbers to make cars come sooner.
+Each level pays coins once, when it is cleared and stamped (`COIN` in `app.js`). Playing it again gives XP but no coins. A finished stop on the path pays 150. Car prices are `cost` in `cars.js`.

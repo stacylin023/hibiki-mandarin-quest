@@ -305,7 +305,7 @@ function drawItems(){var w=wear(S.buddy);
  $('#petSlots').innerHTML=SLOTS.concat([['garage','特別車庫','Special garage']]).map(function(s){return '<button data-s="'+s[0]+'" aria-pressed="'+(s[0]===slot)+'"><span class="zh">'+s[1]+'</span> '+s[2]+'</button>'}).join('');
  document.querySelectorAll('#petSlots button').forEach(function(b){b.onclick=function(){slot=b.dataset.s;drawItems();$('#petSlots [data-s="'+slot+'"]').focus()}});
  $('#petItems').classList.toggle('gar',slot==='garage');
- $('#petItems').innerHTML=(slot==='garage'?[1]:[0]).map(function(g){return (g?'<p class="ghead hint">Every game pays coins: 2 for each XP, plus 100 for your first game each day.</p>':'')+ITEMS.filter(function(i){return g?i.cost:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(i.car?'<span>'+Cars.land(i.car)+'</span>':'')+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('')}).join('')+(slot==='garage'?'<div class="ghead"><button class="btn ghost" id="toBrand">🚗 Learn the car brands</button>'+'</div>':'');
+ $('#petItems').innerHTML=(slot==='garage'?[1]:[0]).map(function(g){return (g?'<p class="ghead hint">Clear a level to earn its stamp and coins. Each level pays once, so keep trying new ones!</p>':'')+ITEMS.filter(function(i){return g?i.cost:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(i.car?'<span>'+Cars.land(i.car)+'</span>':'')+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('')}).join('')+(slot==='garage'?'<div class="ghead"><button class="btn ghost" id="toBrand">🚗 Learn the car brands</button>'+'</div>':'');
  if($('#toBrand'))$('#toBrand').onclick=function(){Shell.play('brand')};
  document.querySelectorAll('#petItems .item').forEach(function(b){b.onclick=function(){tap(b.dataset.i)}});
  custom(w)}
@@ -318,7 +318,7 @@ function custom(w){var pt=$('#petPaint'),W=S.wear[S.buddy]||{},h='',it=w[slot];
 function refocus(s){var b=document.querySelector('#petPaint '+s);if(b)b.focus()}
 // buying: say the price in Chinese, then ask once before spending
 function offer(i){var short=i.cost-S.coins,yr=window.Path&&Path.dream?Path.dream(i.id):'';H.speak(i.zh+'，'+price(i.cost));
- say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(yr?'<span data-raw>🎯 '+(Lang.zh?'你選了這台車。到了「'+yr+'」就是你的！':'You picked this car for '+yr+'. Reach that milestone to win it for free.')+'</span><br>':'')+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by playing games.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
+ say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(yr?'<span data-raw>🎯 '+(Lang.zh?'你選了這台車。到了「'+yr+'」就是你的！':'You picked this car for '+yr+'. Reach that milestone to win it for free.')+'</span><br>':'')+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by clearing new levels.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
  var b=$('#buy');if(b){b.focus();b.onclick=function(){if(S.coins<i.cost||S.own.indexOf(i.id)>-1)return;S.coins-=i.cost;S.own.push(i.id);S.wear[S.buddy].ride=i.id;H.save();redraw();cheer('yes');H.speak(i.zh);say('🎉 It\'s yours! '+word(i)+' · 🪙 '+S.coins+' left');if(i.car)$('#petScene').scrollIntoView({block:'center'});if(window.Path)Path.draw();if(window.App&&App.bar)App.bar()}}}
 function say(t){$('#petSay').innerHTML=t}
 function tap(id){var i=ITEM[id];H.speak(i.zh);
@@ -353,7 +353,6 @@ window.Pets={
   var l0=learner(before),l1=learner(after),got=ITEMS.filter(function(i){return S.keep.indexOf(i.id)<0&&(i.pl?i.pl>a&&i.pl<=b:i.lv>l0&&i.lv<=l1)}),m=[];
   if(got.length)m.push('🎁 Unlocked '+got.map(function(i){return '<span class="zh">'+i.zh+'</span> '+i.en}).join(', '));
   if(b>a)m.push('🐾 '+PETS[id].name+' is now level '+b);
-  var cash=100*(l1-l0)+50*(b-a);if(cash){pay(cash);m.push('🪙 +'+cash+' coins')}
   drawPet();drawPicker();if(got.length)drawItems();return m.join(' · ')},
  garage:function(){return ITEMS.filter(function(i){return i.cost})},item:function(id){return ITEM[id]},owns:function(id){return S.own.indexOf(id)>-1},pic:function(id){return thumb(ITEM[id])},give:function(id){if(S.own.indexOf(id)<0)S.own.push(id);S.wear[S.buddy]=S.wear[S.buddy]||{};S.wear[S.buddy].ride=id;H.save();redraw()},use:function(id){S.wear[S.buddy].ride=id;H.save();redraw()},rider:function(){var w=wear(S.buddy);return w.ride?svg('0 0 400 300',riding(S.buddy,w)):''},
  // the same picture on a canvas, for the 3D map: cb(canvas), or false when the pet is on foot
