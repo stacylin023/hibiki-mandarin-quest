@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://stacylin023.github.io/hibiki-mandarin-quest/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
-<link rel="stylesheet" href="pets.css?v=13">
-<link rel="stylesheet" href="learn.css?v=13">
+<link rel="stylesheet" href="pets.css?v=15">
+<link rel="stylesheet" href="learn.css?v=15">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css?v=13">
+<link rel="stylesheet" href="app.css?v=15">
 
 <style>
 :root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
@@ -565,23 +565,22 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </div>
 </div>
 </section>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="toonify" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="s"/><feComponentTransfer in="s" result="p"><feFuncR type="table" tableValues="0 .06 .2 .28 .44 .55 .68 .8 .93 1"/><feFuncG type="table" tableValues="0 .06 .2 .28 .44 .55 .68 .8 .93 1"/><feFuncB type="table" tableValues="0 .06 .2 .28 .44 .55 .68 .8 .93 1"/></feComponentTransfer><feColorMatrix in="p" type="saturate" values="1.55" result="c"/><feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .4 .5 .1 0 0" result="g"/><feConvolveMatrix in="g" order="3" kernelMatrix="1 1 1 1 -8 1 1 1 1" divisor="1" bias="0" edgeMode="duplicate" preserveAlpha="false" result="e"/><feComponentTransfer in="e" result="ink"><feFuncA type="linear" slope="3.4" intercept="-.62"/></feComponentTransfer><feMerge><feMergeNode in="c"/><feMergeNode in="ink"/></feMerge></filter></svg>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="users.js?v=13"></script>
-<script src="cars.js?v=13"></script>
-<script src="pets.js?v=13"></script>
-<script src="learn.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="path.js?v=13"></script>
-<script src="speak.js?v=13"></script>
-<script src="map.js?v=13"></script>
-<script src="map3d.js?v=13"></script>
-<script src="culture.js?v=13"></script>
-<script src="food.js?v=13"></script>
-<script src="stall.js?v=13"></script>
-<script src="trail.js?v=13"></script>
-<script src="guide.js?v=13"></script>
-<script src="lang.js?v=13"></script>
+<script src="users.js?v=15"></script>
+<script src="cars.js?v=15"></script>
+<script src="pets.js?v=15"></script>
+<script src="learn.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="path.js?v=15"></script>
+<script src="speak.js?v=15"></script>
+<script src="map.js?v=15"></script>
+<script src="map3d.js?v=15"></script>
+<script src="culture.js?v=15"></script>
+<script src="food.js?v=15"></script>
+<script src="stall.js?v=15"></script>
+<script src="trail.js?v=15"></script>
+<script src="guide.js?v=15"></script>
+<script src="lang.js?v=15"></script>
 
 <script>
 (function(){
@@ -629,13 +628,18 @@ function unit(){return byId[$('#gameUnit').value]||UNITS[0]}
 function startGame(){$$('#tabs .tab').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.game===game?'true':'false')});
 ({cards:cards,pic:function(){quiz('pic')},listen:function(){quiz('listen')},tone:function(){quiz('tone')},read:function(){quiz('read')},memory:memory})[game]()}
 
-function cards(){var u=unit(),i=0,flipped=false,st=$('#stage');
-function draw(){var w=u.words[i];
-st.innerHTML='<p class="hint">Card '+(i+1)+' of '+u.words.length+' · tap the card to flip</p><button class="flash" id="flash">'+(flipped?'<span class="pic">'+w.pic+'</span><span class="small">'+w.zh+'</span><span class="py">'+w.py+'</span><span class="en">'+w.en+'</span>':'<span class="big">'+w.zh+'</span>')+'</button><div class="row"><button class="btn ghost" id="prev">◀ Back</button><button class="btn" id="hear">🔊 Hear it</button><button class="btn ghost" id="next">Next ▶</button></div>';
-$('#flash').onclick=function(){flipped=!flipped;if(flipped){speak(w.zh);var key=u.id+':'+w.zh;if(!S.seen[key]){S.seen[key]=1;addXP(2,'new word')}}draw()};
-$('#hear').onclick=function(){speak(w.zh)};
-$('#prev').onclick=function(){i=(i-1+u.words.length)%u.words.length;flipped=false;draw()};
-$('#next').onclick=function(){i=(i+1)%u.words.length;flipped=false;draw()}}
+function toPath(){Trail.open('trail')}
+function cards(){var u=unit(),i=0,flipped=false,st=$('#stage'),n=u.words.length;
+function flip(){var w=u.words[i],key=u.id+':'+w.zh;flipped=true;speak(w.zh);if(!S.seen[key]){S.seen[key]=1;addXP(2,'new word')}draw()}
+function draw(){var w=u.words[i],last=i===n-1;
+st.innerHTML='<div class="cdots" aria-hidden="true">'+u.words.map(function(x,k){return '<i class="'+(k<i?'ok':k===i?'at':'')+'"></i>'}).join('')+'</div><p class="hint">Card '+(i+1)+' of '+n+' · tap the card to flip</p><button class="flash" id="flash">'+(flipped?'<span class="pic">'+w.pic+'</span><span class="small">'+w.zh+'</span><span class="py">'+w.py+'</span><span class="en">'+w.en+'</span>':'<span class="big">'+w.zh+'</span>')+'</button><div class="row"><button class="btn cnext" id="next">'+(!flipped?'👀 Show me':last?'✅ Finish':'Next ▶')+'</button></div><div class="row">'+(i?'<button class="btn ghost" id="prev">◀ Back</button>':'')+'<button class="btn ghost" id="hear">🔊 Hear it</button><button class="btn ghost" id="cOut">✕ Exit</button></div>';
+$('#flash').onclick=function(){if(flipped){flipped=false;draw()}else flip()};
+$('#hear').onclick=function(){speak(w.zh)};$('#cOut').onclick=toPath;
+if(i)$('#prev').onclick=function(){i--;flipped=false;draw()};
+$('#next').onclick=function(){if(!flipped){flip();$('#next').focus({preventScroll:true});return}if(last)return end();i++;flipped=false;draw();$('#next').focus({preventScroll:true})}}
+function end(){Pets.cheer('yes');speak('你要試試看嗎？');
+st.innerHTML='<div class="podium hop">'+Pets.mini(null,false,'happy')+'</div><h3>You finished all '+n+' cards! 🎉</h3><p class="ctest"><b>Would you like to test your skills?</b><br><span class="zh">你要試試看嗎？</span></p><div class="row"><button class="btn cnext" id="cTest">💪 Yes, test me!</button></div><div class="row"><button class="btn ghost" id="cRe">🔁 See the cards again</button><button class="btn ghost" id="cOut">🏠 Back to my path</button></div>';
+$('#cTest').onclick=function(){Shell.play('pic',u.id)};$('#cRe').onclick=cards;$('#cOut').onclick=toPath;$('#cTest').focus({preventScroll:true})}
 draw()}
 
 function quiz(kind){var u=unit(),st=$('#stage'),order=shuffle(u.words.slice()).slice(0,5),q=0,score=0,hearts=3;
@@ -658,7 +662,7 @@ if(ok){if(!missed)score++;addXP(missed?5:10);correct(u.id,kind);Pets.cheer('yes'
 else{b.classList.add('bad');Pets.cheer('out');$('#fb').innerHTML='Out of hearts! It was <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
 speak(w.zh);setTimeout(function(){if(!st.contains(live))return;q++;if(hearts)ask();else done()},ok?1400:2600)}})}
 function done(){var perfect=score===order.length;
-st.innerHTML='<div class="podium'+(score>=4?' hop':'')+'">'+Pets.mini(null,false,hearts?'happy':'')+'</div><h3>'+(hearts?'':'Out of hearts this time. ')+'You got '+score+' out of '+order.length+' on the first try</h3><p class="stars">'+(score>=5?'⭐⭐⭐':score>=3?'⭐⭐':score>=1?'⭐':'Keep trying!')+'</p>'+(perfect?'<p>Perfect round! +15 bonus XP</p>':'')+'<div class="row"><button class="btn" id="re">Play again</button></div>';
+st.innerHTML='<div class="podium'+(score>=4?' hop':'')+'">'+Pets.mini(null,false,hearts?'happy':'')+'</div><h3>'+(hearts?'':'Out of hearts this time. ')+'You got '+score+' out of '+order.length+' on the first try</h3><p class="stars">'+(score>=5?'⭐⭐⭐':score>=3?'⭐⭐':score>=1?'⭐':'Keep trying!')+'</p>'+(perfect?'<p>Perfect round! +15 bonus XP</p>':'')+'<div class="row"><button class="btn" id="re">Play again</button><button class="btn ghost" id="cOut">🏠 Back to my path</button></div>';$('#cOut').onclick=toPath;
 if(perfect)addXP(15,'perfect round',kind);else if(hearts&&score>=order.length-1)addXP(5,'good round',kind);$('#re').onclick=function(){quiz(kind)}}
 ask()}
 

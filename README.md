@@ -40,8 +40,7 @@ To publish a change: open **Source Control**, write a short message, click **Com
 
 If you add a new file, add its name to the list in `sw.js` too, so that it works offline.
 
-## Car photos and brand names
+## Cars and brand names
 
-`cars.js` holds the brand names (Chinese, pinyin, country and a short note) and one row per vehicle.
-To add your own photo, save it in the `cars` folder (960 x 640 works best, number plates covered) and add a row with `by:'Our own photo', img:'cars/your-photo.jpg'`.
-Other photos come from Wikimedia Commons. Keep each photographer and licence with the photo, because the licences ask for it.
+`cars.js` holds the brand names (Chinese, pinyin, country and a short note) and one row per vehicle. The comment at the top explains each part.
+The cartoon cars in the `cars` folder are made from our own photos. The Corolla comes from a public domain photo by OSX on Wikimedia Commons.

@@ -341,8 +341,7 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .dlg.wide{width:min(760px,calc(100vw - 24px))}.dlg .item{min-width:0}
 .winc{text-align:center}.winc h2{margin:0 40px 10px}.winc .cpic,.winc svg{width:min(420px,100%);margin:0 auto;border-radius:16px}
 
-.cpic.cut{object-fit:contain;padding:5px;background:linear-gradient(#bfe6f5 0 62%,#9fd08a 62% 74%,#8d949c 74%)}
-.toon{filter:url(#toonify)}
+.cpic.cut{object-fit:contain;padding:4px;box-sizing:border-box;background:none;filter:drop-shadow(0 3px 3px #0003)}
 
 /* Learn page: a path of stops */
 .shut,.hide1{display:none!important}
@@ -374,3 +373,9 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .tpet{position:absolute;width:112px;margin:-50px 0 0 -56px;pointer-events:none}.tpet svg{width:100%;display:block}
 @media(prefers-reduced-motion:no-preference){.stop.now{animation:tbob 1.8s ease-in-out infinite}@keyframes tbob{50%{transform:translateY(-6px)}}}
 .tmore{margin-top:18px}
+.cno svg{width:92%!important;max-height:80%!important}.cno em{display:none}.item .cno em{display:none}
+
+.brand .cpic{max-width:250px;margin:0 auto 8px}
+.cdots{display:flex;justify-content:center;gap:7px;margin-bottom:8px}.cdots i{width:13px;height:13px;border-radius:50%;background:var(--surface2);border:2px solid var(--line)}.cdots i.ok{background:var(--green);border-color:var(--green)}.cdots i.at{background:var(--gold);border-color:var(--gold)}
+.cnext{font-size:21px;padding:13px 30px;min-width:220px}
+.ctest{font-size:19px;margin:8px 0 4px}.ctest b{font-size:23px}

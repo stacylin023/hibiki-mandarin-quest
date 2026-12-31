@@ -37,7 +37,7 @@ function draw(){var el=$('#plan');if(!el)return;
 function T(en,zh){return Lang.zh?zh:en}
 function years(){var o=[];Q.UNITS.forEach(function(u){if(o.indexOf(u.band)<0)o.push(u.band)});return o} // new levels become Year 4, Year 5 and so on
 function doneIn(b){var p=(S.path||{})[b];return p?Math.min(40,p.w+(p.ok?1:0)):0}
-function prize(b){S.prize=S.prize||{};var z=S.prize[b]||(S.prize[b]={});if(z.id&&!z.got&&Pets.owns(z.id))delete z.id;return z} // bought with coins already, so choose another
+function prize(b){S.prize=S.prize||{};var z=S.prize[b]||(S.prize[b]={});if(z.id&&!Pets.item(z.id)){delete z.id;delete z.got}if(z.id&&!z.got&&Pets.owns(z.id))delete z.id;return z} // bought with coins already, so choose another
 function level_(b){var c=$('[data-band="'+b+'"].chip');return c?c.textContent:''}
 function prizes(){var el=$('#prize');if(!el)return;var Y=years();
  el.innerHTML='<h2>'+T('My dream cars ','')+'<span class="zh">夢想車</span></h2><p data-raw>'+T('Pick one everyday car for each year. Finish that year\'s 40 weeks and it\'s yours, free! Supercars are bought with coins.','每一年選一台車。完成四十週，車子就是你的！超級跑車要用金幣買。')+'</p><div class="years">'+Y.map(function(b,i){var z=prize(b),d=doneIn(b),x=z.id&&Pets.item(z.id);
