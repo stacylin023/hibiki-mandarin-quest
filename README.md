@@ -39,3 +39,9 @@ There is nothing to install or build. It is plain HTML, CSS and JavaScript.
 To publish a change: open **Source Control**, write a short message, click **Commit**, then **Sync Changes**. GitHub Pages updates the live site a minute or two later.
 
 If you add a new file, add its name to the list in `sw.js` too, so that it works offline.
+
+## Car photos and brand names
+
+`cars.js` holds the brand names (Chinese, pinyin, country and a short note) and one row per vehicle.
+To add your own photo, save it in the `cars` folder (960 x 640 works best, number plates covered) and add a row with `by:'Our own photo', img:'cars/your-photo.jpg'`.
+Other photos come from Wikimedia Commons. Keep each photographer and licence with the photo, because the licences ask for it.

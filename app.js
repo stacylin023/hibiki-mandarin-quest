@@ -7,6 +7,7 @@ var GAMES=[
  ['speed','#speed','⚡','Speed challenge','極速挑戰','#c2322b'],
  ['serve','#speed','👂','Night market stall','夜市老闆','#7a2fb0'],
  ['order','#speed','🍜','Order food','點餐','#a8480f'],
+ ['brand','#speed','🚗','Car brands','汽車品牌','#205f8f'],
  ['pic','#play','🖼️','Picture quiz','看圖選字','#1f6fb2'],
  ['listen','#play','👂','Listen and pick','聽一聽','#7a45b8'],
  ['review','#speed','🔁','Daily review','每日複習','#2f6b3f'],
@@ -42,7 +43,7 @@ Pets.cheer=function(k){if(SFX[k])sfx(k);cheer0(k)};
 Pets.gain=function(n,a,b){var m=gain0(n,a,b),ar=window.TMap?TMap.arrive(Pets.learner(a),Pets.learner(b)):'',w=week();if(ar)m=(m?m+' · ':'')+ar;var t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(function(){bar();if(window.TMap)TMap.card();if(window.Map3D&&!$('header').hidden)Map3D.update()},0);if(note){m=(m?m+' · ':'')+note;note=''}
  if(t1>t0){Pets.pay([30,60,100][t1-1]);sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
 /* ---------- game levels: win rounds to level up a game and earn coins ---------- */
-var WIN={'speed challenge':['speed',25,'Speed challenge'],'dragon boat':['boat',30,'Dragon boat race'],'scissors, rock, paper':['rps',20,'Scissors, rock, paper'],'ring toss':['ring',17,'Ring toss'],shuttlecock:['kick',12,'Shuttlecock kick'],'lantern riddles':['lamp',16,'Lantern riddles'],review:['review',20,'Daily review'],'board cleared':['memory',0,'Memory match'],speaking:['talk',16,'Everyday speaking'],stall:['serve',19,'Night market stall'],ordering:['order',18,'Order food'],sentences:['sent',10,'Sentence building'],dialogue:['dial',10,'Dialogues']};
+var WIN={'speed challenge':['speed',25,'Speed challenge'],'dragon boat':['boat',30,'Dragon boat race'],'scissors, rock, paper':['rps',20,'Scissors, rock, paper'],'ring toss':['ring',17,'Ring toss'],shuttlecock:['kick',12,'Shuttlecock kick'],'lantern riddles':['lamp',16,'Lantern riddles'],review:['review',20,'Daily review'],'board cleared':['memory',0,'Memory match'],speaking:['talk',16,'Everyday speaking'],stall:['serve',19,'Night market stall'],ordering:['order',18,'Order food'],'car brands':['brand',26,'Car brands'],sentences:['sent',10,'Sentence building'],dialogue:['dial',10,'Dialogues']};
 var note='';
 window.Levels={of:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][0]:1},need:function(l){return 2+Math.floor(l/3)},won:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][1]:0},
  did:function(why,n,kind){if(!Q)return;var g=why==='perfect round'||why==='good round'?[kind,0,(GAMES.filter(function(x){return x[0]===kind})[0]||[])[3]]:WIN[why];
@@ -66,7 +67,7 @@ function lobby(){game=null;['#gbar','#speed','#play','#fest'].forEach(function(s
  all('.game').forEach(function(b){b.onclick=function(){play(b.dataset.g)}})}
 function play(id){var g=GAMES.filter(function(x){return x[0]===id})[0];game=id;run++;sfx('tick');$('#lobby').hidden=true;
  ['#speed','#play','#fest'].forEach(function(s){$(s).hidden=s!==g[1]});$('#gbar').hidden=false;$('#gname').innerHTML=g[2]+' '+g[3]+' <span class="zh">'+g[4]+'</span>';
- if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else if(id==='review')Path.review();else if(id==='serve')Food.serve();else if(id==='order')Food.order();else menu();
+ if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else if(id==='review')Path.review();else if(id==='serve')Food.serve();else if(id==='order')Food.order();else if(id==='brand')Cars.menu();else menu();
  window.scrollTo(0,0);$('#gback').focus({preventScroll:true})}
 
 /* ---------- speed challenge ---------- */

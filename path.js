@@ -36,7 +36,7 @@ function draw(){var el=$('#plan');if(!el)return;
 function review_(){var b=$('#goReview');if(b){var n=due().length;b.innerHTML='🔁 Daily review'+(n?' · '+n+(n===1?' word':' words')+' ready':'')}}
 
 /* ---------- daily review ---------- */
-function words(){var o=[];Q.UNITS.forEach(function(u){u.words.forEach(function(w){o.push({zh:w.zh,py:w.py,en:w.en,pic:w.pic,u:u.id,b:u.band,k:u.id+':'+w.zh})})});return o.concat(window.Culture?Culture.words():[],window.Food?Food.words():[])}
+function words(){var o=[];Q.UNITS.forEach(function(u){u.words.forEach(function(w){o.push({zh:w.zh,py:w.py,en:w.en,pic:w.pic,u:u.id,b:u.band,k:u.id+':'+w.zh})})});return o.concat(window.Culture?Culture.words():[],window.Food?Food.words():[],window.Cars?Cars.words():[])}
 function due(){var t=today();S.srs=S.srs||{};return words().filter(function(w){var r=S.srs[w.k];return r?r[1]<=t:S.seen[w.k]})}
 function deck(){var d=Q.shuffle(due()).sort(function(a,b){return (S.srs[a.k]||[0])[0]-(S.srs[b.k]||[0])[0]}).slice(0,10);if(d.length>=10)return d;
  // top up with new words from this week's topic, then this year's other topics

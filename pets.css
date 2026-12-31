@@ -61,3 +61,5 @@
 @keyframes hop{50%{transform:translateY(-14px)}}
 @keyframes tilt{20%,60%{transform:translateX(-8px) rotate(-7deg)}40%,80%{transform:translateX(8px) rotate(7deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.items.gar{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}

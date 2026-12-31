@@ -306,3 +306,24 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 @media(max-width:480px){.chef,.chef svg{width:48px;height:48px}.plate{min-height:56px}.plate button{width:46px}.plate svg{width:44px;height:46px}.binbtn span{display:none}.stove{padding:8px;gap:6px}.pan{height:106px}.stall .fb{font-size:14px;padding:7px 10px}#gbar:has(~#speed .stall) .gbar{margin:8px 0}}
 .stall{display:flex;flex-direction:column}.fridge{order:2}
 @media(max-width:480px){.street{height:clamp(178px,24vh,220px)}}
+
+/* real vehicles and car brands */
+.cpic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--surface2)}
+.cno{display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}.cno svg{width:84%;height:auto;max-height:76%}.cno em{font-style:normal;font-size:12px;font-weight:800;line-height:1.1}
+.item .cpic{border-radius:8px}.item.lock .cpic{opacity:.72}.item .cno em,.item .cpic em{display:none}
+.ghead{grid-column:1/-1;margin:8px 0 0;font-size:16px}
+.brands{display:grid;gap:12px;margin:18px 0;text-align:left}
+@media(min-width:760px){.brands{grid-template-columns:1fr 1fr}}
+.brand{border:2px solid var(--line);border-radius:18px;padding:12px;background:var(--surface);min-width:0}
+.brand p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.bname{font:inherit;color:var(--ink);background:var(--surface2);border:0;border-radius:14px;padding:8px 12px;width:100%;text-align:left;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;min-height:48px}
+.bname u{text-decoration:none}.bname b{font-size:25px}.bname i{font-style:normal;font-weight:800;color:var(--red)}.bname em{font-style:normal;font-weight:800}.bname small{flex-basis:100%;font-size:14px;color:var(--muted)}
+.bcars{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.bcars figure{margin:0}.bcars figcaption{font-size:13px;font-weight:800;margin-top:3px}
+.bigcar{max-width:520px;margin:0 auto}.bigcar .cpic{border-radius:16px}.bigcar b{display:block;margin-top:6px;font-size:19px}
+.copt{padding:6px}.copt .cpic{border-radius:11px}.opy{display:block;font-size:14px;font-weight:700;color:var(--muted);font-family:var(--font)}
+.no-py .opy,.all-zh .opy{display:none}
+.huge .cpic{width:min(300px,80vw);margin:0 auto}
+.ownsay{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:8px 12px;cursor:pointer}
+.paint .ownsay{width:100%;height:auto;border-radius:14px;border-width:2px;padding:8px 12px;font-weight:700}.ownsay b{display:block;font-size:19px}
+.cred{font-size:13px;color:var(--muted);margin-top:12px;text-align:left}.cred summary{cursor:pointer;font-weight:800;padding:8px 0}.cred ul{margin:0;padding-left:18px}.cred a,.hint a{color:var(--blue)}

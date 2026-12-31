@@ -2,6 +2,7 @@
    Every piece of text on the page passes through here. DICT and RULES hold the Chinese for buttons and messages; PAGES holds the Taiwan pages. */
 (function(){
 var DICT={
+"Learn the car brands":"學汽車品牌","Real vehicles":"","Cartoon vehicles to customise":"","Car brands":"汽車品牌","Tap a brand to hear its name.":"點一點，聽名字。","When you are ready, pick a level.":"準備好了，就選一關。","See the car":"","Pick the brand name in Chinese":"看照片，選中文名字","Hear the brand":"","Find the right vehicle":"聽名字，找到車子","Say the brand":"","Answer out loud: what car is this?":"大聲說：這是什麼車？","What car is this?":"","Germany":"","Japan":"","the USA":"",
 "Add name":"取名字","Hibiki and Friends'":"Hibiki 和朋友們","Hibiki and Friends' Mandarin Quest":"Hibiki 和朋友們的中文大冒險","Mandarin Quest":"的","How to play":"怎麼玩","Home":"首頁","Learn":"學習","Speak":"說話","Taiwan":"台灣","Play":"遊戲","Sheets":"練習單",
 "Traditional Mandarin · All ages, from zero":"繁體中文・從零開始","Learn to speak everyday Mandarin with a pet buddy: say it, remember it, and say it again.":"跟寵物一起學每天用得到的中文：說一說、記起來、再說一次。","Play games, discover Taiwan and unlock clothes, bikes and cars.":"玩遊戲、認識台灣，還可以得到衣服、腳踏車和車子。","Start as a complete beginner at any age, and keep building.":"不管幾歲，都可以從零開始。",
 "New here? Start with this!":"第一次來嗎？先看這裡！","See how to learn, play and unlock things in 8 quick steps.":"九個步驟，馬上就懂。","Show me how":"教我怎麼玩","Tap something to hear its name and put it on.":"點一點，聽名字，再穿上去。","Tap again to take it off.":"再點一次就拿下來。",
