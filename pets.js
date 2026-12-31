@@ -352,8 +352,8 @@ function custom(w){var pt=$('#petPaint'),W=S.wear[S.buddy]||{},car=(slot==='ride
  var n=$('#plate');if(n)n.oninput=function(){W.plate=n.value.trim();H.save();drawPet()}}
 function refocus(s){var b=document.querySelector('#petPaint '+s);if(b)b.focus()}
 // buying: say the price in Chinese, then ask once before spending
-function offer(i){var short=i.cost-S.coins,yr=window.Path&&Path.dream?Path.dream(i.id):0;H.speak(i.zh+'，'+price(i.cost));
- say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(yr?'<span data-raw>🎯 '+(Lang.zh?'這是你的夢想車。完成那一年，就是你的！':'This is your Year '+yr+' dream car. Finish the year to win it for free.')+'</span><br>':'')+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by playing games.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
+function offer(i){var short=i.cost-S.coins,yr=window.Path&&Path.dream?Path.dream(i.id):'';H.speak(i.zh+'，'+price(i.cost));
+ say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(yr?'<span data-raw>🎯 '+(Lang.zh?'你選了這台車。到了「'+yr+'」就是你的！':'You picked this car for '+yr+'. Reach that milestone to win it for free.')+'</span><br>':'')+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by playing games.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
  var b=$('#buy');if(b){b.focus();b.onclick=function(){if(S.coins<i.cost||S.own.indexOf(i.id)>-1)return;S.coins-=i.cost;S.own.push(i.id);var W=S.wear[S.buddy];if(i.part)W[i.part[0]]=i.part[1];else W.ride=i.id;H.save();redraw();cheer('yes');H.speak('我要買這個，謝謝');say('🎉 It\'s yours! '+word(i)+' · 🪙 '+S.coins+' left');if(i.car)$('#petScene').scrollIntoView({block:'center'});if(window.Path)Path.draw();if(window.App&&App.bar)App.bar()}}}
 function say(t){$('#petSay').innerHTML=t}
 function tap(id){var i=ITEM[id];H.speak(i.zh);

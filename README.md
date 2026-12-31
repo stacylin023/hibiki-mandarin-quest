@@ -44,3 +44,8 @@ If you add a new file, add its name to the list in `sw.js` too, so that it works
 
 `cars.js` holds the brand names (Chinese, pinyin, country and a short note) and one row per vehicle. The comment at the top explains each part.
 The cartoon cars in the `cars` folder are made from our own photos. The Corolla comes from a public domain photo by OSX on Wikimedia Commons.
+
+## Dream cars and coins
+
+`MILES` in `path.js` lists the milestones that win a car: words learned, phrases spoken and XP. Lower the numbers to make cars come sooner.
+Every game pays 2 coins for each XP, plus 100 for the first game each day (in `app.js`). Car prices are `cost` in `cars.js`.

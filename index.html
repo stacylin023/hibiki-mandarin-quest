@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://stacylin023.github.io/hibiki-mandarin-quest/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
-<link rel="stylesheet" href="pets.css?v=15">
-<link rel="stylesheet" href="learn.css?v=15">
+<link rel="stylesheet" href="pets.css?v=17">
+<link rel="stylesheet" href="learn.css?v=17">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=17">
 
 <style>
 :root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
@@ -566,21 +566,21 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="users.js?v=15"></script>
-<script src="cars.js?v=15"></script>
-<script src="pets.js?v=15"></script>
-<script src="learn.js?v=15"></script>
-<script src="app.js?v=15"></script>
-<script src="path.js?v=15"></script>
-<script src="speak.js?v=15"></script>
-<script src="map.js?v=15"></script>
-<script src="map3d.js?v=15"></script>
-<script src="culture.js?v=15"></script>
-<script src="food.js?v=15"></script>
-<script src="stall.js?v=15"></script>
-<script src="trail.js?v=15"></script>
-<script src="guide.js?v=15"></script>
-<script src="lang.js?v=15"></script>
+<script src="users.js?v=17"></script>
+<script src="cars.js?v=17"></script>
+<script src="pets.js?v=17"></script>
+<script src="learn.js?v=17"></script>
+<script src="app.js?v=17"></script>
+<script src="path.js?v=17"></script>
+<script src="speak.js?v=17"></script>
+<script src="map.js?v=17"></script>
+<script src="map3d.js?v=17"></script>
+<script src="culture.js?v=17"></script>
+<script src="food.js?v=17"></script>
+<script src="stall.js?v=17"></script>
+<script src="trail.js?v=17"></script>
+<script src="guide.js?v=17"></script>
+<script src="lang.js?v=17"></script>
 
 <script>
 (function(){
@@ -628,7 +628,7 @@ function unit(){return byId[$('#gameUnit').value]||UNITS[0]}
 function startGame(){$$('#tabs .tab').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.game===game?'true':'false')});
 ({cards:cards,pic:function(){quiz('pic')},listen:function(){quiz('listen')},tone:function(){quiz('tone')},read:function(){quiz('read')},memory:memory})[game]()}
 
-function toPath(){Trail.open('trail')}
+function toPath(){Shell.exit()}
 function cards(){var u=unit(),i=0,flipped=false,st=$('#stage'),n=u.words.length;
 function flip(){var w=u.words[i],key=u.id+':'+w.zh;flipped=true;speak(w.zh);if(!S.seen[key]){S.seen[key]=1;addXP(2,'new word')}draw()}
 function draw(){var w=u.words[i],last=i===n-1;
@@ -638,7 +638,7 @@ $('#hear').onclick=function(){speak(w.zh)};$('#cOut').onclick=toPath;
 if(i)$('#prev').onclick=function(){i--;flipped=false;draw()};
 $('#next').onclick=function(){if(!flipped){flip();$('#next').focus({preventScroll:true});return}if(last)return end();i++;flipped=false;draw();$('#next').focus({preventScroll:true})}}
 function end(){Pets.cheer('yes');speak('你要試試看嗎？');
-st.innerHTML='<div class="podium hop">'+Pets.mini(null,false,'happy')+'</div><h3>You finished all '+n+' cards! 🎉</h3><p class="ctest"><b>Would you like to test your skills?</b><br><span class="zh">你要試試看嗎？</span></p><div class="row"><button class="btn cnext" id="cTest">💪 Yes, test me!</button></div><div class="row"><button class="btn ghost" id="cRe">🔁 See the cards again</button><button class="btn ghost" id="cOut">🏠 Back to my path</button></div>';
+st.innerHTML='<div class="podium hop">'+Pets.mini(null,false,'happy')+'</div><h3>You finished all '+n+' cards! 🎉</h3><p class="ctest"><b>Would you like to test your skills?</b><br><span class="zh">你要試試看嗎？</span></p><div class="row"><button class="btn cnext" id="cTest">💪 Yes, test me!</button></div><div class="row"><button class="btn ghost" id="cRe">🔁 See the cards again</button><button class="btn ghost" id="cOut">✕ Exit</button></div>';
 $('#cTest').onclick=function(){Shell.play('pic',u.id)};$('#cRe').onclick=cards;$('#cOut').onclick=toPath;$('#cTest').focus({preventScroll:true})}
 draw()}
 
@@ -662,7 +662,7 @@ if(ok){if(!missed)score++;addXP(missed?5:10);correct(u.id,kind);Pets.cheer('yes'
 else{b.classList.add('bad');Pets.cheer('out');$('#fb').innerHTML='Out of hearts! It was <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
 speak(w.zh);setTimeout(function(){if(!st.contains(live))return;q++;if(hearts)ask();else done()},ok?1400:2600)}})}
 function done(){var perfect=score===order.length;
-st.innerHTML='<div class="podium'+(score>=4?' hop':'')+'">'+Pets.mini(null,false,hearts?'happy':'')+'</div><h3>'+(hearts?'':'Out of hearts this time. ')+'You got '+score+' out of '+order.length+' on the first try</h3><p class="stars">'+(score>=5?'⭐⭐⭐':score>=3?'⭐⭐':score>=1?'⭐':'Keep trying!')+'</p>'+(perfect?'<p>Perfect round! +15 bonus XP</p>':'')+'<div class="row"><button class="btn" id="re">Play again</button><button class="btn ghost" id="cOut">🏠 Back to my path</button></div>';$('#cOut').onclick=toPath;
+st.innerHTML='<div class="podium'+(score>=4?' hop':'')+'">'+Pets.mini(null,false,hearts?'happy':'')+'</div><h3>'+(hearts?'':'Out of hearts this time. ')+'You got '+score+' out of '+order.length+' on the first try</h3><p class="stars">'+(score>=5?'⭐⭐⭐':score>=3?'⭐⭐':score>=1?'⭐':'Keep trying!')+'</p>'+(perfect?'<p>Perfect round! +15 bonus XP</p>':'')+'<div class="row"><button class="btn" id="re">Play again</button></div>';
 if(perfect)addXP(15,'perfect round',kind);else if(hearts&&score>=order.length-1)addXP(5,'good round',kind);$('#re').onclick=function(){quiz(kind)}}
 ask()}
 

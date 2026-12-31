@@ -2,6 +2,7 @@
    Every piece of text on the page passes through here. DICT and RULES hold the Chinese for buttons and messages; PAGES holds the Taiwan pages. */
 (function(){
 var DICT={
+"See my path":"看我的路",
 "Show me":"看答案","Finish":"完成","Exit":"離開","Would you like to test your skills?":"","Yes, test me!":"好，試試看！","See the cards again":"再看一次","Back to my path":"回到路上",
 "My dream cars":"","Every game pays coins: 2 for each XP, plus 100 for your first game each day.":"每次玩遊戲都有金幣。每天第一次多一百個。","First game today!":"今天第一次！",
 "Learn the car brands":"學汽車品牌","Real vehicles":"","Cartoon vehicles to customise":"","Car brands":"汽車品牌","Tap a brand to hear its name.":"點一點，聽名字。","When you are ready, pick a level.":"準備好了，就選一關。","See the car":"","Pick the brand name in Chinese":"看照片，選中文名字","Hear the brand":"","Find the right vehicle":"聽名字，找到車子","Say the brand":"","Answer out loud: what car is this?":"大聲說：這是什麼車？","What car is this?":"","Germany":"","Japan":"","the USA":"",

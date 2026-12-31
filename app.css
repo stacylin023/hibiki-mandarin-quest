@@ -331,7 +331,7 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 /* dream cars, one for each year */
 .years{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:12px}
 .years button{font:inherit;color:var(--ink);background:var(--surface2);border:3px solid transparent;border-radius:16px;padding:8px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;gap:3px}
-.years button.now{border-color:var(--red)}.years button.won{background:color-mix(in srgb,var(--gold) 34%,var(--surface))}
+.years button.cur{border-color:var(--red)}.years button.won{background:color-mix(in srgb,var(--gold) 34%,var(--surface))}
 .years b{font-size:17px;line-height:1.1}.years small{font-size:13px;color:var(--muted);font-weight:700}
 .years .cpic,.years svg,.years .noc{width:100%;aspect-ratio:3/2;border-radius:10px;margin:3px 0}.years .cpic em{display:none}
 .years .noc{display:grid;place-items:center;font-size:34px;border:2px dashed var(--line)}
@@ -365,13 +365,13 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .tpath{position:relative;width:300px}.tpath>svg{position:absolute;left:0;top:0}
 .stop{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--surface2);box-shadow:0 6px 0 var(--line);display:grid;place-items:center;font-size:33px}
 .stop span{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--surface)}
-.stop.done{background:var(--gold)}.stop.now{background:conic-gradient(var(--green) var(--p),var(--red) 0);width:92px;height:92px;margin:-46px 0 0 -46px;font-size:36px}.stop.now span{width:74px;height:74px}
+.stop.done{background:var(--gold)}.stop.cur{background:conic-gradient(var(--green) var(--p),var(--red) 0);width:92px;height:92px;margin:-46px 0 0 -46px;font-size:36px}.stop.cur span{width:74px;height:74px}
 .stop.lock{opacity:.78}.stop.lock span{background:transparent;font-size:24px}
 .stop em{position:absolute;right:-3px;bottom:-2px;width:27px;height:27px;border-radius:50%;background:var(--green);color:#fff;font:900 17px/27px var(--font);text-align:center}
 .stop[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}
 .stop:active{transform:translateY(4px);box-shadow:none}
 .tpet{position:absolute;width:112px;margin:-50px 0 0 -56px;pointer-events:none}.tpet svg{width:100%;display:block}
-@media(prefers-reduced-motion:no-preference){.stop.now{animation:tbob 1.8s ease-in-out infinite}@keyframes tbob{50%{transform:translateY(-6px)}}}
+@media(prefers-reduced-motion:no-preference){.stop.cur{animation:tbob 1.8s ease-in-out infinite}@keyframes tbob{50%{transform:translateY(-6px)}}}
 .tmore{margin-top:18px}
 .cno svg{width:92%!important;max-height:80%!important}.cno em{display:none}.item .cno em{display:none}
 
@@ -379,3 +379,12 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .cdots{display:flex;justify-content:center;gap:7px;margin-bottom:8px}.cdots i{width:13px;height:13px;border-radius:50%;background:var(--surface2);border:2px solid var(--line)}.cdots i.ok{background:var(--green);border-color:var(--green)}.cdots i.at{background:var(--gold);border-color:var(--gold)}
 .cnext{font-size:21px;padding:13px 30px;min-width:220px}
 .ctest{font-size:19px;margin:8px 0 4px}.ctest b{font-size:23px}
+
+.endnav{display:flex;justify-content:center;margin:14px 0 4px}.cnext small{display:block;font-size:14px;font-weight:700;opacity:.92;line-height:1.25}
+
+.bfrom{display:flex;flex-direction:column;gap:2px;text-align:center;font-size:17px!important;color:var(--ink)!important}.bfrom b{font-size:20px}
+.brand .bname{justify-content:center}
+.goalrow{background:var(--surface2);border-radius:16px;padding:12px;margin-top:10px;display:grid;gap:8px}.goalrow b{font-size:18px}.g3 span{font-weight:800;font-size:15px}.g3 .ybar{height:12px;margin-top:3px}
+/* messages drop in under the top bar so they never cover the buttons */
+#toast{bottom:auto!important;top:74px;pointer-events:none;z-index:9}
+@media(min-width:800px){#toast{top:118px}}

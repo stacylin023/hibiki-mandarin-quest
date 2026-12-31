@@ -4,13 +4,13 @@
    and pl:[x, y, width, height, tilt] for where the number plate goes. Without those it uses the drawing named in like, painted in col. */
 (function(){
 var BRANDS={
- bmw:['寶馬','Bǎomǎ','BMW','德國','Déguó','Germany','It means "treasure horse". In Taiwan you will also hear people just say B-M-W.','「寶貴的馬」。在台灣，也有很多人直接說 BMW。'],
- porsche:['保時捷','Bǎoshíjié','Porsche','德國','Déguó','Germany','The last character, 捷, means quick. A good name for a fast car!','「捷」就是很快。很適合跑車！'],
- audi:['奧迪','Àodí','Audi','德國','Déguó','Germany','Chosen because it sounds like the original name.','聽起來跟原來的名字很像。'],
- ferrari:['法拉利','Fǎlālì','Ferrari','義大利','Yìdàlì','Italy','Another name that copies the sound: Fa-la-li.','聽起來跟原來的名字很像：法、拉、利。'],
- toyota:['豐田','Fēngtián','Toyota','日本','Rìběn','Japan','豐 is plentiful and 田 is a rice field. These are the same characters Japan uses.','「田」是種米的地方。日本也寫這兩個字。'],
- mazda:['馬自達','Mǎzìdá','Mazda','日本','Rìběn','Japan','It starts with 馬, horse, because of the sound "ma".','第一個字是「馬」，因為聲音很像。'],
- honda:['本田','Běntián','Honda','日本','Rìběn','Japan','The Civic has its own Taiwan name: 喜美 (Xǐměi).','在台灣，Civic 叫「喜美」。']
+ bmw:['寶馬','Bǎomǎ','BMW','德國','Déguó','Germany'],
+ porsche:['保時捷','Bǎoshíjié','Porsche','德國','Déguó','Germany'],
+ audi:['奧迪','Àodí','Audi','德國','Déguó','Germany'],
+ ferrari:['法拉利','Fǎlālì','Ferrari','義大利','Yìdàlì','Italy'],
+ toyota:['豐田','Fēngtián','Toyota','日本','Rìběn','Japan'],
+ mazda:['馬自達','Mǎzìdá','Mazda','日本','Rìběn','Japan'],
+ honda:['本田','Běntián','Honda','日本','Rìběn','Japan']
 };
 var CARS=[
  {id:'corolla',b:'toyota',m:'Corolla',cost:900,like:'hatch',by:'OSX',lic:'Public domain',img:'cars/corolla.webp',cut:[640,527,288,2],pl:[536,248,66,51,-7.2],src:'x/xx/2007-2009_Toyota_Corolla_(ZRE152R)_Levin_ZR_5-door_hatchback_04.jpg'},
@@ -37,12 +37,12 @@ function photo(x,w,quiet){return !x.cut||bad[x.id]?standin(x):'<img class="cpic 
 function standin(x){return '<span class="cpic cut cno">'+(window.Pets&&Pets.ride?Pets.ride(x.like,x.col):'')+'<em data-raw>'+x.en+'</em></span>'}
 function miss(el){var x=by(el.getAttribute('data-car'));bad[x.id]=1;if(el.outerHTML&&el.tagName==='IMG')el.outerHTML=standin(x)}
 function credits(){return '<p class="cred" data-raw>'+(Lang.zh?'🎨 卡通車是用自己拍的照片做的。Corolla 的照片是 OSX 拍的（公有領域）。':'🎨 Cartoon cars are made from our own photos. The Corolla is from a public domain photo by OSX. This site is not connected with any of these brands.')+'</p>'}
-function note(b){return '<span data-raw>'+(Lang.zh?b[7]:b[6])+'</span>'}
+function land(b){return '<span class="zh">'+b[3]+'</span> '+b[4]+' · '+b[5]}
 
 /* ---------- lesson: every brand with its cars ---------- */
 var LV=[['看一看','See the car','Pick the brand name in Chinese','#1f6fb2'],['聽一聽','Hear the brand','Find the right vehicle','#7a45b8'],['說一說','Say the brand','Answer out loud: what car is this?','#a8480f']];
 function menu(){Shell.stop();var st=$('#speedStage');
- st.innerHTML='<h3 style="margin:0">Car brands <span class="zh">汽車品牌</span></h3><p class="hint">Tap a brand to hear its name. When you are ready, pick a level.</p><div class="levels">'+LV.map(function(l,i){return '<button class="level" data-i="'+i+'" style="background:'+l[3]+'"><b><span class="zh">'+l[0]+'</span> '+l[1]+'</b>'+l[2]+'</button>'}).join('')+'</div><div class="brands">'+Object.keys(BRANDS).map(function(k){var b=BRANDS[k];return '<div class="brand">'+photo(by(STAR[k]),0,1)+'<button class="bname" data-b="'+k+'"><u>🔊</u><b class="zh">'+b[0]+'</b>'+(b[0]===b[2]?'':'<i>'+b[1]+'</i><em data-raw>'+b[2]+'</em>')+'<small><span class="zh">'+b[3]+'</span> '+b[4]+' · '+b[5]+'</small></button><p>'+note(b)+'</p></div>'}).join('')+'</div>'+credits();
+ st.innerHTML='<h3 style="margin:0">Car brands <span class="zh">汽車品牌</span></h3><p class="hint">Tap a brand to hear its name. When you are ready, pick a level.</p><div class="levels">'+LV.map(function(l,i){return '<button class="level" data-i="'+i+'" style="background:'+l[3]+'"><b><span class="zh">'+l[0]+'</span> '+l[1]+'</b>'+l[2]+'</button>'}).join('')+'</div><div class="brands">'+Object.keys(BRANDS).map(function(k){var b=BRANDS[k];return '<div class="brand">'+photo(by(STAR[k]),0,1)+'<button class="bname" data-b="'+k+'"><u>🔊</u><b class="zh">'+b[0]+'</b>'+'<i>'+b[1]+'</i></button><p class="bfrom"><b data-raw>'+by(STAR[k]).en.replace(/ \(.*/,'')+'</b>'+'<span>'+land(b)+'</span></p></div>'}).join('')+'</div>'+credits();
  all('.bname').forEach(function(b){b.onclick=function(){var x=BRANDS[b.dataset.b];Q.speak(x[0]+'。'+x[3]+'的車。')}});
  all('#speedStage .level').forEach(function(b){b.onclick=function(){round(+b.dataset.i)}})}
 
@@ -51,7 +51,7 @@ function round(lv){var me=Shell.stop(),st=$('#speedStage'),order=Q.shuffle(QUIZ.
  function live(){return Shell.id()===me}
  function head(){return '<div id="cH">'+(lv<2?Pets.hearts(hp):'')+'</div><p class="hint">Question '+(n+1)+' of '+order.length+' · score '+score+'</p>'}
  function next(){if(!live())return;if(n>=order.length||!hp)return end();var k=order[n],b=BRANDS[k],x=by(STAR[k]),miss=false,lock=false;
-  function good(first,wait){lock=true;if(first)score++;S.srs=S.srs||{};if(!S.srs['c:'+b[0]])S.srs['c:'+b[0]]=[0,today()+1];Q.correct('cars');Pets.cheer('yes');$('#speedStage .fb').innerHTML='<span class="zh">'+b[0]+'</span> '+b[1]+' · '+b[2]+'<br>'+note(b);n++;setTimeout(next,wait||2300)}
+  function good(first,wait){lock=true;if(first)score++;S.srs=S.srs||{};if(!S.srs['c:'+b[0]])S.srs['c:'+b[0]]=[0,today()+1];Q.correct('cars');Pets.cheer('yes');$('#speedStage .fb').innerHTML='<span class="zh">'+b[0]+'</span> '+b[1]+' · '+b[2]+'<br>'+land(b);n++;setTimeout(next,wait||2300)}
   function wrong(btn){miss=true;hp--;btn.classList.add('bad');btn.disabled=true;$('#cH').innerHTML=Pets.hearts(hp);Pets.cheer(hp?'no':'out');if(!hp){lock=true;all('#speedStage .opt').forEach(function(o){if(o.dataset.k===k)o.classList.add('good')});setTimeout(next,1800)}}
   var o=Q.shuffle([k].concat(Q.shuffle(QUIZ.filter(function(q){return q!==k})).slice(0,3)));
   if(lv===0){st.innerHTML=head()+'<div class="bigcar">'+photo(x,960)+'<b data-raw>'+x.en+'</b></div><div class="opts">'+o.map(function(q){return '<button class="opt zhopt" data-k="'+q+'">'+BRANDS[q][0]+'<small class="opy">'+BRANDS[q][1]+'</small></button>'}).join('')+'</div><p class="fb" aria-live="polite"></p>'}
