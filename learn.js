@@ -154,7 +154,7 @@ function setH(st,n){var h=$('.hearts',st);if(h)h.outerHTML=Pets.hearts(n)}
 function outOf(extra,xp,why){over('<div class="podium">'+Pets.mini()+'</div><h3>Out of hearts this time!</h3><p>'+extra+'</p>',xp,why)}
 function left(n){return 'Not that one. '+n+(n===1?' heart':' hearts')+' left. Try again!'}
 function hull(col){return '<svg class="hull" viewBox="0 0 104 44" aria-hidden="true"><path d="M8 14Q50 24 80 16L90 4Q102 2 102 12L94 16Q88 34 70 34H26Q8 32 8 14Z" fill="'+col+'" stroke="#00000055" stroke-width="2"/><path d="M8 14L2 4L14 10ZM88 5L84 -1L92 2Z" fill="#ffcf40"/><circle cx="93" cy="8" r="2.4" fill="#fff"/><path d="M22 25H70" stroke="#ffcf40" stroke-width="3" stroke-dasharray="7 5"/><path d="M34 22L26 42M52 23L44 43M68 22L60 42" stroke="#6b4424" stroke-width="3" stroke-linecap="round"/></svg>'}
-function boat(me){var st=$('#festStage'),ids=[S.buddy].concat(sh(rivals())),pos=[0,0,0,0],col=['#d23b34','#2f6fc4','#2f9460','#8b5bd0'],spd=sh([.3,.36,.42]),right=0,lock=false,END=12,hp=3;
+function boat(me){var st=$('#festStage'),ids=[S.buddy].concat(sh(rivals())),pos=[0,0,0,0],col=['#d23b34','#2f6fc4','#2f9460','#8b5bd0'],spd=sh([.3,.36,.42]).map(function(v){return v*(1+.03*(Levels.of('boat')-1))}),right=0,lock=false,END=12,hp=3;
  st.innerHTML=Pets.hearts(3)+'<div class="river" role="img" aria-label="Dragon boat race">'+ids.map(function(id,i){return '<div class="lane'+(i?'':' you')+'"><div class="boat">'+Pets.mini(id,i>0)+hull(col[i])+'</div></div>'}).join('')+'<div class="finish"></div></div><div id="rq"></div><p class="fb" id="rf" aria-live="polite"></p>';
  var B=all('.boat',st);
  function move(){B.forEach(function(b,i){b.style.left='calc((100% - 108px)*'+Math.min(1,pos[i]/END)+')'})}
@@ -190,7 +190,7 @@ function ring(me){var st=$('#festStage'),n=0,hit=0,hp=3;
   if(!again)n++;var k=again||ask(4),t0=performance.now()-Math.random()*2000,x=50,go=true;
   put(st,Pets.hearts(hp)+'<p class="hint">Word '+n+' of 6 · landed '+hit+'</p><p class="q">'+k.w.pic+' '+k.w.en+'</p><div class="booth">'+k.o.map(function(o,i){return '<div class="peg" style="left:'+(1+i*25)+'%">'+o.zh+'</div>'}).join('')+'<div class="ring"></div></div><div class="row"><button class="btn" id="toss" style="font-size:20px;padding:12px 28px">Toss <span class="zh">丟！</span></button></div><p class="fb" aria-live="polite"></p>');
   var R=$('.ring',st);$('#toss').focus({preventScroll:true});
-  (function step(t){if(run!==me||!go)return;x=50+43*Math.sin((t-t0)/(1500-n*70));R.style.left=x+'%';requestAnimationFrame(step)})(performance.now());
+  (function step(t){if(run!==me||!go)return;x=50+43*Math.sin((t-t0)/(1500-n*70-25*(Levels.of('ring')-1)));R.style.left=x+'%';requestAnimationFrame(step)})(performance.now());
   $('#toss').onclick=function(){if(!go)return;go=false;var i=Math.max(0,Math.min(3,Math.floor(x/25))),ok=k.o[i]===k.w;R.classList.add('fall');R.style.left=(12.5+i*25)+'%';R.style.top='116px';
    if(ok){hit++;Q.correct(k.w.u);all('.peg',st)[i].classList.add('hit')}else{hp--;setH(st,hp)}Pets.cheer(ok?'yes':hp?'no':'out');Q.speak(k.w.zh);
    $('.fb',st).innerHTML=(ok?'⭕ Got it! ':'That was <span class="zh">'+k.o[i].zh+'</span> ('+k.o[i].en+'). You needed ')+'<span class="zh">'+k.w.zh+'</span> '+k.w.py;setTimeout(function(){q(ok?null:k)},ok?1500:2600)}}
@@ -199,7 +199,7 @@ function ring(me){var st=$('#festStage'),n=0,hit=0,hp=3;
 var JZ='<svg class="jz" viewBox="0 0 46 64" aria-hidden="true"><path d="M23 48Q2 20 10 2Q20 14 23 48Q26 14 36 2Q44 20 23 48Z" fill="#e8473c"/><path d="M23 48Q17 18 23 0Q29 18 23 48Z" fill="#ffcf40"/><ellipse cx="23" cy="52" rx="11" ry="5" fill="#8d949c"/><ellipse cx="23" cy="56" rx="11" ry="5" fill="#5d636b"/></svg>';
 function kick(me){var st=$('#festStage'),n=0,life=3;
  function q(){if(run!==me)return;if(life<1){var rec=n&&best('kick',n);return over('<div class="podium">'+Pets.mini(null,false,rec?'happy':'')+'</div><h3>'+n+(n===1?' kick':' kicks')+' in a game'+(rec?'. A new record!':'!')+'</h3>',n*2+2,'shuttlecock')}
-  var k=ask(3),T=Math.max(3500,8000-n*300),el=0,last=performance.now(),go=true;
+  var k=ask(3),T=Math.max(3000,8000-n*300-100*(Levels.of('kick')-1)),el=0,last=performance.now(),go=true;
   put(st,Pets.hearts(life)+'<p class="hint">Kicks '+n+'</p><div class="sky">'+Pets.mini()+JZ+'</div><p class="q"><span class="zh">'+k.w.zh+'</span></p>'+opts(k.o,function(x){return x.pic+' '+x.en})+'<p class="fb" aria-live="polite"></p>');
   Q.speak(k.w.zh);var J=$('.jz',st);
   function face(m){$('.sky>svg',st).outerHTML=Pets.mini(null,false,m)}

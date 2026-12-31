@@ -13,7 +13,7 @@ var PETS={
   L:['#f8f1ea','#eadccd','#d6c0aa','#7a4526'],D:['#1b1512','#342821','#4d3c32','#e0ab84']}
 };
 var IDS=Object.keys(PETS);
-var SLOTS=[['ride','車','Rides'],['hat','帽子','Hats'],['face','眼鏡','Glasses'],['neck','脖子','Neck'],['top','衣服','Clothes'],['scene','地方','Places']];
+var SLOTS=[['ride','交通工具','Transport'],['hat','帽子','Hats'],['face','眼鏡','Glasses'],['neck','脖子','Neck'],['top','衣服','Clothes'],['scene','地方','Places']];
 // learner level that unlocks each of the first items
 var LV={tie: 2, glasses: 2, skate: 3, cap: 4, tee: 5, bike: 6, beach: 7, scarf: 8, party: 9, shades: 12, moto: 13, knit: 14, sedan: 17, city: 19, helmet: 21, medal: 22, suit: 23, sport: 24, track: 25, race: 30, crown: 35, space: 38, ship: 40, bow: 1, harness: 1, park: 1};
 // id, slot, old XP rule (kept so nobody loses an item they already earned), Chinese, pinyin, English, thumbnail viewBox, learner level, pet level
@@ -64,10 +64,32 @@ var ITEMS=[
  // the last number is the pet level that earns it
  ['collar','neck',1e9,'金項圈','jīn xiàngquān','gold collar','50 122 100 50',99,10],
  ['cape','top',1e9,'披風','pīfēng','cape','20 112 160 116',99,15],
- ['wings','top',1e9,'翅膀','chìbǎng','wings','-20 90 240 130',99,20]
-].map(function(a){return{id:a[0],slot:a[1],xp:a[2],zh:a[3],py:a[4],en:a[5],vb:a[6],lv:a[7]||LV[a[0]],pl:a[8]||0}}).sort(function(a,b){return (a.lv+a.pl)-(b.lv+b.pl)});
+ ['wings','top',1e9,'翅膀','chìbǎng','wings','-20 90 240 130',99,20],
+ // special garage: the last number is the price in coins
+ ['blades','ride',1e9,'直排輪','zhípáilún','roller blades','130 190 140 80',999,0,300],
+ ['escoot','ride',1e9,'電動滑板車','diàndòng huábǎnchē','e-scooter','90 90 240 180',999,0,400],
+ ['ebike','ride',1e9,'電動腳踏車','diàndòng jiǎotàchē','e-bike','55 115 290 155',999,0,500],
+ ['moped','ride',1e9,'輕型機車','qīngxíng jīchē','moped','60 115 290 155',999,0,600],
+ ['city','ride',1e9,'小型車','xiǎoxíng chē','Bean city car','55 110 290 160',999,0,800],
+ ['small','ride',1e9,'小轎車','xiǎo jiàochē','Sunny sedan','15 120 370 150',999,0,900],
+ ['hatch','ride',1e9,'掀背車','xiānbèi chē','Breeze hatchback','25 118 365 152',999,0,1000],
+ ['box','ride',1e9,'方塊車','fāngkuài chē','Toast box car','65 92 275 178',999,0,1100],
+ ['hot','ride',1e9,'小鋼砲','xiǎo gāngpào','Pepper hot hatch','20 108 370 162',999,0,1600],
+ ['coupe','ride',1e9,'雙門跑車','shuāngmén pǎochē','Comet coupé','10 122 380 148',999,0,1800],
+ ['saloon','ride',1e9,'性能房車','xìngnéng fángchē','Thunder saloon','10 118 380 152',999,0,2000],
+ ['apex','ride',1e9,'賽道跑車','sàidào pǎochē','Apex track car','5 122 385 148',999,0,3000],
+ ['nova','ride',1e9,'超級跑車','chāojí pǎochē','Nova supercar','10 128 385 142',999,0,3500]
+].map(function(a){return{id:a[0],slot:a[1],xp:a[2],zh:a[3],py:a[4],en:a[5],vb:a[6],lv:a[7]||LV[a[0]],pl:a[8]||0,cost:a[9]||0}}).sort(function(a,b){return (a.lv+a.pl+a.cost)-(b.lv+b.pl+b.cost)});
 var ITEM={};ITEMS.forEach(function(i){ITEM[i.id]=i});
-var PAINT=[['#d23b34','紅色','hóngsè','red'],['#2f6fc4','藍色','lánsè','blue'],['#f1bd2c','黃色','huángsè','yellow'],['#2f9460','綠色','lǜsè','green'],['#f4f4f0','白色','báisè','white'],['#2c2e33','黑色','hēisè','black']];
+var PAINT=[['#d23b34','紅色','hóngsè','red'],['#2f6fc4','藍色','lánsè','blue'],['#f1bd2c','黃色','huángsè','yellow'],['#2f9460','綠色','lǜsè','green'],['#f4f4f0','白色','báisè','white'],['#2c2e33','黑色','hēisè','black'],
+ ['#e8792b','橘色','júsè','orange'],['#7d4fc4','紫色','zǐsè','purple'],['#ef7fa6','粉紅色','fěnhóngsè','pink'],['#8a5a38','咖啡色','kāfēisè','brown'],['#8d959f','灰色','huīsè','grey'],['#d9a520','金色','jīnsè','gold']];
+// the main colour of each piece of clothing, so it can be changed
+var MAIN={bow:'#ef5a7a',cap:'#2f6fc4',party:'#8b5bd0',helmet:'#e8473c',phones:'#2f6fc4',wizard:'#4a3a9c',shades:'#17181c',hearts:'#d8325f',tie:'#d23b34',scarf:'#36a0a8',harness:'#1f5f86',tee:'#ffcf40',knit:'#3f8f6a',tang:'#b8262b',cape:'#7a2fb0'};
+// extras for special garage cars: [id, price, Chinese, pinyin, English]
+var PARTS={wh:['Wheels','輪子',[['',0,'標準','biāozhǔn','standard'],['star',100,'星星','xīngxing','star'],['gold',200,'金色','jīnsè','gold'],['neon',250,'霓虹','níhóng','neon']]],
+ st:['Stickers','貼紙',[['',0,'沒有','méiyǒu','none'],['race',100,'條紋','tiáowén','stripes'],['paw',150,'腳印','jiǎoyìn','paw prints'],['flame',200,'火焰','huǒyàn','flames'],['sakura',250,'櫻花','yīnghuā','cherry blossoms']]],
+ sp:['Wing','尾翼',[['',0,'沒有','méiyǒu','none'],['duck',120,'小尾翼','xiǎo wěiyì','small wing'],['big',250,'大尾翼','dà wěiyì','big wing']]],
+ gl:['Glow','燈光',[['',0,'沒有','méiyǒu','none'],['blue',200,'藍光','lánguāng','blue glow'],['pink',200,'粉紅光','fěnhóngguāng','pink glow']]]};
 
 /* ---------- drawing helpers ---------- */
 function p(d,f,x){return '<path d="'+d+'" fill="'+(f||'none')+'" '+(x||'')+'/>'}
@@ -139,7 +161,7 @@ var uid=0;
 /* wear: {hat,face,neck,top}; headOnly draws a portrait */
 function pet(id,wear,headOnly,mood){
  var P=PETS[id],k=coat(id),u='pc'+(++uid),d=P.dark,o='',pts=id==='mugi'?d:P.fur;
- var W=function(s){return wear[s]?DRAW[wear[s]]():''};
+ var W=function(s){return wear[s]?dress(wear[s],wear):''};
  var HEAD=P.dog?'M100 40C132 40 153 62 153 92C153 118 126 135 100 135C74 135 47 118 47 92C47 62 68 40 100 40Z':'M100 42C134 42 152 62 152 90C152 118 126 134 100 134C74 134 48 118 48 90C48 62 66 42 100 42Z';
  var BODY='M100 118C58 118 42 168 42 204Q42 226 66 226H134Q158 226 158 204C158 168 142 118 100 118Z';
  o+='<defs><clipPath id="'+u+'h"><path d="'+HEAD+'"/></clipPath><clipPath id="'+u+'b"><path d="'+BODY+'"/></clipPath></defs>';
@@ -176,7 +198,9 @@ function pet(id,wear,headOnly,mood){
  return o}
 
 /* ---------- rides, drawn in the 400 x 300 scene ---------- */
-function wheel(x,y,R,rim){return c(x,y,R,'#1f2125')+'<g class="spin">'+c(x,y,R*.62,rim||'#d9dde2')+[0,60,120].map(function(a){return '<path d="M'+(x-R*.55)+' '+y+'H'+(x+R*.55)+'" stroke="#7d848d" stroke-width="'+(R*.13)+'" transform="rotate('+a+' '+x+' '+y+')"/>'}).join('')+'</g>'+c(x,y,R*.14,'#4a4f57')}
+var CO=null; // the outfit being drawn, so wheels can follow the chosen style
+function wheel(x,y,R,rim){var h=CO&&CO.car&&CO.wh;if(h){var m={star:['#f4f4f0','#23262b'],gold:['#f1bd2c','#8a5f00'],neon:['#23262b','#3ff0d0']}[h];return c(x,y,R,'#1f2125')+(h==='neon'?c(x,y,R*.72,'none','stroke="#3ff0d0" stroke-width="3"'):'')+'<g class="spin">'+c(x,y,R*.64,m[0])+[0,72,144,216,288].map(function(a){return '<path d="M'+x+' '+y+'V'+(y-R*.58)+'" stroke="'+m[1]+'" stroke-width="'+(R*.2)+'" stroke-linecap="round" transform="rotate('+a+' '+x+' '+y+')"/>'}).join('')+'</g>'+c(x,y,R*.15,m[1])}
+ return c(x,y,R,'#1f2125')+'<g class="spin">'+c(x,y,R*.62,rim||'#d9dde2')+[0,60,120].map(function(a){return '<path d="M'+(x-R*.55)+' '+y+'H'+(x+R*.55)+'" stroke="#7d848d" stroke-width="'+(R*.13)+'" transform="rotate('+a+' '+x+' '+y+')"/>'}).join('')+'</g>'+c(x,y,R*.14,'#4a4f57')}
 function spokes(x,y,R){return '<g class="spin">'+c(x,y,R,'none','stroke="#22252a" stroke-width="7"')+[0,45,90,135].map(function(a){return '<path d="M'+(x-R)+' '+y+'H'+(x+R)+'" stroke="#a9b0b8" stroke-width="1.6" transform="rotate('+a+' '+x+' '+y+')"/>'}).join('')+'</g>'+c(x,y,5,'#555b63')}
 // b = behind the pet, f = in front; the pet's own y=a line rests at scene y
 var EDGE='stroke="#00000055" stroke-width="2.5" stroke-linejoin="round"';
@@ -207,14 +231,50 @@ var SCENES={
  space:function(){return r(0,0,400,300,'#141338')+stars(46)+c(330,70,34,'#e58a5c')+el(330,70,56,10,'none','stroke="#f6cf9a" stroke-width="5" transform="rotate(-16 330 70)"')+c(56,60,16,'#6cc3d8')+p('M0 250Q200 214 400 250V300H0Z','#a9a7c4')+el(80,268,30,7,'#8b89aa')+el(300,274,40,8,'#8b89aa')}
 };
 
+/* ---------- special garage: original vehicles ---------- */
+// d = body outline, win = windows, w = wheels [x, x, size], roof = roof height, x = where the pet sits, tail = wing position, more = details
+var CARS={
+ city:{d:'M72 234Q66 186 76 160L90 132Q96 122 112 122H214Q232 122 244 134L280 170L314 180Q334 188 332 234Z',win:'M100 164L110 138Q113 134 120 134H156V166H100ZM166 134H212Q226 134 234 142L258 166H166Z',w:[122,284,26],roof:122,x:162,s:.66,tail:[84,138],door:161},
+ small:{d:'M28 234Q24 194 54 185L102 177L136 143Q144 134 160 134H228Q242 134 252 143L288 177L346 185Q374 192 372 234Z',win:'M120 175L144 149Q148 145 156 145H188V175ZM198 145H228Q238 145 244 151L268 175H198Z',w:[100,302,28],roof:134,x:194,s:.7,tail:[56,182],door:193},
+ hatch:{d:'M38 234Q32 192 44 172L62 142Q70 130 90 130H212Q232 130 246 142L286 177L346 186Q374 194 372 234Z',win:'M68 170L80 148Q84 141 94 141H142V172H68ZM152 141H210Q224 141 234 149L262 172H152Z',w:[96,302,29],roof:130,x:158,s:.72,tail:[62,146],door:147},
+ box:{d:'M80 234V120Q80 102 98 102H268Q284 102 290 116L306 164Q324 168 324 188V234Z',win:'M94 116H150V160H94ZM160 116H216V160H160ZM226 116H262Q272 116 276 124L290 160H226Z',w:[122,282,25],roof:102,x:180,s:.58,tail:[84,112],door:188,more:function(){return r(80,170,244,5,'#ffffff66')}},
+ hot:{d:'M34 234Q26 192 40 172L60 144Q68 132 88 132H210Q232 132 246 144L286 178L350 188Q380 196 378 234Z',win:'M66 172L78 150Q82 143 92 143H142V174H66ZM152 143H208Q222 143 232 151L260 174H152Z',w:[96,304,31],roof:132,x:156,s:.72,tail:[54,144],door:147,more:function(){return p('M34 226H378V234H34Z','#23262b')+p('M286 178L322 172L330 184Z','#23262b')+ln('M40 224H374','#e0453a',3)}},
+ coupe:{d:'M24 234Q16 198 46 187L98 179Q142 140 188 135H212Q246 138 276 176L346 187Q382 195 380 234Z',win:'M122 176Q154 149 192 145H204V176ZM214 146Q236 150 256 176H214Z',w:[96,308,30],roof:135,x:198,s:.72,tail:[50,184],door:209,more:function(){return ln('M60 206Q180 196 340 208','#00000033',3)}},
+ saloon:{d:'M24 234Q16 194 48 184L88 177L128 140Q138 130 156 130H222Q240 130 254 141L294 176L354 187Q382 195 380 234Z',win:'M108 175L138 147Q142 142 150 142H176V175ZM184 142H222Q234 142 242 149L272 175H184Z',w:[94,308,31],roof:130,x:188,s:.72,tail:[50,181],door:180,more:function(){return p('M24 226H380V234H24Z','#23262b')+p('M300 214H330L322 224H296Z','#23262b')+ln('M56 200H350','#00000033',3)}},
+ apex:{d:'M18 234Q12 202 44 191L92 183Q130 147 178 142H206Q242 145 280 183L350 197Q386 207 384 234Z',win:'M116 180Q144 156 182 152H198V180ZM208 153Q232 157 256 180H208Z',w:[92,310,31],roof:142,x:192,s:.72,tail:[52,186],door:202,big:1,more:function(){return p('M18 227H384V236H18Z','#23262b')+ln('M296 190L306 198M308 192L318 200M320 195L330 203','#23262b',4)+c(262,206,13,'#fff')+'<text x="262" y="212" text-anchor="middle" font-size="17" font-weight="800" fill="#222">8</text>'}},
+ nova:{d:'M20 234Q14 200 36 188L112 174Q160 146 206 144Q246 146 284 182L356 202Q388 211 386 234Z',win:'M150 172Q178 155 206 154Q236 157 258 180L160 178Z',w:[90,312,31],roof:144,x:206,s:.72,tail:[44,184],door:214,more:function(){return p('M110 192L146 186L132 206Z','#23262b')+ln('M56 184L100 176M52 192L92 185','#23262b',4)+ln('M150 214Q250 204 352 216','#ffffff66',3)}}
+};
+function decal(st,d){var id='dc'+(++uid),h='';
+ if(st==='race')h=p('M150 90H176L140 260H114ZM186 90H196L160 260H150Z','#fff');
+ if(st==='paw')h=[[70,206],[128,196],[250,204],[330,212]].map(function(q){return el(q[0],q[1]+4,8,7,'#fff')+[[-9,-5],[-3,-10],[4,-10],[10,-5]].map(function(t){return c(q[0]+t[0],q[1]+t[1],3.2,'#fff')}).join('')}).join('');
+ if(st==='flame')h=p('M390 236V196Q340 190 300 202Q320 206 326 210Q270 204 226 214Q262 218 270 222Q230 222 190 232L190 240H390Z','#ff8a1f')+p('M390 238V210Q350 206 322 216Q336 220 338 224Q300 222 268 234V240H390Z','#ffd95e');
+ if(st==='sakura')h=[[62,204],[112,214],[150,196],[236,212],[290,200],[338,212]].map(function(q){return [0,72,144,216,288].map(function(a){return c(q[0]+6*Math.cos(a/57.3),q[1]+6*Math.sin(a/57.3),4.6,'#ffc2d6')}).join('')+c(q[0],q[1],3,'#e0557f')}).join('');
+ return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath></defs><g clip-path="url(#'+id+')">'+h+'</g>'}
+function safe(t){return String(t).replace(/[&<>"']/g,function(x){return '&#'+x.charCodeAt(0)+';'})}
+Object.keys(CARS).forEach(function(id){var C=CARS[id];RIDES[id]={s:C.s,x:C.x,y:C.roof+4,a:140,b:function(k,w){var t=C.tail,sp=w&&w.sp||(C.big?'big':''),g=w&&w.gl;return (g?el(200,258,176,15,g==='blue'?'#3fc4ff':'#ff6fc0','opacity=".75"'):'')+(sp==='big'?ln('M'+(t[0]+6)+' '+(t[1]+6)+'L'+t[0]+' '+(t[1]-28)+'M'+(t[0]+26)+' '+(t[1]+4)+'L'+(t[0]+20)+' '+(t[1]-28),'#23262b',5)+r(t[0]-26,t[1]-38,74,11,k,4):sp==='duck'?p('M'+(t[0]-20)+' '+(t[1]-12)+'L'+(t[0]+34)+' '+(t[1]-4)+'V'+(t[1]+8)+'H'+(t[0]-6)+'Z',k,EDGE):'')},
+ f:function(k,w){var W=C.w,e=Number(C.d.match(/Q(\d+) \d+ (\d+) 234Z/)?C.d.match(/Q\d+ \d+ (\d+) 234Z/)[1]:C.w[1]+40),x0=Number(C.d.match(/^M(\d+)/)[1]),t=w&&w.plate;
+  return p(C.d,k,EDGE)+(w&&w.st?decal(w.st,C.d):'')+(C.more?C.more():'')+p(C.win,'#bfe0f2',EDGE)+ln('M'+C.door+' '+(C.roof+12)+'V228','#00000044',2.5)+ln('M'+(C.door+8)+' 188H'+(C.door+22),'#00000066',3)+p('M'+(e-26)+' 194Q'+(e-8)+' 196 '+(e-4)+' 208H'+(e-30)+'Z','#fff3b8')+r(x0+3,198,13,11,'#ff6a5a',3)+
+   (t?r((W[0]+W[1])/2-38,205,76,21,'#fff',4)+r((W[0]+W[1])/2-36,207,72,17,'none',3)+'<text x="'+(W[0]+W[1])/2+'" y="221" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2126" font-family="Nunito,PingFang TC,Noto Sans TC,sans-serif">'+safe(t)+'</text>':'')+wheel(W[0],262-W[2],W[2])+wheel(W[1],262-W[2],W[2])}}});
+RIDES.blades={s:.88,x:200,y:236,a:226,b:function(){return ''},f:function(k,w,S1){var s=S1||.88;return [-1,1].map(function(d){var x=200+d*20*s;return p('M'+(x-15)+' 214H'+(x+12)+'L'+(x+18)+' 230V240H'+(x-15)+'Z',k,EDGE)+ln('M'+(x-9)+' 221H'+(x+9)+'M'+(x-9)+' 228H'+(x+11),'#fff',2.5)+r(x-15,240,33,5,'#33363c',2)+[-10,1,12].map(function(q){return c(x+q,251,6,'#ffcf40','stroke="#33363c" stroke-width="2"')}).join('')}).join('')}};
+RIDES.escoot={s:.78,x:180,y:230,a:226,b:function(k){return ln('M292 240L272 118','#8d949c',8)+ln('M250 116H292','#33363c',8)+ln('M282 178L276 140',k,12)},f:function(k){return ln('M112 236H262L292 226',k,12)+r(120,226,120,7,'#33363c',3)+c(110,248,14,'#1f2125')+c(110,248,6,'#d9dde2')+c(296,248,14,'#1f2125')+c(296,248,6,'#d9dde2')+c(274,128,6,'#fff3b8')}};
+RIDES.ebike={s:.66,x:166,y:176,a:226,b:function(k){return [108,290].map(function(x){return c(x,224,37,'none','stroke="#1f2125" stroke-width="12"')+spokes(x,224,32)}).join('')+ln('M108 224L160 182H258L200 226ZM258 182L200 226L150 180',k,11)+ln('M290 224L258 144',k,10)+ln('M258 144Q246 134 276 134','#33363c',8)+ln('M140 176H186','#33363c',13)+c(200,226,15,'#33363c')+c(200,226,6,'#5fe0a0')},f:function(){return p('M196 190L238 188L212 214L186 206Z','#33363c')+p('M214 192L206 201H212L208 209L220 199H213Z','#ffe36b')+c(280,152,8,'#fff3b8',EDGE)}};
+RIDES.moped={s:.66,x:154,y:180,a:226,b:function(){return ln('M296 232L262 134','#9aa1aa',9)+ln('M262 134L236 130','#2b2e33',8)+r(108,174,92,13,'#5a3d2a',6)},f:function(k){return p('M84 232Q80 188 112 186H196Q206 200 204 222H246Q256 178 252 146L272 142Q292 190 286 222Q276 240 240 240H180Q120 244 84 232Z',k,EDGE)+p('M248 146L276 138L284 172L256 180Z',k,EDGE)+c(272,152,10,'#fff3b8',EDGE)+r(204,222,46,8,'#33363c',3)+ln('M104 206H176','#ffffff88',4)+wheel(112,238,24)+wheel(302,238,24)+p('M276 224Q302 198 328 224Z',k,EDGE)}};
+
+/* ---------- coins ---------- */
+var DG='零一二三四五六七八九';
+function price(n){var a=Math.floor(n/1000),b=Math.floor(n/100)%10,d=Math.floor(n/10)%10,o='';if(a)o+=(a===2?'兩':DG[a])+'千';if(b)o+=(b===2&&!a?'兩':DG[b])+'百';if(d)o+=(b?'':'零')+DG[d]+'十';return o+'塊'}
+function pay(n){S.coins=(S.coins||0)+n;H.save();return n}
+
 /* ---------- state ---------- */
 var S,H,all=false,slot='ride';
 function $(q){return document.querySelector(q)}
 function xpFor(L){return Math.round((100*(L-1)+18*(L-1)*(L-2))/10)*10} // XP needed for learner level L
 function learner(x){var l=1;while(l<40&&x>=xpFor(l+1))l++;return l}
-function open_(it){return all||S.keep.indexOf(it.id)>-1||(it.pl?level(S.pxp[S.buddy])>=it.pl:learner(S.xp)>=it.lv)}
-function need(it){return it.pl?'Pet level '+it.pl:'Level '+it.lv}
-function wear(id){var w=S.wear[id]||(S.wear[id]={}),o={paint:w.paint||PAINT[0][0]};SLOTS.forEach(function(s){var i=ITEM[w[s[0]]];if(i&&i.slot===s[0]&&open_(i))o[s[0]]=i.id});if(!o.scene)o.scene='park';return o}
+function open_(it){return all||S.own.indexOf(it.id)>-1||!it.cost&&(S.keep.indexOf(it.id)>-1||(it.pl?level(S.pxp[S.buddy])>=it.pl:learner(S.xp)>=it.lv))}
+function need(it){return it.cost?'🪙 '+it.cost:it.pl?'Pet level '+it.pl:'Level '+it.lv}
+function part(w,k){var v=w[k]||'';return v&&!all&&S.own.indexOf(k+':'+v)<0?'':v}
+function dress(id,w){var h=DRAW[id](),t=w&&w.tint&&w.tint[id];return t&&MAIN[id]?h.split(MAIN[id]).join(t):h}
+function wear(id){var w=S.wear[id]||(S.wear[id]={}),o={paint:w.paint||PAINT[0][0],wh:part(w,'wh'),st:part(w,'st'),sp:part(w,'sp'),gl:part(w,'gl'),plate:w.plate||'',tint:w.tint||{}};SLOTS.forEach(function(s){var i=ITEM[w[s[0]]];if(i&&i.slot===s[0]&&open_(i))o[s[0]]=i.id});if(!o.scene)o.scene='park';return o}
 function level(x){return Math.min(20,Math.floor(Math.sqrt((x||0)/25))+1)}
 function sizeOf(id){return .8+.2*Math.min(1,(level(S.pxp[id])-1)/5)}
 function svg(vb,inner,label){return '<svg viewBox="'+vb+'" '+(label?'role="img" aria-label="'+label+'"':'aria-hidden="true"')+'>'+inner+'</svg>'}
@@ -224,8 +284,8 @@ var tapT;
 function petTap(){var d=PETS[S.buddy].dog;H.speak(d?'汪汪':'喵');cheer('pet');$('#petScene').innerHTML=sceneSvg(S.buddy,'happy');clearTimeout(tapT);tapT=setTimeout(function(){$('#petScene').innerHTML=sceneSvg(S.buddy)},1600)}
 function sceneSvg(id,mood){var w=wear(id),R=RIDES[w.ride]||{s:.92,x:200,y:266,a:226},s=R.s*sizeOf(id),spark='';
  if(level(S.pxp[id])>=5)spark=[[52,90],[346,74],[74,190],[330,180]].map(function(q){return p('M'+q[0]+' '+(q[1]-12)+'l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z','#ffe36b','stroke="#c98d10" stroke-width="1.2"')}).join('');
- return svg('0 0 400 300',SCENES[w.scene]()+spark+el(200,268,w.ride==='ship'?0:w.ride?160:70,7,'#000','opacity=".2"')+'<g class="bob">'+(R.b?R.b(w.paint):'')+'<g transform="translate('+(R.x-100*s)+' '+(R.y-R.a*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g>'+(R.f?R.f(w.paint):'')+'</g>',PETS[id].name+' the '+PETS[id].en+(w.ride?' with a '+ITEM[w.ride].en:''))}
-function thumb(it){var k=wear(S.buddy).paint,h=it.slot==='ride'?RIDES[it.id].b(k)+RIDES[it.id].f(k):it.slot==='scene'?SCENES[it.id]():DRAW[it.id]();return svg(it.vb,h)}
+ return svg('0 0 400 300',SCENES[w.scene]()+spark+el(200,268,w.ride==='ship'?0:w.ride?160:70,7,'#000','opacity=".2"')+'<g class="bob">'+(CO=Object.assign({car:CARS[w.ride]||w.ride==='sedan'||w.ride==='sport'},w),R.b?R.b(w.paint,w):'')+'<g transform="translate('+(R.x-100*s)+' '+(R.y-R.a*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g>'+(R.f?R.f(w.paint,w,s):'')+'</g>',PETS[id].name+' the '+PETS[id].en+(w.ride?' with a '+ITEM[w.ride].en:''))}
+function thumb(it){var o=wear(S.buddy),k=o.paint,h;CO=null;h=it.slot==='ride'?RIDES[it.id].b(k)+RIDES[it.id].f(k):it.slot==='scene'?SCENES[it.id]():dress(it.id,o);return svg(it.vb,h)}
 function word(i){return '<span class="zh">'+i.zh+'</span> '+i.py+' · '+i.en}
 
 function theme(){document.documentElement.setAttribute('data-pet',S.buddy)}
@@ -239,15 +299,35 @@ function drawPet(){var id=S.buddy,P=PETS[id],x=S.pxp[id]||0,l=level(x),lo=25*(l-
 function drawPicker(){$('#petPick').innerHTML=IDS.map(function(id){return '<button data-pet="'+id+'" aria-pressed="'+(id===S.buddy)+'">'+mini(id)+PETS[id].name+'<small>Level '+level(S.pxp[id])+'</small></button>'}).join('');
  document.querySelectorAll('#petPick button').forEach(function(b){b.onclick=function(){pick(b.dataset.pet)}})}
 function drawItems(){var w=wear(S.buddy);
- $('#petSlots').innerHTML=SLOTS.map(function(s){return '<button data-s="'+s[0]+'" aria-pressed="'+(s[0]===slot)+'"><span class="zh">'+s[1]+'</span> '+s[2]+'</button>'}).join('');
+ $('#petSlots').innerHTML=SLOTS.concat([['garage','特別車庫','Special garage']]).map(function(s){return '<button data-s="'+s[0]+'" aria-pressed="'+(s[0]===slot)+'"><span class="zh">'+s[1]+'</span> '+s[2]+'</button>'}).join('');
  document.querySelectorAll('#petSlots button').forEach(function(b){b.onclick=function(){slot=b.dataset.s;drawItems();$('#petSlots [data-s="'+slot+'"]').focus()}});
- $('#petItems').innerHTML=ITEMS.filter(function(i){return i.slot===slot}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('');
+ $('#petItems').innerHTML=ITEMS.filter(function(i){return slot==='garage'?i.cost:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('');
  document.querySelectorAll('#petItems .item').forEach(function(b){b.onclick=function(){tap(b.dataset.i)}});
- var pt=$('#petPaint');pt.hidden=slot!=='ride';
- pt.innerHTML='<span>Paint</span>'+PAINT.map(function(q){return '<button data-p="'+q[0]+'" style="background:'+q[0]+'" aria-label="'+q[3]+' '+q[1]+'" aria-pressed="'+(w.paint===q[0])+'"></button>'}).join('');
- pt.querySelectorAll('button').forEach(function(b,n){b.onclick=function(){S.wear[S.buddy].paint=b.dataset.p;H.save();H.speak(PAINT[n][1]);drawPet();drawItems();say('<span class="zh">'+PAINT[n][1]+'</span> '+PAINT[n][2]+' · '+PAINT[n][3]);$('#petPaint [data-p="'+b.dataset.p+'"]').focus()}})}
+ custom(w)}
+function swatches(cur,key){return PAINT.map(function(q){return '<button class="sw" data-'+key+'="'+q[0]+'" style="background:'+q[0]+'" aria-label="'+q[3]+' '+q[1]+'" aria-pressed="'+(cur===q[0])+'"></button>'}).join('')}
+// colours, wheels, stickers, wings, glow and number plate for whatever is being worn
+function custom(w){var pt=$('#petPaint'),W=S.wear[S.buddy]||{},car=(slot==='ride'||slot==='garage')&&w.ride,h='',it=w[slot];
+ if(car){h='<h4>Colour <span class="zh">顏色</span></h4><div class="sws">'+swatches(w.paint,'p')+'</div>';
+  if(CARS[w.ride]){Object.keys(PARTS).forEach(function(k){var P=PARTS[k];h+='<h4>'+P[0]+' <span class="zh">'+P[1]+'</span></h4><div class="slots">'+P[2].map(function(o){var own=!o[0]||all||S.own.indexOf(k+':'+o[0])>-1;return '<button data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(w[k]===o[0])+'"><span class="zh">'+o[2]+'</span> '+o[4]+(own?'':' 🪙'+o[1])+'</button>'}).join('')+'</div>'});
+   h+='<h4><label for="plate">Number plate <span class="zh">車牌</span></label></h4><input id="plate" maxlength="7" autocomplete="off" placeholder="HIBIKI" value="'+safe(w.plate)+'">'}
+  else if(slot==='garage')h+='<p class="hint">Wheels, stickers, wings and number plates fit the special cars.</p>'}
+ else if(it&&MAIN[it])h='<h4>Colour <span class="zh">顏色</span></h4><div class="sws">'+swatches((w.tint||{})[it]||MAIN[it],'t')+'</div>';
+ pt.innerHTML=h;pt.hidden=!h;
+ function q(sel,f){pt.querySelectorAll(sel).forEach(function(b){b.onclick=function(){f(b)}})}
+ function colour(v){var n=PAINT.filter(function(x){return x[0]===v})[0];H.speak(n[1]);say('<span class="zh">'+n[1]+'</span> '+n[2]+' · '+n[3])}
+ q('[data-p]',function(b){W.paint=b.dataset.p;H.save();drawPet();drawItems();colour(b.dataset.p);refocus('[data-p="'+b.dataset.p+'"]')});
+ q('[data-t]',function(b){(W.tint=W.tint||{})[it]=b.dataset.t;H.save();redraw();colour(b.dataset.t);refocus('[data-t="'+b.dataset.t+'"]')});
+ q('[data-k]',function(b){var k=b.dataset.k,o=PARTS[k][2].filter(function(x){return x[0]===b.dataset.v})[0];H.speak(o[2]);
+  if(o[0]&&!all&&S.own.indexOf(k+':'+o[0])<0)return offer({id:k+':'+o[0],zh:o[2],py:o[3],en:o[4],cost:o[1],part:[k,o[0]]});W[k]=o[0];H.save();drawPet();drawItems();say(word({zh:o[2],py:o[3],en:o[4]}));refocus('[data-k="'+k+'"][data-v="'+o[0]+'"]')});
+ var n=$('#plate');if(n)n.oninput=function(){W.plate=n.value.trim();H.save();drawPet()}}
+function refocus(s){var b=document.querySelector('#petPaint '+s);if(b)b.focus()}
+// buying: say the price in Chinese, then ask once before spending
+function offer(i){var short=i.cost-S.coins;H.speak(i.zh+'，'+price(i.cost));
+ say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by levelling up in games.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
+ var b=$('#buy');if(b){b.focus();b.onclick=function(){if(S.coins<i.cost||S.own.indexOf(i.id)>-1)return;S.coins-=i.cost;S.own.push(i.id);var W=S.wear[S.buddy];if(i.part)W[i.part[0]]=i.part[1];else W.ride=i.id;H.save();redraw();cheer('yes');H.speak('我要買這個，謝謝');say('🎉 It\'s yours! '+word(i)+' · 🪙 '+S.coins+' left');if(window.App&&App.bar)App.bar()}}}
 function say(t){$('#petSay').innerHTML=t}
 function tap(id){var i=ITEM[id];H.speak(i.zh);
+ if(!open_(i)&&i.cost)return offer(i);
  if(!open_(i)){say(word(i)+'. '+(i.pl?'Get '+PETS[S.buddy].name+' to level '+i.pl+' to earn it.':'Reach level '+i.lv+' to unlock it. That is '+(xpFor(i.lv)-S.xp)+' more XP.'));return}
  var w=S.wear[S.buddy];if(w[i.slot]===id&&i.slot!=='scene')delete w[i.slot];else w[i.slot]=id;
  H.save();redraw();say(word(i));var b=$('#petItems [data-i="'+id+'"]');if(b)b.focus()}
@@ -261,6 +341,8 @@ function redraw(){drawPet();drawPicker();drawItems();cheer('hi')}
 window.Pets={
  start:function(h){H=h;S=h.S;
   if(!PETS[S.buddy])S.buddy='hibiki';if(!S.wear)S.wear={};
+  if(!S.own)S.own=[];
+  if(S.coins===undefined)S.coins=200+100*(learner(S.xp)-1); // a welcome gift, plus coins for levels already reached
   if(!S.keep)S.keep=ITEMS.filter(function(i){return S.xp>=i.xp}).map(function(i){return i.id}); // items earned under the earlier, faster rules
   if(!S.pxp){S.pxp={};S.pxp[S.buddy]=S.xp} // progress made before pets existed goes to the first buddy
   css();theme();
@@ -272,7 +354,8 @@ window.Pets={
   var l0=learner(before),l1=learner(after),got=ITEMS.filter(function(i){return S.keep.indexOf(i.id)<0&&(i.pl?i.pl>a&&i.pl<=b:i.lv>l0&&i.lv<=l1)}),m=[];
   if(got.length)m.push('🎁 Unlocked '+got.map(function(i){return '<span class="zh">'+i.zh+'</span> '+i.en}).join(', '));
   if(b>a)m.push('🐾 '+PETS[id].name+' is now level '+b);
+  var cash=100*(l1-l0)+50*(b-a);if(cash){pay(cash);m.push('🪙 +'+cash+' coins')}
   drawPet();drawPicker();if(got.length)drawItems();return m.join(' · ')},
- cheer:cheer,mini:mini,hearts:hearts,xpFor:xpFor
+ cheer:cheer,mini:mini,hearts:hearts,xpFor:xpFor,pay:pay
 };
 })();

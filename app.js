@@ -5,6 +5,8 @@ var TABS=[['home','🏠','Home'],['learn','📖','Learn'],['talk','🗣️','Spe
 // id, section, emoji, English, Chinese, tile colour (all dark enough for white text)
 var GAMES=[
  ['speed','#speed','⚡','Speed challenge','極速挑戰','#c2322b'],
+ ['serve','#speed','👂','Night market stall','夜市老闆','#7a2fb0'],
+ ['order','#speed','🍜','Order food','點餐','#a8480f'],
  ['pic','#play','🖼️','Picture quiz','看圖選字','#1f6fb2'],
  ['listen','#play','👂','Listen and pick','聽一聽','#7a45b8'],
  ['review','#speed','🔁','Daily review','每日複習','#2f6b3f'],
@@ -37,13 +39,20 @@ function sfx(k){beep(SFX[k],k==='no'||k==='out'?'sawtooth':'triangle',k==='no'||
 /* ---------- hooks into the pets ---------- */
 var cheer0=Pets.cheer,gain0=Pets.gain;
 Pets.cheer=function(k){if(SFX[k])sfx(k);cheer0(k)};
-Pets.gain=function(n,a,b){var m=gain0(n,a,b),w=week(),t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(bar,0);
- if(t1>t0){sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
+Pets.gain=function(n,a,b){var m=gain0(n,a,b),w=week(),t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(bar,0);if(note){m=(m?m+' · ':'')+note;note=''}
+ if(t1>t0){Pets.pay([30,60,100][t1-1]);sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
+/* ---------- game levels: win rounds to level up a game and earn coins ---------- */
+var WIN={'speed challenge':['speed',25,'Speed challenge'],'dragon boat':['boat',30,'Dragon boat race'],'scissors, rock, paper':['rps',20,'Scissors, rock, paper'],'ring toss':['ring',17,'Ring toss'],shuttlecock:['kick',12,'Shuttlecock kick'],'lantern riddles':['lamp',16,'Lantern riddles'],review:['review',20,'Daily review'],'board cleared':['memory',0,'Memory match'],speaking:['talk',16,'Everyday speaking'],stall:['serve',19,'Night market stall'],ordering:['order',18,'Order food'],sentences:['sent',10,'Sentence building'],dialogue:['dial',10,'Dialogues']};
+var note='';
+window.Levels={of:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][0]:1},need:function(l){return 2+Math.floor(l/3)},won:function(id){return S&&S.gl&&S.gl[id]?S.gl[id][1]:0},
+ did:function(why,n,kind){if(!Q)return;var g=why==='perfect round'||why==='good round'?[kind,0,(GAMES.filter(function(x){return x[0]===kind})[0]||[])[3]]:WIN[why];
+  if(why&&why.indexOf('plan week')===0){Pets.pay(150);note='🪙 +150 coins'}if(!g||n<g[1])return;S.gl=S.gl||{};var r=S.gl[g[0]]||(S.gl[g[0]]=[1,0]);if(r[0]>=20)return;r[1]++;
+  if(r[1]>=this.need(r[0])){r[0]++;r[1]=0;var c=50+10*r[0];Pets.pay(c);note='🎮 '+g[2]+' level '+r[0]+' · 🪙 +'+c+' coins'}}};
 function tier(x){return CERT.filter(function(c){return x>=c[0]}).length}
 function week(){var d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);var k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(!S)S={};if(!S.week||S.week.k!==k)S.week={k:k,xp:0};return S.week}
 
 /* ---------- shell ---------- */
-function bar(){if(!Q)return;$('#topFace').innerHTML=Pets.mini();$('#topXp').textContent='⭐ '+S.xp+' XP';var w=week().xp,n=CERT[tier(w)];
+function bar(){if(!Q)return;$('#topFace').innerHTML=Pets.mini();$('#topXp').textContent='⭐ '+S.xp;$('#topCoin').textContent='🪙 '+S.coins;var w=week().xp,n=CERT[tier(w)];
  $('#goal').innerHTML='<h2>This week\'s certificate <span class="zh">獎狀</span></h2><p>'+(n?(n[0]-w)+' XP to go for '+n[1]+' '+n[2]+'. It starts again every Monday.':'🥇 Gold for this week. Amazing work!')+'</p><div class="steps">'+CERT.map(function(c,i){var lo=i?CERT[i-1][0]:0;return '<span><div><i style="width:'+Math.max(0,Math.min(100,(w-lo)/(c[0]-lo)*100))+'%"></i></div>'+c[1]+' '+c[2]+' '+c[0]+'</span>'}).join('')+'</div>'}
 window.Shell={play:function(id,unit){if(location.hash!=='#play'){view='play';location.hash='play';}show('play');if(unit)$('#gameUnit').value=unit;play(id)},go:function(v){location.hash=v;show(v)},id:function(){return run},stop:function(){return ++run}};
 function show(v){if(!VIEWS[v])v='home';view=v;stop();
@@ -53,11 +62,11 @@ function show(v){if(!VIEWS[v])v='home';view=v;stop();
  window.scrollTo(0,0)}
 function stop(){run++;var b=$('#festPick [aria-pressed=true]');if(b)b.click()} // also resets any traditional game that is running
 function lobby(){game=null;['#gbar','#speed','#play','#fest'].forEach(function(s){$(s).hidden=true});$('#lobby').hidden=false;
- $('#lobbyGrid').innerHTML=GAMES.map(function(g,i){return '<button class="game'+(i?'':' hero')+'" data-g="'+g[0]+'" style="background:'+g[5]+'"><span aria-hidden="true">'+g[2]+'</span><b>'+g[3]+'</b><i>'+g[4]+'</i>'+(i?'':'<em>60 seconds. Three hearts. Beat the other pets!</em><div class="crew">'+Object.keys(PET).map(function(p){return Pets.mini(p,true)}).join('')+'</div>')+'</button>'}).join('');
+ $('#lobbyGrid').innerHTML=GAMES.map(function(g,i){return '<button class="game'+(i?'':' hero')+'" data-g="'+g[0]+'" style="background:'+g[5]+'"><span aria-hidden="true">'+g[2]+'</span><b>'+g[3]+'</b><i>'+g[4]+'</i>'+(g[0]==='cards'?'':'<small class="glv">Level '+Levels.of(g[0])+' · '+'●'.repeat(Levels.won(g[0]))+'○'.repeat(Math.max(0,Levels.need(Levels.of(g[0]))-Levels.won(g[0])))+'</small>')+(i?'':'<em>60 seconds. Three hearts. Beat the other pets!</em><div class="crew">'+Object.keys(PET).map(function(p){return Pets.mini(p,true)}).join('')+'</div>')+'</button>'}).join('');
  all('.game').forEach(function(b){b.onclick=function(){play(b.dataset.g)}})}
 function play(id){var g=GAMES.filter(function(x){return x[0]===id})[0];game=id;run++;sfx('tick');$('#lobby').hidden=true;
  ['#speed','#play','#fest'].forEach(function(s){$(s).hidden=s!==g[1]});$('#gbar').hidden=false;$('#gname').innerHTML=g[2]+' '+g[3]+' <span class="zh">'+g[4]+'</span>';
- if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else if(id==='review')Path.review();else menu();
+ if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else if(id==='review')Path.review();else if(id==='serve')Food.serve();else if(id==='order')Food.order();else menu();
  window.scrollTo(0,0);$('#gback').focus({preventScroll:true})}
 
 /* ---------- speed challenge ---------- */
@@ -67,12 +76,12 @@ function menu(){run++;$('#speedStage').innerHTML='<p class="en">Answer as many a
 function count(L){var me=++run,n=3,st=$('#speedStage');(function t(){if(run!==me)return;if(!n){sfx('go');return race(L,me)}
  st.innerHTML='<div class="count" aria-live="assertive">'+['','一','二','三'][n]+'</div><p class="en">'+['','yī','èr','sān'][n]+'</p>';sfx('tick');n--;setTimeout(t,850)})()}
 function pool(){var o=[];Q.UNITS.forEach(function(u){if(S.band==='all'||u.band===S.band)u.words.forEach(function(w){o.push({zh:w.zh,py:w.py,en:w.en,pic:w.pic,u:u.id})})});return o}
-function race(L,me){var st=$('#speedStage'),ids=[S.buddy].concat(Q.shuffle(Object.keys(PET).filter(function(i){return i!==S.buddy}))),sc=[0,0,0,0],sp=Q.shuffle([.85,1,1.15]),ws=pool(),T=60,left=T,hp=3,combo=0,ok=0,miss=[],last='',tm=performance.now(),acc=0,ended=false;
+function race(L,me){var hard=1+.03*(Levels.of('speed')-1),st=$('#speedStage'),ids=[S.buddy].concat(Q.shuffle(Object.keys(PET).filter(function(i){return i!==S.buddy}))),sc=[0,0,0,0],sp=Q.shuffle([.85,1,1.15]),ws=pool(),T=60,left=T,hp=3,combo=0,ok=0,miss=[],last='',tm=performance.now(),acc=0,ended=false;
  st.innerHTML='<div class="board">'+ids.map(function(id,i){return '<div class="rider'+(i?'':' you')+'">'+Pets.mini(id,i>0)+'<span>'+PET[id][0]+'</span><div><i style="background:'+PET[id][1]+'"></i></div><u>0</u></div>'}).join('')+'</div><div class="clock"><i></i></div><div class="srow2"><span id="sHp">'+Pets.hearts(3)+'</span><span id="sCombo"></span><span id="sTime">60</span></div><div id="sq"></div>';
  var R=all('.rider',st);
  function draw(){var m=Math.max.apply(null,[12].concat(sc));R.forEach(function(r,i){$('i',r).style.width=sc[i]/m*100+'%';$('u',r).textContent=sc[i]});$('#sCombo').textContent=combo>=5?'🔥 x2 double points!':combo>1?combo+' in a row':''}
  (function loop(t){if(run!==me||ended)return;var d=Math.max(0,Math.min(250,t-tm))/1000;tm=t;if(!document.hidden){left-=d;acc+=d}
-  if(acc>=1){acc-=1;for(var i=1;i<4;i++)if(Math.random()<L.rate*sp[i-1])sc[i]+=Math.random()<.35?2:1;draw();if(left<6&&left>0)sfx('tick')}
+  if(acc>=1){acc-=1;for(var i=1;i<4;i++)if(Math.random()<L.rate*sp[i-1]*hard)sc[i]+=Math.random()<.35?2:1;draw();if(left<6&&left>0)sfx('tick')}
   $('.clock i',st).style.width=Math.max(0,left/T*100)+'%';$('.clock',st).classList.toggle('low',left<10);$('#sTime').textContent=Math.max(0,Math.ceil(left));
   if(left<=0)return end();requestAnimationFrame(loop)})(tm);
  function q(){if(run!==me||ended)return;var w;do{w=ws[Math.floor(Math.random()*ws.length)]}while(w.zh===last);last=w.zh;
@@ -90,12 +99,13 @@ function race(L,me){var st=$('#speedStage'),ids=[S.buddy].concat(Q.shuffle(Objec
   if(ok)Q.addXP(Math.min(60,sc[0])+[15,8,5,3][pl],'speed challenge')}
  draw();q()}
 
-window.App={start:function(q){Q=q;S=q.S;week();
+window.App={bar:function(){bar()},start:function(q){Q=q;S=q.S;week();
  var on=$('header nav');if(on)on.remove();
- document.body.insertAdjacentHTML('afterbegin','<div class="top"><div><span class="face" id="topFace"></span><b>Hibiki and Friends\'<br>Mandarin Quest</b><span class="pill" id="topXp"></span><button class="mute" id="mute"></button></div></div><nav class="tabsbar" aria-label="Main">'+TABS.map(function(t){return '<a href="#'+t[0]+'" data-v="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+'</a>'}).join('')+'</nav>');
+ document.body.insertAdjacentHTML('afterbegin','<div class="top"><div><span class="face" id="topFace"></span><b>Hibiki and Friends\'<br>Mandarin Quest</b><span class="pill" id="topXp" title="XP"></span><button class="pill coin" id="topCoin" title="Coins: open the special garage"></button><button class="mute" id="mute"></button></div></div><nav class="tabsbar" aria-label="Main">'+TABS.map(function(t){return '<a href="#'+t[0]+'" data-v="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+'</a>'}).join('')+'</nav>');
  $('#play').insertAdjacentHTML('beforebegin','<section id="lobby"><div class="wrap"><h2 class="h2">Choose a game <span class="zh">選遊戲</span></h2><p class="lead">Words come from the year you picked on Home.</p><div class="lobby" id="lobbyGrid"></div></div></section><div id="gbar"><div class="wrap gbar"><button class="btn ghost" id="gback">◀ All games</button><h2 id="gname"></h2></div></div><section id="speed"><div class="wrap"><div class="cheer"></div><div class="stage" id="speedStage"></div></div></section>');
  $('#lvlBadge').parentNode.insertAdjacentHTML('afterend','<div class="goal" id="goal"></div><button class="btn go" id="goPlay">⚡ Play a speed challenge</button>');
  $('#goPlay').onclick=function(){location.hash='play';show('play');play('speed')};
+ $('#topCoin').onclick=function(){location.hash='home';show('home');$('[data-s=garage]').click();setTimeout(function(){$('#petSlots').scrollIntoView();window.scrollBy(0,-130)},60)};
  $('#gback').onclick=function(){stop();lobby();window.scrollTo(0,0)};
  var m=$('#mute');function mt(){m.textContent=S.mute?'🔇':'🔊';m.setAttribute('aria-label',S.mute?'Turn game sounds on':'Turn game sounds off')}mt();m.onclick=function(){S.mute=!S.mute;Q.save();mt();sfx('yes')};
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petPick'))setTimeout(bar,0)});

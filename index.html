@@ -255,8 +255,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </ul>
 </article>
 
-<article class="unit" data-unit="travel" data-band="34" data-zh="交通" data-en="Getting around">
-<h3><span class="zh">交通</span> Getting around</h3><p class="band">Years 3 – 4</p>
+<article class="unit" data-unit="travel" data-band="34" data-zh="交通工具" data-en="Transport">
+<h3><span class="zh">交通工具</span> Transport</h3><p class="band">Years 3 – 4</p>
 <ul class="words">
 <li data-zh="公車" data-py="gōngchē" data-en="bus" data-pic="🚌"><b>公車</b><i>gōngchē</i><span>🚌 bus</span></li>
 <li data-zh="火車" data-py="huǒchē" data-en="train" data-pic="🚆"><b>火車</b><i>huǒchē</i><span>🚆 train</span></li>
@@ -552,12 +552,13 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <li>Topics follow the everyday themes taught in primary Chinese programs across NSW, VIC and QLD: greetings, numbers, colours, animals, family, food, school and simple sentences. I grouped them into Prep–2, Years 3–4 and Years 5–6 myself, and they aren't matched to specific syllabus outcomes yet.</li>
 <li>Speaking comes first. Each session teaches a few everyday phrases by listening and repeating, asks for them again from memory a moment later, then brings them back after 1, 3, 7, 14 and 30 days. The microphone check is optional and off until someone turns it on. When it is on, the browser may send the sound to Google or Apple to turn it into text. This site doesn't record or keep it. It checks the words, not the finer points of tones.</li>
 <li>Taiwan pages follow the traditional calendar. Lunar festival dates are filled in up to 2030.</li>
+<li>Coins are pretend money. They come from levelling up in games, reaching new levels, finishing plan weeks and earning passport stamps, and they buy vehicles and extras in the special garage. Nothing on this site costs real money.</li>
 <li>The year plan has 40 weeks in four terms. Each term goes back over the same eight topics in a harder way: pictures, listening, reading, then tones. A learner can finish up to two plan weeks in one calendar week, so they can catch up but not rush through. Daily review brings words back after 1, 3, 7, 14 and 30 days.</li>
 <li>All characters are Traditional (繁體字) with Hanyu Pinyin. Words follow Taiwan usage, such as 無尾熊 for koala and 澳洲 for Australia.</li>
 <li>Sound uses one gentle female Taiwan Mandarin voice where there is one: Google's in Chrome, or the device's own in other browsers. Some devices have no Chinese voice installed.</li>
 <li><b>Put it on your phone like an app.</b> iPhone or iPad: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the menu, then Install app or Add to Home screen. Do this first, because the app may keep its own XP, separate from the browser.</li>
 <li>XP, levels, badges, pets and outfits are saved in this browser only.</li>
-<li>XP goes to whichever pet is chosen at the time, so each pet has its own level. There are 40 learner levels, about one for each school week, and most outfits and rides unlock with them. The gold collar, cape and wings are earned by levelling up a pet. Every item says its Chinese name when tapped.</li>
+<li>XP goes to whichever pet is chosen at the time, so each pet has its own level. There are 40 learner levels, about one for each school week, and most outfits and transport unlock with them. The gold collar, cape and wings are earned by levelling up a pet. Every item says its Chinese name when tapped.</li>
 </ul>
 <p style="margin:14px 0 0"><button class="btn ghost" id="petAll" aria-pressed="false">Preview every item</button> <button class="btn ghost" id="micBtn" aria-pressed="false" hidden></button></p>
 </div>
@@ -570,6 +571,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <script src="path.js"></script>
 <script src="speak.js"></script>
 <script src="culture.js"></script>
+<script src="food.js"></script>
 
 <script>
 (function(){
@@ -593,7 +595,7 @@ var b=Object.keys(S.badges).filter(function(id){return byId[id]}).map(function(i
 $('#badges').innerHTML=b.length?'Badges: '+b.join(' '):'Badges: none yet. Get 10 right in a topic to earn one.'}
 var toastT;
 function toast(msg,big){var t=$('#toast');t.innerHTML=msg;t.className='show'+(big?' big':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},big?2800:1300)}
-function addXP(n,why){if(window.Path)Path.did(why);var before=rankOf(S.xp),was=S.xp;S.xp+=n;var news=Pets.gain(n,was,S.xp);save();render();var after=rankOf(S.xp);
+function addXP(n,why,kind){if(window.Levels)Levels.did(why,n,kind);if(window.Path)Path.did(why);var before=rankOf(S.xp),was=S.xp;S.xp+=n;var news=Pets.gain(n,was,S.xp);save();render();var after=rankOf(S.xp);
 if(after>before)toast('🎉 Level up! You are now <span class="zh">'+RANKS[after][1]+'</span> '+RANKS[after][2]+(news?'<br>'+news:''),true);else if(news)toast(news,true);else toast('+'+n+' XP'+(why?' · '+why:''))}
 function correct(id,kind){if(window.Path)Path.right(id,kind);S.right[id]=(S.right[id]||0)+1;if(S.right[id]>=10&&!S.badges[id]){S.badges[id]=1;save();render();toast('🏅 New badge: '+byId[id].en+'!',true)}else save()}
 
@@ -646,7 +648,7 @@ else{b.classList.add('bad');Pets.cheer('out');$('#fb').innerHTML='Out of hearts!
 speak(w.zh);setTimeout(function(){if(!st.contains(live))return;q++;if(hearts)ask();else done()},ok?1400:2600)}})}
 function done(){var perfect=score===order.length;
 st.innerHTML='<div class="podium'+(score>=4?' hop':'')+'">'+Pets.mini(null,false,hearts?'happy':'')+'</div><h3>'+(hearts?'':'Out of hearts this time. ')+'You got '+score+' out of '+order.length+' on the first try</h3><p class="stars">'+(score>=5?'⭐⭐⭐':score>=3?'⭐⭐':score>=1?'⭐':'Keep trying!')+'</p>'+(perfect?'<p>Perfect round! +15 bonus XP</p>':'')+'<div class="row"><button class="btn" id="re">Play again</button></div>';
-if(perfect)addXP(15,'perfect round');$('#re').onclick=function(){quiz(kind)}}
+if(perfect)addXP(15,'perfect round',kind);else if(hearts&&score>=order.length-1)addXP(5,'good round',kind);$('#re').onclick=function(){quiz(kind)}}
 ask()}
 
 function memory(){var u=unit(),st=$('#stage'),ws=shuffle(u.words.slice()).slice(0,6),deck=[];
@@ -692,7 +694,7 @@ Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuff
 setBand(S.band||'p2');
 App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 var KIT={S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS};
-Path.start(KIT);Speak.start(KIT);Culture.start(KIT);
+Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>

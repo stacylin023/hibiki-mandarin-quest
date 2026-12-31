@@ -100,5 +100,5 @@ window.Speak={start:function(q){Q=q;S=q.S;S.srs=S.srs||{};
  $('#goPlay').className='btn ghost go';$('#plan').insertAdjacentHTML('afterend','<button class="btn go" id="goSpeak"></button>');$('#goSpeak').onclick=function(){Shell.go('talk');session()};
  $('#micBtn').onclick=function(){S.mic=S.mic===1?0:1;Q.save();micLabel()};micLabel();this.band();
  window.addEventListener('hashchange',function(){if($('#speak').hidden&&run)menu();label()})},
- band:function(){if(!Q)return;cur=null;draw();menu();label()},data:SETS,score:score};
+ band:function(){if(!Q)return;cur=null;draw();menu();label()},data:SETS,score:score,mic:micOn,hear:hear};
 })();

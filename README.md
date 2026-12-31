@@ -11,6 +11,7 @@ Play it: https://stacylin023.github.io/hibiki-mandarin-quest/
 - `manifest.webmanifest`, `sw.js`: let phones install it as an app
 - `speak.js`: everyday speaking phrases and practice
 - `culture.js`: Taiwan seasons, festivals and everyday life (lunar festival dates to 2030)
+- `food.js`: Taiwan food menu, the night market stall and the ordering game
 - `path.js`: the 40-week year plan and daily review
 
 ## Adding high school years
