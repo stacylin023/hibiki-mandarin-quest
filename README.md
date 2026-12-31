@@ -12,6 +12,7 @@ Play it: https://stacylin023.github.io/hibiki-mandarin-quest/
 - `speak.js`: everyday speaking phrases and practice
 - `culture.js`: Taiwan seasons, festivals and everyday life (lunar festival dates to 2030)
 - `food.js`: Taiwan food menu, the night market stall and the ordering game
+- `stall.js`: the night market cooking game
 - `map.js`: the journey around Taiwan, with 18 places
 - `map3d.js`: the 3D map on Home, drawn with `three.min.js` (three.js r149, MIT licence)
 - `guide.js`: the How to play guide

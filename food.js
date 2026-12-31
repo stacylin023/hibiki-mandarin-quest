@@ -43,35 +43,7 @@ function draw(){var el=$('#foodMenu');if(!el)return;
  all('#foodMenu [data-f]').forEach(function(b){b.onclick=function(){grp=b.dataset.f;draw();$('#foodMenu [data-f="'+grp+'"]').focus()}});
  all('#foodMenu [data-z]').forEach(function(b){b.onclick=function(){Q.speak(b.dataset.z)}});$('#fServe').onclick=function(){Shell.play('serve')};$('#fOrder').onclick=function(){Shell.play('order')}}
 
-/* ---------- 1. run a stall: listen and serve ---------- */
-var LV=[['第一天','First day','One dish at a time, spoken slowly','#1d7a55',.65],['生意不錯','Getting busy','Two dishes, with numbers','#1f6fb2',.8],['超級忙','Rush hour','Everyday speed, with sugar, ice and takeaway','#c2322b',1]];
-function serve(){Shell.stop();var st=$('#speedStage');st.innerHTML='<div class="huge">👂</div><h3><span class="zh">夜市老闆</span> You run the stall!</h3><p class="note" style="margin:0 auto">Customers tell you what they want. Listen carefully, put it on the tray and serve it.</p><div class="levels">'+LV.map(function(l,i){return '<button class="level" data-i="'+i+'" style="background:'+l[3]+'"><b><span class="zh">'+l[0]+'</span> '+l[1]+'</b>'+l[2]+'</button>'}).join('')+'</div>';
- all('#speedStage .level').forEach(function(b){b.onclick=function(){shift(+b.dataset.i)}})}
-function order_(lv){var g=pick(['night','morning','noodle']),m=Q.shuffle(foods(g)),o={it:[],menu:null};
- if(lv===2&&Math.random()<.6){g='night';m=Q.shuffle(foods(g));var tea=m.filter(function(f){return f.zh==='珍珠奶茶'})[0];m=[tea].concat(m.filter(function(f){return f!==tea}))}
- var n=lv?2:1;for(var i=0;i<n;i++)o.it.push([m[i],lv?1+Math.floor(Math.random()*3):1]);
- if(lv===2){o.way=pick(WAY);if(o.it[0][0].zh==='珍珠奶茶'){o.it[0][1]=1;o.sugar=pick(SUGAR);o.ice=pick(ICE);o.it.reverse()}}
- o.menu=Q.shuffle(o.it.map(function(x){return x[0]}).concat(Q.shuffle(foods().filter(function(f){return !o.it.some(function(x){return x[0]===f})})).slice(0,6-n)));
- var a=o.it.map(function(x){return qty(x[0],x[1])+x[0].zh}),b=o.it.map(function(x){return qpy(x[0],x[1])+' '+x[0].py}),e=o.it.map(function(x){return x[1]+' × '+x[0].en});
- var ex=[o.sugar,o.ice,o.way].filter(Boolean);
- o.zh=pick(['老闆，我要','你好，我要'])+a.join('跟')+(o.sugar?'，'+o.sugar[0]+o.ice[0]:'')+(o.way?'，'+o.way[0]:'')+'。';o.py='wǒ yào '+b.join(' gēn ')+(ex.length?', '+ex.map(function(x){return x[1]}).join(', '):'');o.en=e.concat(ex.map(function(x){return x[2]})).join(', ');return o}
-function shift(lv){var me=Shell.stop(),n=0,good=0,hp=3,st=$('#speedStage'),who=Q.shuffle(Object.keys(PET).filter(function(k){return k!==S.buddy}));
- function live(){return Shell.id()===me}
- function next(){if(!live())return;if(!hp||n>=5)return end();n++;var o=order_(lv),tray={},opt={},miss=0,busy=false;
-  function say(r){Q.speak(o.zh,r)}
-  function drawT(msg){st.innerHTML=Pets.hearts(hp)+'<p class="hint">Customer '+n+' of 5</p><div class="cust">'+Pets.mini(who[n%3],true)+'<div><button class="btn" id="oH">🔊 Hear the order</button><button class="btn ghost" id="oS">🐢 Slowly</button><button class="btn ghost" id="oW">👀 Show words</button></div></div><div id="oT">'+(miss>1||o.shown?words():'')+'</div><div class="menu6">'+o.menu.map(function(f,i){return '<div class="dish'+(tray[i]?' on':'')+'"><button data-a="'+i+'"><span>'+f.pic+'</span><b class="zh">'+f.zh+'</b></button>'+(tray[i]?'<em>'+tray[i]+'</em><button class="minus" data-m="'+i+'" aria-label="Take one '+f.en+' away">−</button>':'')+'</div>'}).join('')+'</div>'+(lv===2?(o.sugar?row('sugar',SUGAR)+row('ice',ICE):'')+row('way',WAY):'')+'<div class="row"><button class="btn" id="oGo" style="font-size:20px">Serve! <span class="zh">好了！</span></button></div><p class="fb" aria-live="polite">'+(msg||'')+'</p>';
-   $('#oH').onclick=function(){say(LV[lv][4])};$('#oS').onclick=function(){say(.45)};$('#oW').onclick=function(){o.shown=1;miss=Math.max(miss,1);$('#oT').innerHTML=words()};
-   all('[data-a]').forEach(function(b){b.onclick=function(){var i=b.dataset.a;tray[i]=Math.min(3,(tray[i]||0)+1);drawT();var x=$('[data-a="'+i+'"]');if(x)x.focus({preventScroll:true})}});all('[data-m]').forEach(function(b){b.onclick=function(){tray[b.dataset.m]--;drawT()}});
-   all('[data-o]').forEach(function(b){b.onclick=function(){opt[b.dataset.o]=+b.dataset.v;drawT()}});$('#oGo').onclick=go}
-  function row(k,l){return '<div class="slots" style="justify-content:center;margin:6px 0">'+l.map(function(x,i){return '<button data-o="'+k+'" data-v="'+i+'" aria-pressed="'+(opt[k]===i)+'"><span class="zh">'+x[0]+'</span></button>'}).join('')+'</div>'}
-  function words(){return '<p class="q"><span class="zh" style="font-size:23px">'+o.zh+'</span></p><p class="py2">'+o.py+'</p>'}
-  function go(){if(busy)return;var ok=o.menu.every(function(f,i){var w=o.it.filter(function(x){return x[0]===f})[0];return (tray[i]||0)===(w?w[1]:0)})&&['sugar','ice','way'].every(function(k){return !o[k]||opt[k]===({sugar:SUGAR,ice:ICE,way:WAY})[k].indexOf(o[k])});
-   if(ok){busy=true;if(!miss)good++;o.it.forEach(function(x){learn(x[0])});Q.correct('food');Pets.cheer('yes');$('#oT').innerHTML=words()+'<p>'+o.en+'</p>';$('#speedStage .fb').innerHTML='😋 <span class="zh">謝謝老闆！</span> xièxie lǎobǎn';Q.speak('謝謝老闆');setTimeout(next,2300);return}
-   miss++;hp--;Pets.cheer(hp?'no':'out');if(!hp){busy=true;drawT('Out of hearts! They wanted: '+o.en);$('#oT').innerHTML=words();$('#oGo').disabled=true;setTimeout(next,3200);return}
-   var none=!Object.keys(tray).some(function(i){return tray[i]});drawT(none?'The tray is empty. Tap the dishes you heard.':'Not quite what they asked for. Listen again!');say(LV[lv][4]*.85)}
-  drawT();say(LV[lv][4])}
- function end(){Shell.stop();Q.save();st.innerHTML='<div class="podium">'+Pets.mini(null,false,good>2?'happy':'')+'</div><h3>'+(hp?'The stall is closed. Well done!':'Out of hearts this time!')+'</h3><p>'+good+' of 5 orders right the first time, without help.</p><div class="row"><button class="btn" id="fA">Open again</button><button class="btn ghost" id="fL">Change level</button></div>';$('#fA').onclick=function(){shift(lv)};$('#fL').onclick=serve;Q.addXP(good*(5+lv*2)+4,'stall')}
- next()}
+function serve(){Stall.menu()} // the cooking game is in stall.js
 
 /* ---------- 2. order food: listen to the seller and answer out loud ---------- */
 function order(){var me=Shell.stop(),st=$('#speedStage'),g=pick(['night','morning','noodle']),m=Q.shuffle(foods(g)),a=m[0],na=1+Math.floor(Math.random()*2),b=m[1],tea=a.zh==='珍珠奶茶'?a:b.zh==='珍珠奶茶'?b:null,way=pick(WAY),su=pick(SUGAR),ic=pick(ICE);
@@ -104,6 +76,6 @@ function order(){var me=Shell.stop(),st=$('#speedStage'),g=pick(['night','mornin
  function end(){Shell.stop();[a,b].forEach(learn);Q.save();st.innerHTML='<div class="podium">'+Pets.mini(null,false,'happy')+'</div><div class="huge">'+a.pic+b.pic+'</div><h3>Your food is ready! <span class="zh">請慢用！</span></h3><p>You managed '+score+' of '+asked+' steps by yourself.</p><div class="row"><button class="btn" id="fA">Order something else</button></div>';Q.speak('請慢用');$('#fA').onclick=order;Q.addXP(score*4+6,'ordering')}
  step(0)}
 
-window.Food={start:function(q){Q=q;S=q.S;draw()},draw:function(){if(Q)draw()},serve:serve,order:order,data:FOOD,cn:cn,
+window.Food={learn:learn,start:function(q){Q=q;S=q.S;draw()},draw:function(){if(Q)draw()},serve:serve,order:order,data:FOOD,cn:cn,
  words:function(){return FOOD.map(function(f){return{zh:f.zh,py:f.py,en:f.en,pic:f.pic,u:'food',b:'dish',k:'f:'+f.zh}})}};
 })();
