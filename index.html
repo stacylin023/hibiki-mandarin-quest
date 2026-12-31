@@ -6,6 +6,10 @@
 <title>Hibiki and Friends' Mandarin Quest | Learn Traditional Chinese for Kids</title>
 <meta name="description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free Traditional Chinese games, sentences, dialogues and worksheets for primary school kids.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Hibiki">
+<meta name="theme-color" content="#b23c2c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hibiki and Friends' Mandarin Quest">
 <meta property="og:title" content="Hibiki and Friends' Mandarin Quest">
@@ -18,6 +22,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
 <link rel="stylesheet" href="pets.css">
 <link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="app.css">
 
 <style>
 :root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
@@ -315,6 +321,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <li>Topics follow the everyday themes taught in primary Chinese programs across NSW, VIC and QLD: greetings, numbers, colours, animals, family, food, school and simple sentences. I grouped them into Prep–2, Years 3–4 and Years 5–6 myself, and they aren't matched to specific syllabus outcomes yet.</li>
 <li>All characters are Traditional (繁體字) with Hanyu Pinyin. Words follow Taiwan usage, such as 無尾熊 for koala and 澳洲 for Australia.</li>
 <li>Sound uses one gentle female Taiwan Mandarin voice where there is one: Google's in Chrome, or the device's own in other browsers. Some devices have no Chinese voice installed.</li>
+<li><b>Put it on your phone like an app.</b> iPhone or iPad: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the menu, then Install app or Add to Home screen. Do this first, because the app may keep its own XP, separate from the browser.</li>
 <li>XP, levels, badges, pets and outfits are saved in this browser only.</li>
 <li>XP goes to whichever pet is chosen at the time, so each pet has its own level. Outfits and rides unlock by total XP and are shared by all four. Every item says its Chinese name when tapped.</li>
 </ul>
@@ -325,6 +332,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="pets.js"></script>
 <script src="learn.js"></script>
+<script src="app.js"></script>
 
 <script>
 (function(){
@@ -443,7 +451,9 @@ $('#newSheet').onclick=makeSheet;$('#printSheet').onclick=function(){window.prin
 Pets.start({S:S,save:save,speak:speak});
 Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 setBand(S.band||'p2');
+App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 })();
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 </body>
 </html>

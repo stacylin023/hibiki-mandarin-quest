@@ -1,0 +1,74 @@
+/* App shell (top bar, tabs, game lobby), arcade look and the speed challenge */
+:root{--font:"Nunito","Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.top{position:sticky;top:0;z-index:8;background:var(--red);color:var(--red-ink)}
+.top>div{max-width:960px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px;min-height:58px}
+.top .face{width:44px;height:44px;flex:none;border-radius:50%;background:#fff3b0;overflow:hidden}
+.top .face svg{width:44px;height:44px;display:block}
+.top b{font-size:17px;font-weight:900;line-height:1.1;flex:1;min-width:0}
+.pill{background:#fff;color:#2b2118;border-radius:99px;padding:5px 12px;font-weight:900;font-size:15px;white-space:nowrap}
+.mute{font:inherit;font-size:20px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff33;cursor:pointer;flex:none}
+.tabsbar{position:fixed;z-index:8;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabsbar a{flex:1;min-width:0;text-align:center;text-decoration:none;color:var(--muted);font-weight:800;font-size:13px;padding:6px 0 7px}
+.tabsbar a span{display:block;font-size:24px;line-height:1.2}
+.tabsbar a[aria-current]{color:var(--red);box-shadow:inset 0 4px 0 var(--red)}
+@media(min-width:800px){body{padding-bottom:30px}.tabsbar{position:sticky;top:58px;bottom:auto;border:0;border-bottom:2px solid var(--line);justify-content:center}.tabsbar a{flex:none;width:130px;font-size:16px;padding:9px 0}.tabsbar a span{display:inline;font-size:20px;margin-right:6px}.tabsbar a[aria-current]{box-shadow:inset 0 -4px 0 var(--red)}}
+#toast{bottom:92px}
+/* chunky, pressable buttons */
+.btn,.opt,.tile,.game,.level{box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 28%,var(--surface2));transition:transform .08s,box-shadow .08s}
+.btn:active,.opt:active,.tile:active,.game:active,.level:active{transform:translateY(4px);box-shadow:none}
+.opt{border-radius:18px}
+.opt:disabled{box-shadow:none}
+#play>.wrap>h2,#play>.wrap>.lead,#fest>.wrap>h2,#fest>.wrap>.lead,#tabs,#festPick{display:none}
+/* lobby */
+.lobby{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:8px}
+@media(min-width:620px){.lobby{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.game{font:inherit;text-align:left;border:0;border-radius:22px;padding:14px;min-height:138px;cursor:pointer;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.game span{font-size:46px;line-height:1;margin-bottom:auto}
+.game b{font-size:18px;font-weight:900;line-height:1.15;margin-top:10px}
+.game i{font-style:normal;font-family:var(--zh);font-weight:700;font-size:15px}
+.game.hero{grid-column:1/-1;min-height:170px;padding-right:44%}
+.game.hero b{font-size:27px}
+.game.hero em{font-style:normal;font-weight:700;font-size:15px}
+.game.hero .crew{position:absolute;right:4px;bottom:-8px;width:44%;max-width:330px;display:grid;grid-template-columns:repeat(2,1fr)}
+.crew svg{width:100%;display:block}
+@media(min-width:620px){.game.hero .crew{grid-template-columns:repeat(4,1fr);width:52%;max-width:none}.game.hero{padding-right:53%}}
+.gbar{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
+.gbar h2{margin:0;font-size:22px;line-height:1.2}
+/* weekly certificate */
+.goal{margin-top:14px;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.goal h2{margin:0 0 2px;font-size:18px}
+.goal p{margin:0;font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;font-weight:800;font-size:14px}
+.steps div{height:12px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:5px}
+.steps div i{display:block;height:100%;background:var(--gold)}
+.go{display:block;width:100%;margin-top:14px;font-size:20px;padding:14px}
+/* speed challenge */
+.levels{display:grid;gap:10px;max-width:520px;margin:14px auto 0}
+.level{font:inherit;text-align:left;color:#fff;border:0;border-radius:18px;padding:12px 16px;cursor:pointer}
+.level b{display:block;font-size:20px;font-weight:900}
+.board{display:grid;gap:5px;margin:0 0 10px}
+.rider{display:grid;grid-template-columns:40px 62px minmax(0,1fr) 34px;align-items:center;gap:8px;text-align:left;font-weight:800;font-size:15px}
+.rider svg{width:40px;height:40px;display:block}
+.rider div{height:20px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.rider div i{display:block;height:100%;width:0;border-radius:99px;transition:width .3s}
+.rider u{text-decoration:none;font-weight:900;font-size:18px;text-align:right}
+.rider.you{background:var(--surface2);border-radius:14px}
+.rider.you div{background:var(--surface)}
+.clock{height:16px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.clock i{display:block;height:100%;background:var(--green)}
+.clock.low i{background:#e0453a}
+.srow2{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin:6px 0}
+.srow2 .hearts{margin:0}
+.count{font-size:120px;font-weight:900;line-height:1.1;color:var(--red);font-family:var(--zh);animation:pop .8s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}}
+.ask{font-size:40px;font-weight:900;margin:4px 0;line-height:1.25}
+.podium3{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:0 auto 12px;max-width:460px}
+.podium3>div{flex:1;min-width:0;font-weight:800;font-size:15px}
+.podium3 svg{width:100%;max-width:110px;display:block;margin:auto}
+.podium3 p{margin:0;color:#fff;font-weight:900;font-size:24px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.tabsbar a:focus-visible,.game:focus-visible,.level:focus-visible,.mute:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media print{.top,.tabsbar,#lobby,#speed,#gbar{display:none!important}body{padding:0}}
+#gback{white-space:nowrap;flex:none}

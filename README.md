@@ -7,3 +7,5 @@ Play it: https://stacylin023.github.io/hibiki-mandarin-quest/
 - `index.html`: the page, topics, mini games and worksheets
 - `pets.js`, `pets.css`: the pets, outfits, rides and places
 - `learn.js`, `learn.css`: sentence patterns, dialogues and traditional games
+- `app.js`, `app.css`: tabs, game lobby, sound effects and the speed challenge
+- `manifest.webmanifest`, `sw.js`: let phones install it as an app
