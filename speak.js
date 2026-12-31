@@ -39,6 +39,8 @@ function micOn(){return SR&&!micBroken&&S.mic===1}
 
 /* ---------- comparing what was heard with the phrase ---------- */
 var D={'0':'零','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九','兩':'二','妳':'你','她':'他','牠':'他','它':'他','哦':'喔','噢':'喔','裏':'裡','里':'裡'};
+// what to show when asking for a phrase from memory: the English, or in all-Chinese mode a picture and the first characters
+function cue(p){if(!Lang.zh)return p[2];var s=SETS.filter(function(x){return x.l.indexOf(p)>-1})[0],c=Array.from(p[0]),n=c.length>6?2:1;return s.pic+' <span class="zh">'+c.slice(0,n).join('')+c.slice(n).map(function(x){return /[\u4e00-\u9fff]/.test(x)?'＿':x}).join(' ')+'</span>'}
 function clean(s){return Array.from(s).map(function(c){return D[c]||c}).filter(function(c){return /[\u4e00-\u9fff]/.test(c)&&c!=='喔'})}
 function score(a,b){a=clean(a);b=clean(b);var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[0];for(j=1;j<=b.length;j++)m[i][j]=!i?0:a[i-1]===b[j-1]?m[i-1][j-1]+1:Math.max(m[i-1][j],m[i][j-1])}return a.length?m[a.length][b.length]/Math.max(a.length,b.length):0}
 function hear(p,cb){ // cb(best score, what was heard) or cb(-1) when the microphone can't be used
@@ -74,7 +76,7 @@ function session(set){var me=++run,ds=set?[]:due().slice(0,4),pool=(set?[set]:se
  function hearRow(){return '<div class="row"><button class="btn ghost" id="sHear">🔊 Hear it</button><button class="btn ghost" id="sSlow">🐢 Slowly</button></div>'}
  function learn(p,k){box0.innerHTML=top(k===1?'New phrase. Listen, then say it out loud.':'Now say it once more, a little faster.')+phrase(p)+hearRow()+'<div class="row">'+micBtn()+'<button class="btn'+(micOn()?' ghost':'')+'" id="sOk">'+(k===1?'I said it ✓':'Said it twice ✓')+'</button></div><p class="fb" id="sFb" aria-live="polite"></p>';
   Q.speak(p[0]);sound(p);function ok(){if(k===1)return learn(p,2);if(!S.srs[key(p)])S.srs[key(p)]=[0,today()];Path.right(null,'speak');Q.save();n++;next()}$('#sOk').onclick=ok;listen(p,ok)}
- function recall(p,final){box0.innerHTML=top(final?'Final round. Say it from memory!':'Do you remember? Say it in Chinese.')+'<p class="ask">'+p[2]+'</p><p class="hint">Say it out loud first, then check.</p><div class="row">'+micBtn()+'<button class="btn'+(micOn()?' ghost':'')+'" id="sShow">💡 Check</button></div><div id="sAns"></div><p class="fb" id="sFb" aria-live="polite"></p>';
+ function recall(p,final){box0.innerHTML=top(final?'Final round. Say it from memory!':'Do you remember? Say it in Chinese.')+'<p class="ask">'+cue(p)+'</p><p class="hint">Say it out loud first, then check.</p><div class="row">'+micBtn()+'<button class="btn'+(micOn()?' ghost':'')+'" id="sShow">💡 Check</button></div><div id="sAns"></div><p class="fb" id="sFb" aria-live="polite"></p>';
   var shown=false;function got(){done(true)}
   function done(y){if(final){finals++;if(y&&!retry[key(p)])good++;var g=y&&!retry[key(p)]?Math.min(5,box(p)+1):0;S.srs[key(p)]=[g,today()+(g?GAPS[g-1]:1)]}
    if(y)Path.right(null,'speak');else if(!retry[key(p)]){retry[key(p)]=1;steps.splice(Math.min(steps.length,n+3),0,['r',p])}
@@ -84,7 +86,7 @@ function session(set){var me=++run,ds=set?[]:due().slice(0,4),pool=(set?[set]:se
  function end(){run++;S.spoke=today();box0.innerHTML='<div class="podium">'+Pets.mini(null,false,'happy')+'</div><h3>Great speaking! <span class="zh">說得好！</span></h3><p>You remembered '+good+' of '+finals+' in the final round. They will come back tomorrow, then less and less often as you remember them.</p><div class="row"><button class="btn" id="sMore">Learn more phrases</button><button class="btn ghost" id="sBack">All phrases</button></div>';
   $('#sMore').onclick=function(){session()};$('#sBack').onclick=menu;Q.addXP(good*6+10,'speaking');draw();label()}
  $('#speak').scrollIntoView();window.scrollBy(0,-120);
- if(SR&&!micBroken&&S.mic===undefined){box0.innerHTML='<div class="huge">🎤</div><h3>Shall I listen to you speak?</h3><p class="note" style="margin:0 auto">With the microphone on, the page can check what you say. Ask a grown-up first: your browser may send the sound to Google or Apple to turn it into text. This website doesn\'t record or keep it.</p><div class="row"><button class="btn" id="mY">Use the microphone</button><button class="btn ghost" id="mN">No, I\'ll just say it</button></div>';
+ if(SR&&!micBroken&&S.mic===undefined){box0.innerHTML='<div class="huge">🎤</div><h3>Shall I listen to you speak?</h3><p class="note" style="margin:0 auto">With the microphone on, the page can check what you say. Your browser may send the sound to Google or Apple to turn it into text. Children should ask a grown-up first. This website doesn\'t record or keep it.</p><div class="row"><button class="btn" id="mY">Use the microphone</button><button class="btn ghost" id="mN">No, I\'ll just say it</button></div>';
   $('#mY').onclick=function(){S.mic=1;Q.save();micLabel();next()};$('#mN').onclick=function(){S.mic=0;Q.save();micLabel();next()}}else next()}
 function esc(s){return s.replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 

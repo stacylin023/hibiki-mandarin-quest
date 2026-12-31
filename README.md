@@ -1,6 +1,6 @@
 # Hibiki and Friends' Mandarin Quest
 
-A Traditional Mandarin learning game for primary school kids, starring Hibiki the Shiba Inu and three cat friends.
+A Traditional Mandarin learning game for complete beginners of any age, starring Hibiki the Shiba Inu and three cat friends.
 
 Play it: https://stacylin023.github.io/hibiki-mandarin-quest/
 
@@ -13,15 +13,17 @@ Play it: https://stacylin023.github.io/hibiki-mandarin-quest/
 - `culture.js`: Taiwan seasons, festivals and everyday life (lunar festival dates to 2030)
 - `food.js`: Taiwan food menu, the night market stall and the ordering game
 - `map.js`: the journey around Taiwan, with 18 places
+- `map3d.js`: the 3D map on Home, drawn with `three.min.js` (three.js r149, MIT licence)
 - `guide.js`: the How to play guide
 - `users.js`: separate learner profiles on one device
+- `lang.js`: the help setting (pinyin and English, no pinyin, or all Chinese) and every Chinese translation
 - `path.js`: the 40-week year plan and daily review
 
-## Adding high school years
+## Adding more levels
 
-1. In `index.html`, copy an `<article class="unit">` block and give it a new `data-unit` name and a new year group, such as `data-band="78"` for Years 7 and 8. Eight topics fill a whole year plan.
-2. Add a button for it beside the others under "Choose your year": `<button class="chip" data-band="78" aria-pressed="false">Years 7 – 8</button>`.
-3. Add sentence patterns and dialogues for `band:'78'` in `learn.js`, and speaking phrases in `speak.js`.
+1. In `index.html`, copy an `<article class="unit">` block and give it a new `data-unit` name and a new level, such as `data-band="i1"` for Intermediate 1. Eight topics fill a whole year plan.
+2. Add a button for it beside the others under "Choose your level": `<button class="chip" data-band="i1" aria-pressed="false">Intermediate 1</button>`.
+3. Add sentence patterns and dialogues for `band:'i1'` in `learn.js`, and speaking phrases in `speak.js`.
 
 The games, worksheets, review and year plan pick the new topics up by themselves.
 

@@ -23,11 +23,11 @@ function check(){if(!Q||S.band==='all'||!units().length)return draw();var p=me()
  if(p.ok&&(p.n<PER_WEEK)){p.w++;p.c={};p.ok=0}
  Q.save();draw()}
 function draw(){var el=$('#plan');if(!el)return;
- if(S.band==='all'||!units().length){el.innerHTML='<h2>My year plan <span class="zh">學習地圖</span></h2><p>Choose your year below to get a 40-week plan.</p>';return review_()}
+ if(S.band==='all'||!units().length){el.innerHTML='<h2>My 40-week plan <span class="zh">學習地圖</span></h2><p>Choose your level below to get a 40-week plan.</p>';return review_()}
  var p=me(),done=p.w+(p.ok?1:0);
  if(p.ok&&p.n<PER_WEEK)return check();
- var h='<h2>My year plan <span class="zh">學習地圖</span></h2>';
- if(done>=40)h+='<p>🎓 You finished all 40 weeks! Keep your words fresh with Daily review, or try the next year group.</p>';
+ var h='<h2>My 40-week plan <span class="zh">學習地圖</span></h2>';
+ if(done>=40)h+='<p>🎓 You finished all 40 weeks! Keep your words fresh with Daily review, or try the next level.</p>';
  else if(p.ok)h+='<p>⭐ Week '+done+' is finished. The next one opens on Monday. Until then, play any game or do your Daily review.</p>';
  else{var W=week(p.w),t=Math.floor(p.w/10);h+='<p>Term '+(t+1)+' · Week '+(p.w%10+1)+' of 10</p><p class="wk"><span class="zh">'+W.zh+'</span> '+W.en+'</p><div class="todo">'+W.k.map(function(x,i){var n=Math.min(x[1],have(W,p,x[0]));return '<button data-i="'+i+'"'+(n>=x[1]?' class="ok"':'')+'><span>'+(n>=x[1]?'✅':'▶️')+'</span><b>'+x[2]+'</b><i>'+n+'/'+x[1]+'</i></button>'}).join('')+'</div>'}
  h+='<details'+(S.map?' open':'')+'><summary>See my whole year · '+done+' of 40 weeks</summary><div class="map">'+TERMS.map(function(t,k){return '<div><b>Term '+(k+1)+'</b><span class="zh">'+t[2]+'</span>'+[0,1,2,3,4,5,6,7,8,9].map(function(i){var w=k*10+i,W=week(w);return '<i class="'+(w<done?'ok':w===p.w?'now':'')+'" title="Week '+(i+1)+': '+W.en+'">'+(w<done?'🐾':i===9?'🏆':i===4?'💬':i+1)+'</i>'}).join('')+'</div>'}).join('')+'</div></details>';
@@ -51,9 +51,9 @@ function review(){var run=Shell.stop(),d=Q.shuffle(deck()),n=0,first=0,st=$('#sp
  function ask(){if(!live())return;if(n>=d.length)return end();
   var w=d[n],isNew=!S.srs[w.k]&&!S.seen[w.k];if(isNew)return meet(w);quiz(w)}
  function meet(w){st.innerHTML='<p class="hint">Word '+(n+1)+' of '+d.length+' · a new one!</p><div class="huge">'+w.pic+'</div><span class="big">'+w.zh+'</span><p class="big2">'+w.py+'</p><p class="en">'+w.en+'</p><div class="row"><button class="btn ghost" id="rHear">🔊 Hear it</button><button class="btn" id="rOk">Got it ▶</button></div>';Q.speak(w.zh);$('#rHear').onclick=function(){Q.speak(w.zh)};$('#rOk').onclick=function(){S.seen[w.k]=1;quiz(w)}}
- function quiz(w){var box=(S.srs[w.k]||[0])[0],kind=box<1?'pic':['read','listen','pic'][Math.floor(Math.random()*3)];if(kind==='listen'&&!('speechSynthesis' in window))kind='read';
-  var o=Q.shuffle([w].concat(Q.shuffle(pool.filter(function(x){return x.b===w.b&&x.zh!==w.zh&&x.en!==w.en})).slice(0,3))),miss=false,lock=false;
-  st.innerHTML='<p class="hint">Word '+(n+1)+' of '+d.length+'</p>'+(kind==='pic'?'<div class="huge">'+w.pic+'</div><p class="en">'+w.en+'</p>':kind==='read'?'<span class="big">'+w.zh+'</span>':'<div class="row"><button class="btn" id="rHear">🔊 Play again</button></div><p class="hint">Which word did you hear?</p>')+'<div class="opts">'+o.map(function(x,i){return '<button class="opt'+(kind==='read'?'':' zhopt')+'" data-i="'+i+'">'+(kind==='read'?x.en:x.zh)+'</button>'}).join('')+'</div><p class="fb" aria-live="polite"></p>';
+ function quiz(w){var box=(S.srs[w.k]||[0])[0],kind=box<1?'pic':['read','listen','pic'][Math.floor(Math.random()*3)];if(Lang.zh&&w.b==='say')kind='listen';if(kind==='listen'&&!('speechSynthesis' in window))kind='read';
+  var o=Q.shuffle([w].concat(Q.shuffle(pool.filter(function(x){return x.b===w.b&&x.zh!==w.zh&&x.en!==w.en&&(x.pic!==w.pic||w.b==='say')})).slice(0,3))),miss=false,lock=false;
+  st.innerHTML='<p class="hint">Word '+(n+1)+' of '+d.length+'</p>'+(kind==='pic'?'<div class="huge">'+w.pic+'</div><p class="en">'+w.en+'</p>':kind==='read'?'<span class="big">'+w.zh+'</span>':'<div class="row"><button class="btn" id="rHear">🔊 Play again</button></div><p class="hint">Which word did you hear?</p>')+'<div class="opts">'+o.map(function(x,i){return '<button class="opt'+(kind==='read'?'':' zhopt')+'" data-i="'+i+'">'+(kind==='read'?Lang.mean(x):x.zh)+'</button>'}).join('')+'</div><p class="fb" aria-live="polite"></p>';
   if(kind==='listen'){Q.speak(w.zh);$('#rHear').onclick=function(){Q.speak(w.zh)}}
   all('#speedStage .opt').forEach(function(b){b.onclick=function(){if(lock||!live())return;var fb=$('#speedStage .fb');
    if(o[b.dataset.i]!==w){miss=true;b.classList.add('bad');b.disabled=true;Pets.cheer('no');fb.textContent='Not that one. Take your time and try again.';return}

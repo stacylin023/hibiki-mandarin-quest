@@ -66,7 +66,6 @@ var RIDDLES=[
  ['很多老師跟學生在這裡。','hěn duō lǎoshī gēn xuéshēng zài zhèlǐ','Many teachers and students are here.','學校']
 ];
 var NAMES={hibiki:'Hibiki',lupin:'Lupin',mugi:'Mugi',asher:'Asher'};
-var BAND={p2:'Prep – Year 2','34':'Years 3 – 4','56':'Years 5 – 6'};
 var Q,S,run=0;
 function $(q,r){return (r||document).querySelector(q)}
 function all(q,r){return [].slice.call((r||document).querySelectorAll(q))}
@@ -98,8 +97,9 @@ function build(n,score,last){var P=pat,el=$('#build');
  var T=sh(m.parts.map(function(x){return[x.zh,x.py]}).concat([[ex[0],ex[1]]])),use=[],tries=0;
  var words=m.parts.map(function(x){return x.zh}),ok=[words.join('|')];if(P.alt)ok.push(P.alt.map(function(i){return words[i]}).join('|'));
  function tile(i){return '<button class="tile" data-t="'+i+'"><small>'+T[i][1]+'</small>'+T[i][0]+'</button>'}
- function draw(msg){put(el,'<p class="hint">Sentence '+(n+1)+' of 3 · one tile doesn\'t belong</p><p class="q">'+m.en+'</p><div class="tiles tray">'+use.map(tile).join('')+'</div><div class="tiles">'+T.map(function(_,i){return use.indexOf(i)<0?tile(i):''}).join('')+'</div><div class="row"><button class="btn" id="bCheck"'+(use.length?'':' disabled')+'>Check</button></div><p class="fb" aria-live="polite">'+(msg||'')+'</p>');
+ function draw(msg){put(el,'<p class="hint">Sentence '+(n+1)+' of 3 · one tile doesn\'t belong</p><p class="q">'+(Lang.zh?'<button class="btn" id="bHear">🔊 聽一聽，排出句子</button>':m.en)+'</p><div class="tiles tray">'+use.map(tile).join('')+'</div><div class="tiles">'+T.map(function(_,i){return use.indexOf(i)<0?tile(i):''}).join('')+'</div><div class="row"><button class="btn" id="bCheck"'+(use.length?'':' disabled')+'>Check</button></div><p class="fb" aria-live="polite">'+(msg||'')+'</p>');
   all('.tile',el).forEach(function(b){b.onclick=function(){var i=+b.dataset.t,at=use.indexOf(i);if(at<0){use.push(i);Q.speak(T[i][0])}else use.splice(at,1);draw()}});
+  if(Lang.zh)$('#bHear').onclick=function(){Q.speak(m.zh)};
   $('#bCheck').onclick=function(){if(ok.indexOf(use.map(function(i){return T[i][0]}).join('|'))>-1){Q.speak(m.zh);
     put(el,'<p class="q">✅ <span class="zh">'+m.zh+'</span></p><p>'+m.en+'</p><div class="row"><button class="btn" id="bNext">Next ▶</button></div>');$('#bNext').onclick=function(){build(n+1,score+(tries?0:1),m.zh)}}
    else{tries++;draw(tries<2?'Not quite. Tap a tile to take it back and try again.':'Hint: it starts with <span class="zh">'+words.slice(0,2).join('')+'</span>')}}}
@@ -218,7 +218,7 @@ function lamp(me){var st=$('#festStage'),rs=sh(RIDDLES).slice(0,5),lit=[],hp=3,c
   all('.opt',st).forEach(function(b){b.onclick=function(){var z=o[b.dataset.i];if(z===r[3]){lit.push(cur);if(!miss)first++;Q.speak(z);Pets.cheer('yes');draw('🏮 <span class="zh">答對了！</span> dá duì le! It was <span class="zh">'+z+'</span>.')}else{miss=true;b.classList.add('bad');b.disabled=true;hp--;setH(st,hp);Pets.cheer(hp?'no':'out');if(hp)$('.fb',st).textContent=left(hp);else{run++;var t=run;$('.fb',st).innerHTML='It was <span class="zh">'+r[3]+'</span>.';all('.opt,.lan',st).forEach(function(x){x.disabled=true});setTimeout(function(){if(run===t)outOf('You lit '+lit.length+' of 5 lanterns.',lit.length*4+2,'lantern riddles')},2200)}}}})}
  draw()}
 
-function fillUnits(){var s=$('#festUnit'),v=s.value;s.innerHTML='<option value="mix">Mixed words for my year</option>'+Q.UNITS.map(function(u){return '<option value="'+u.id+'">'+u.en+' '+u.zh+'</option>'}).join('');if(v)s.value=v;if(!s.value)s.value='mix'}
+function fillUnits(){var s=$('#festUnit'),v=s.value;s.innerHTML='<option value="mix">Mixed words for my level</option>'+Q.UNITS.map(function(u){return '<option value="'+u.id+'">'+u.en+' '+u.zh+'</option>'}).join('');if(v)s.value=v;if(!s.value)s.value='mix'}
 window.Learn={
  start:function(q){Q=q;S=q.S;fillUnits();$('#festUnit').onchange=function(){openGame(gm)};
   [['tPy','nopy'],['tEn','noen']].forEach(function(x){var c=$('#'+x[0]);c.onchange=function(){$('#talkBox').classList.toggle(x[1],!c.checked)}})},

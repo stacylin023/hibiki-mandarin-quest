@@ -1,5 +1,5 @@
 // Keeps a copy of the site so it opens offline. When online it always checks for the newest version of every file.
-var NAME='hibiki-v7',FILES=['./','index.html','pets.css','learn.css','app.css','users.js','pets.js','learn.js','app.js','path.js','speak.js','culture.js','food.js','map.js','guide.js','favicon.svg','icon-192.png','manifest.webmanifest'];
+var NAME='hibiki-v9',FILES=['./','index.html','pets.css','learn.css','app.css','users.js','pets.js','learn.js','app.js','path.js','speak.js','culture.js','food.js','map.js','map3d.js','three.min.js','guide.js','lang.js','favicon.svg','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(NAME).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('hibiki-')===0&&n!==NAME}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

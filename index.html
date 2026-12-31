@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hibiki and Friends' Mandarin Quest | Learn Traditional Chinese for Kids</title>
-<meta name="description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free Traditional Chinese games, sentences, dialogues and worksheets for primary school kids.">
+<title>Hibiki and Friends' Mandarin Quest | Learn Everyday Traditional Chinese</title>
+<meta name="description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free everyday speaking practice, games and a map journey around Taiwan, for complete beginners of any age.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hibiki and Friends' Mandarin Quest">
 <meta property="og:title" content="Hibiki and Friends' Mandarin Quest">
-<meta property="og:description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free Traditional Chinese games, sentences, dialogues and worksheets for primary school kids.">
+<meta property="og:description" content="Learn Mandarin with Hibiki the Shiba Inu and three cat friends. Free everyday speaking practice, games and a map journey around Taiwan, for complete beginners of any age.">
 <!-- If you move to your own domain, change this address here and in sitemap.xml and robots.txt -->
 <link rel="canonical" href="https://stacylin023.github.io/hibiki-mandarin-quest/">
 <meta property="og:url" content="https://stacylin023.github.io/hibiki-mandarin-quest/">
 <meta property="og:image" content="https://stacylin023.github.io/hibiki-mandarin-quest/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
-<link rel="stylesheet" href="pets.css?v=7">
-<link rel="stylesheet" href="learn.css?v=7">
+<link rel="stylesheet" href="pets.css?v=9">
+<link rel="stylesheet" href="learn.css?v=9">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="app.css?v=9">
 
 <style>
 :root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
@@ -41,9 +41,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <body>
 <header>
 <div style="max-width:960px;margin:0 auto;padding:28px 16px 8px">
-<p style="margin:0 0 6px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--red)">Traditional Mandarin · Prep to Year 6</p>
+<p style="margin:0 0 6px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--red)">Traditional Mandarin · All ages, from zero</p>
 <h1 style="margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15">Hibiki and Friends' <span style="display:block;font-size:.7em">Mandarin Quest <span class="zh" style="color:var(--red);white-space:nowrap">中文大冒險</span></span></h1>
-<p style="margin:10px 0 18px;color:var(--muted);max-width:620px">Learn to speak everyday Mandarin with a pet buddy: say it, remember it, and say it again. Play games, discover Taiwan and unlock clothes, bikes and cars. Made for primary students in NSW, VIC and QLD, starting from the very basics.</p>
+<p style="margin:10px 0 18px;color:var(--muted);max-width:620px">Learn to speak everyday Mandarin with a pet buddy: say it, remember it, and say it again. Play games, discover Taiwan and unlock clothes, bikes and cars. Start as a complete beginner at any age, and keep building.</p>
+<div id="mapHome"></div>
 <div id="petPanel"></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px">
 <div id="lvlBadge" title="Level" style="width:58px;height:58px;border-radius:50%;background:var(--gold);color:#2b2118;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none">1</div>
@@ -53,11 +54,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <div id="badges" style="margin-top:8px;font-size:14px;color:var(--muted)">Badges: none yet. Get 10 right in a topic to earn one.</div>
 </div>
 </div>
-<p style="margin:18px 0 8px;font-weight:800">Choose your year</p>
+<p style="margin:18px 0 8px;font-weight:800">Choose your level</p>
 <div id="bands" style="display:flex;flex-wrap:wrap;gap:8px">
-<button class="chip" data-band="p2" aria-pressed="true">Prep – Year 2</button>
-<button class="chip" data-band="34" aria-pressed="false">Years 3 – 4</button>
-<button class="chip" data-band="56" aria-pressed="false">Years 5 – 6</button>
+<button class="chip" data-band="p2" aria-pressed="true">Beginner 1</button>
+<button class="chip" data-band="34" aria-pressed="false">Beginner 2</button>
+<button class="chip" data-band="56" aria-pressed="false">Beginner 3</button>
 <button class="chip" data-band="all" aria-pressed="false">All topics</button>
 </div>
 <nav style="display:flex;gap:18px;margin-top:18px;font-weight:800;flex-wrap:wrap"><a href="#units" style="color:var(--blue)">Topics</a><a href="#sent" style="color:var(--blue)">Sentences</a><a href="#talks" style="color:var(--blue)">Dialogues</a><a href="#play" style="color:var(--blue)">Mini games</a><a href="#fest" style="color:var(--blue)">Traditional games</a><a href="#sheets" style="color:var(--blue)">Worksheets</a><a href="#about" style="color:var(--blue)">For grown-ups</a></nav>
@@ -83,11 +84,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <section id="units">
 <div class="wrap">
 <h2 class="h2">Topics <span class="zh">主題</span></h2>
-<p class="lead">Tap any word to hear it. These are the topics for the year you picked on Home. Choose All topics there to see the rest.</p>
+<p class="lead">Tap any word to hear it. These are the topics for the level you picked on Home. Choose All topics there to see the rest.</p>
 <div class="grid">
 
 <article class="unit" data-unit="greet" data-band="p2" data-zh="問候" data-en="Greetings">
-<h3><span class="zh">問候</span> Greetings</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">問候</span> Greetings</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="你好" data-py="nǐ hǎo" data-en="hello" data-pic="😊"><b>你好</b><i>nǐ hǎo</i><span>😊 hello</span></li>
 <li data-zh="再見" data-py="zàijiàn" data-en="goodbye" data-pic="👋"><b>再見</b><i>zàijiàn</i><span>👋 goodbye</span></li>
@@ -99,7 +100,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="num" data-band="p2" data-zh="數字" data-en="Numbers">
-<h3><span class="zh">數字</span> Numbers 1–10</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">數字</span> Numbers 1–10</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="一" data-py="yī" data-en="one" data-pic="1️⃣"><b>一</b><i>yī</i><span>1 one</span></li>
 <li data-zh="二" data-py="èr" data-en="two" data-pic="2️⃣"><b>二</b><i>èr</i><span>2 two</span></li>
@@ -115,7 +116,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="colour" data-band="p2" data-zh="顏色" data-en="Colours">
-<h3><span class="zh">顏色</span> Colours</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">顏色</span> Colours</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="紅色" data-py="hóngsè" data-en="red" data-pic="🔴"><b>紅色</b><i>hóngsè</i><span>🔴 red</span></li>
 <li data-zh="藍色" data-py="lánsè" data-en="blue" data-pic="🔵"><b>藍色</b><i>lánsè</i><span>🔵 blue</span></li>
@@ -127,7 +128,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="animal" data-band="p2" data-zh="動物" data-en="Animals">
-<h3><span class="zh">動物</span> Animals</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">動物</span> Animals</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="狗" data-py="gǒu" data-en="dog" data-pic="🐶"><b>狗</b><i>gǒu</i><span>🐶 dog</span></li>
 <li data-zh="貓" data-py="māo" data-en="cat" data-pic="🐱"><b>貓</b><i>māo</i><span>🐱 cat</span></li>
@@ -140,7 +141,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="body" data-band="p2" data-zh="身體" data-en="My body">
-<h3><span class="zh">身體</span> My body</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">身體</span> My body</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="眼睛" data-py="yǎnjing" data-en="eyes" data-pic="👀"><b>眼睛</b><i>yǎnjing</i><span>👀 eyes</span></li>
 <li data-zh="耳朵" data-py="ěrduo" data-en="ear" data-pic="👂"><b>耳朵</b><i>ěrduo</i><span>👂 ear</span></li>
@@ -153,7 +154,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="toy" data-band="p2" data-zh="玩具" data-en="Toys">
-<h3><span class="zh">玩具</span> Toys</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">玩具</span> Toys</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="球" data-py="qiú" data-en="ball" data-pic="⚽"><b>球</b><i>qiú</i><span>⚽ ball</span></li>
 <li data-zh="娃娃" data-py="wáwa" data-en="doll" data-pic="🪆"><b>娃娃</b><i>wáwa</i><span>🪆 doll</span></li>
@@ -166,7 +167,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="fruit" data-band="p2" data-zh="水果" data-en="Fruit">
-<h3><span class="zh">水果</span> Fruit</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">水果</span> Fruit</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="香蕉" data-py="xiāngjiāo" data-en="banana" data-pic="🍌"><b>香蕉</b><i>xiāngjiāo</i><span>🍌 banana</span></li>
 <li data-zh="西瓜" data-py="xīguā" data-en="watermelon" data-pic="🍉"><b>西瓜</b><i>xīguā</i><span>🍉 watermelon</span></li>
@@ -179,7 +180,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="act" data-band="p2" data-zh="動作" data-en="Actions">
-<h3><span class="zh">動作</span> Actions</h3><p class="band">Prep – Year 2</p>
+<h3><span class="zh">動作</span> Actions</h3><p class="band">Beginner 1</p>
 <ul class="words">
 <li data-zh="跑" data-py="pǎo" data-en="run" data-pic="🏃"><b>跑</b><i>pǎo</i><span>🏃 run</span></li>
 <li data-zh="跳" data-py="tiào" data-en="jump" data-pic="🤸"><b>跳</b><i>tiào</i><span>🤸 jump</span></li>
@@ -193,7 +194,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="family" data-band="34" data-zh="家人" data-en="Family">
-<h3><span class="zh">家人</span> Family</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">家人</span> Family</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="爸爸" data-py="bàba" data-en="dad" data-pic="👨"><b>爸爸</b><i>bàba</i><span>👨 dad</span></li>
 <li data-zh="媽媽" data-py="māma" data-en="mum" data-pic="👩"><b>媽媽</b><i>māma</i><span>👩 mum</span></li>
@@ -205,7 +206,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="food" data-band="34" data-zh="食物" data-en="Food and drink">
-<h3><span class="zh">食物</span> Food and drink</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">食物</span> Food and drink</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="米飯" data-py="mǐfàn" data-en="rice" data-pic="🍚"><b>米飯</b><i>mǐfàn</i><span>🍚 rice</span></li>
 <li data-zh="麵" data-py="miàn" data-en="noodles" data-pic="🍜"><b>麵</b><i>miàn</i><span>🍜 noodles</span></li>
@@ -217,7 +218,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="weather" data-band="34" data-zh="天氣" data-en="Weather">
-<h3><span class="zh">天氣</span> Weather</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">天氣</span> Weather</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="晴天" data-py="qíngtiān" data-en="sunny day" data-pic="🌞"><b>晴天</b><i>qíngtiān</i><span>🌞 sunny day</span></li>
 <li data-zh="陰天" data-py="yīntiān" data-en="cloudy day" data-pic="☁️"><b>陰天</b><i>yīntiān</i><span>☁️ cloudy day</span></li>
@@ -230,7 +231,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="clothes" data-band="34" data-zh="衣服" data-en="Clothes">
-<h3><span class="zh">衣服</span> Clothes</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">衣服</span> Clothes</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="帽子" data-py="màozi" data-en="hat" data-pic="🧢"><b>帽子</b><i>màozi</i><span>🧢 hat</span></li>
 <li data-zh="褲子" data-py="kùzi" data-en="pants" data-pic="👖"><b>褲子</b><i>kùzi</i><span>👖 pants</span></li>
@@ -243,7 +244,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="house" data-band="34" data-zh="家裡" data-en="At home">
-<h3><span class="zh">家裡</span> At home</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">家裡</span> At home</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="門" data-py="mén" data-en="door" data-pic="🚪"><b>門</b><i>mén</i><span>🚪 door</span></li>
 <li data-zh="床" data-py="chuáng" data-en="bed" data-pic="🛏️"><b>床</b><i>chuáng</i><span>🛏️ bed</span></li>
@@ -256,7 +257,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="travel" data-band="34" data-zh="交通工具" data-en="Transport">
-<h3><span class="zh">交通工具</span> Transport</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">交通工具</span> Transport</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="公車" data-py="gōngchē" data-en="bus" data-pic="🚌"><b>公車</b><i>gōngchē</i><span>🚌 bus</span></li>
 <li data-zh="火車" data-py="huǒchē" data-en="train" data-pic="🚆"><b>火車</b><i>huǒchē</i><span>🚆 train</span></li>
@@ -269,7 +270,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="feel" data-band="34" data-zh="心情" data-en="Feelings">
-<h3><span class="zh">心情</span> Feelings</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">心情</span> Feelings</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="開心" data-py="kāixīn" data-en="happy" data-pic="😄"><b>開心</b><i>kāixīn</i><span>😄 happy</span></li>
 <li data-zh="難過" data-py="nánguò" data-en="sad" data-pic="😢"><b>難過</b><i>nánguò</i><span>😢 sad</span></li>
@@ -282,7 +283,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="day" data-band="34" data-zh="日期和時間" data-en="Days and time">
-<h3><span class="zh">日期和時間</span> Days and time</h3><p class="band">Years 3 – 4</p>
+<h3><span class="zh">日期和時間</span> Days and time</h3><p class="band">Beginner 2</p>
 <ul class="words">
 <li data-zh="今天" data-py="jīntiān" data-en="today" data-pic="📅"><b>今天</b><i>jīntiān</i><span>📅 today</span></li>
 <li data-zh="明天" data-py="míngtiān" data-en="tomorrow" data-pic="⏭️"><b>明天</b><i>míngtiān</i><span>⏭️ tomorrow</span></li>
@@ -295,7 +296,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="school" data-band="56" data-zh="學校" data-en="At school">
-<h3><span class="zh">學校</span> At school</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">學校</span> At school</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="學校" data-py="xuéxiào" data-en="school" data-pic="🏫"><b>學校</b><i>xuéxiào</i><span>🏫 school</span></li>
 <li data-zh="書" data-py="shū" data-en="book" data-pic="📖"><b>書</b><i>shū</i><span>📖 book</span></li>
@@ -307,7 +308,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="talk" data-band="56" data-zh="說句子" data-en="Simple sentences">
-<h3><span class="zh">說句子</span> Simple sentences</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">說句子</span> Simple sentences</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="我叫小明" data-py="wǒ jiào Xiǎomíng" data-en="my name is Xiaoming" data-pic="🙋"><b>我叫小明</b><i>wǒ jiào Xiǎomíng</i><span>🙋 my name is Xiaoming</span></li>
 <li data-zh="你叫什麼名字" data-py="nǐ jiào shénme míngzi" data-en="what's your name?" data-pic="❓"><b>你叫什麼名字</b><i>nǐ jiào shénme míngzi</i><span>❓ what's your name?</span></li>
@@ -319,7 +320,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="place" data-band="56" data-zh="地方" data-en="Places">
-<h3><span class="zh">地方</span> Places</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">地方</span> Places</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="公園" data-py="gōngyuán" data-en="park" data-pic="🏞️"><b>公園</b><i>gōngyuán</i><span>🏞️ park</span></li>
 <li data-zh="圖書館" data-py="túshūguǎn" data-en="library" data-pic="📚"><b>圖書館</b><i>túshūguǎn</i><span>📚 library</span></li>
@@ -332,7 +333,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="hobby" data-band="56" data-zh="興趣" data-en="Hobbies">
-<h3><span class="zh">興趣</span> Hobbies</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">興趣</span> Hobbies</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="游泳" data-py="yóuyǒng" data-en="swim" data-pic="🏊"><b>游泳</b><i>yóuyǒng</i><span>🏊 swim</span></li>
 <li data-zh="畫畫" data-py="huàhuà" data-en="draw" data-pic="🎨"><b>畫畫</b><i>huàhuà</i><span>🎨 draw</span></li>
@@ -345,7 +346,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="shop" data-band="56" data-zh="買東西" data-en="Shopping">
-<h3><span class="zh">買東西</span> Shopping</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">買東西</span> Shopping</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="買" data-py="mǎi" data-en="buy" data-pic="🛍️"><b>買</b><i>mǎi</i><span>🛍️ buy</span></li>
 <li data-zh="賣" data-py="mài" data-en="sell" data-pic="🏪"><b>賣</b><i>mài</i><span>🏪 sell</span></li>
@@ -358,7 +359,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="fest" data-band="56" data-zh="節日" data-en="Festivals">
-<h3><span class="zh">節日</span> Festivals</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">節日</span> Festivals</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="農曆新年" data-py="nónglì xīnnián" data-en="Lunar New Year" data-pic="🧨"><b>農曆新年</b><i>nónglì xīnnián</i><span>🧨 Lunar New Year</span></li>
 <li data-zh="紅包" data-py="hóngbāo" data-en="red envelope" data-pic="🧧"><b>紅包</b><i>hóngbāo</i><span>🧧 red envelope</span></li>
@@ -371,7 +372,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="describe" data-band="56" data-zh="形容" data-en="Describing things">
-<h3><span class="zh">形容</span> Describing things</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">形容</span> Describing things</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="大" data-py="dà" data-en="big" data-pic="🐘"><b>大</b><i>dà</i><span>🐘 big</span></li>
 <li data-zh="小" data-py="xiǎo" data-en="small" data-pic="🐁"><b>小</b><i>xiǎo</i><span>🐁 small</span></li>
@@ -385,7 +386,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </article>
 
 <article class="unit" data-unit="job" data-band="56" data-zh="職業" data-en="Jobs">
-<h3><span class="zh">職業</span> Jobs</h3><p class="band">Years 5 – 6</p>
+<h3><span class="zh">職業</span> Jobs</h3><p class="band">Beginner 3</p>
 <ul class="words">
 <li data-zh="醫生" data-py="yīshēng" data-en="doctor" data-pic="🩺"><b>醫生</b><i>yīshēng</i><span>🩺 doctor</span></li>
 <li data-zh="護士" data-py="hùshì" data-en="nurse" data-pic="💉"><b>護士</b><i>hùshì</i><span>💉 nurse</span></li>
@@ -529,7 +530,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <section id="sheets">
 <div class="wrap">
 <h2 class="h2">Worksheets <span class="zh">練習單</span></h2>
-<p class="lead">Make a worksheet, fill it in here and check it for XP, or print it for the classroom.</p>
+<p class="lead">Make a worksheet, fill it in here and check it for XP, or print it.</p>
 <div class="bar"><label for="sheetUnit">Topic</label><select id="sheetUnit"><option>Greetings 問候</option></select><button class="btn" id="newSheet">New worksheet</button><button class="btn ghost" id="printSheet">🖨️ Print</button></div>
 <div id="sheet" class="sheet"><p class="hint">Pick a topic and press New worksheet.</p></div>
 </div>
@@ -546,10 +547,10 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </style>
 <section id="about">
 <div class="wrap">
-<h2 class="h2">For parents and teachers</h2>
+<h2 class="h2">About this site</h2>
 <div class="card">
 <ul>
-<li>Topics follow the everyday themes taught in primary Chinese programs across NSW, VIC and QLD: greetings, numbers, colours, animals, family, food, school and simple sentences. I grouped them into Prep–2, Years 3–4 and Years 5–6 myself, and they aren't matched to specific syllabus outcomes yet.</li>
+<li>Mandarin Quest is for anyone who is new to Mandarin, children and adults. There are three beginner levels so far, and more advanced levels can be added over time. Beginner 1 suits complete beginners, Beginner 2 adds questions and descriptions, and Beginner 3 adds plans, opinions and longer sentences.</li>
 <li>Speaking comes first. Each session teaches a few everyday phrases by listening and repeating, asks for them again from memory a moment later, then brings them back after 1, 3, 7, 14 and 30 days. The microphone check is optional and off until someone turns it on. When it is on, the browser may send the sound to Google or Apple to turn it into text. This site doesn't record or keep it. It checks the words, not the finer points of tones.</li>
 <li>Taiwan pages follow the traditional calendar. Lunar festival dates are filled in up to 2030.</li>
 <li>Coins are pretend money. They come from levelling up in games, reaching new levels, finishing plan weeks and earning passport stamps, and they buy vehicles and extras in the special garage. Nothing on this site costs real money.</li>
@@ -565,16 +566,18 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="users.js?v=7"></script>
-<script src="pets.js?v=7"></script>
-<script src="learn.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="path.js?v=7"></script>
-<script src="speak.js?v=7"></script>
-<script src="map.js?v=7"></script>
-<script src="culture.js?v=7"></script>
-<script src="food.js?v=7"></script>
-<script src="guide.js?v=7"></script>
+<script src="users.js?v=9"></script>
+<script src="pets.js?v=9"></script>
+<script src="learn.js?v=9"></script>
+<script src="app.js?v=9"></script>
+<script src="path.js?v=9"></script>
+<script src="speak.js?v=9"></script>
+<script src="map.js?v=9"></script>
+<script src="map3d.js?v=9"></script>
+<script src="culture.js?v=9"></script>
+<script src="food.js?v=9"></script>
+<script src="guide.js?v=9"></script>
+<script src="lang.js?v=9"></script>
 
 <script>
 (function(){
@@ -632,6 +635,7 @@ $('#next').onclick=function(){i=(i+1)%u.words.length;flipped=false;draw()}}
 draw()}
 
 function quiz(kind){var u=unit(),st=$('#stage'),order=shuffle(u.words.slice()).slice(0,5),q=0,score=0,hearts=3;
+st.toggleAttribute('data-keep',kind==='tone');
 function ask(){if(q>=order.length)return done();
 var w=order[q],opts,prompt,cls='opt zhopt';
 if(kind==='tone'){opts=shuffle(toneVariants(w.py));cls='opt';prompt='<span class="big">'+w.zh+'</span><p class="en">'+w.pic+' '+w.en+'</p><p class="hint">Which pinyin has the right tone?</p>'}
@@ -640,7 +644,7 @@ else{var others=shuffle(u.words.filter(function(x){return x!==w})).slice(0,3);op
 if(kind==='pic')prompt='<div class="huge">'+w.pic+'</div><p class="en">'+w.en+'</p><p class="hint">Find the Chinese word</p>';
 else prompt=(hasTTS?'<div class="row"><button class="btn" id="again">🔊 Play again</button></div>':'<p class="big2">'+w.py+'</p>')+'<p class="hint">'+(hasTTS?'Listen, then pick the word you heard':'Sound is off on this device, so read the pinyin instead')+'</p>'}
 var answer=kind==='tone'?w.py:kind==='read'?w.en:w.zh;
-st.innerHTML='<div id="hearts">'+Pets.hearts(hearts)+'</div><p class="hint">Question '+(q+1)+' of '+order.length+' · score '+score+'</p>'+prompt+'<div class="opts">'+opts.map(function(o){return '<button class="'+cls+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div><p id="fb" class="fb" aria-live="polite"></p>';
+st.innerHTML='<div id="hearts">'+Pets.hearts(hearts)+'</div><p class="hint">Question '+(q+1)+' of '+order.length+' · score '+score+'</p>'+prompt+'<div class="opts">'+opts.map(function(o){return '<button class="'+cls+'" data-v="'+o+'">'+(kind==='read'?Lang.mean(u.words.filter(function(x){return x.en===o})[0]):o)+'</button>'}).join('')+'</div><p id="fb" class="fb" aria-live="polite"></p>';
 if(kind==='listen'){speak(w.zh);var a=$('#again');if(a)a.onclick=function(){speak(w.zh)}}
 var locked=false,missed=false,live=$('#fb');
 $$('.opt',st).forEach(function(b){b.onclick=function(){if(locked)return;locked=true;var ok=b.dataset.v===answer;
@@ -667,7 +671,7 @@ else{busy=true;setTimeout(function(){open.forEach(function(x){x.classList.remove
 var sheetChecked=false;
 function makeSheet(){var u=byId[$('#sheetUnit').value]||UNITS[0],ws=shuffle(u.words.slice()),el=$('#sheet');sheetChecked=false;
 var meanings=shuffle(u.words.map(function(w){return w.en}));
-var A=ws.map(function(w,i){return '<div class="srow"><span class="n">'+(i+1)+'.</span><span class="szh">'+w.zh+'</span><select data-a="'+w.en+'" aria-label="Meaning of '+w.zh+'"><option value="">choose…</option>'+meanings.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select><span class="mark"></span></div>'}).join('');
+var A=ws.map(function(w,i){return '<div class="srow"><span class="n">'+(i+1)+'.</span><span class="szh">'+w.zh+'</span><select data-a="'+w.en+'" aria-label="Meaning of '+w.zh+'"><option value="">choose…</option>'+meanings.map(function(m){return '<option value="'+m+'">'+(Lang.zh?Lang.mean(u.words.filter(function(x){return x.en===m})[0]):m)+'</option>'}).join('')+'</select><span class="mark"></span></div>'}).join('');
 var B=ws.slice(0,4).map(function(w,i){var vs=shuffle(toneVariants(w.py)).slice(0,3);if(vs.indexOf(w.py)<0)vs[0]=w.py;shuffle(vs);
 return '<div class="srow" data-b="'+i+'" data-a="'+w.py+'"><span class="n">'+(i+1)+'.</span><span class="szh">'+w.zh+'</span><span class="radios">'+vs.map(function(v){return '<label><input type="radio" name="b'+i+'" value="'+v+'"> '+v+'</label>'}).join('')+'</span><span class="mark"></span></div>'}).join('');
 var C=ws.slice(0,4).map(function(w){var chars=Array.from(w.zh).filter(function(c){return /[\u4e00-\u9fff]/.test(c)}).slice(0,2);
@@ -692,12 +696,13 @@ $$('#bands .chip').forEach(function(c){c.onclick=function(){setBand(c.dataset.ba
 $$('#tabs .tab').forEach(function(t){t.onclick=function(){game=t.dataset.game;startGame()}});
 $('#gameUnit').onchange=startGame;$('#sheetUnit').onchange=makeSheet;
 $('#newSheet').onclick=makeSheet;$('#printSheet').onclick=function(){window.print()};
+Lang.begin({S:S,save:save});
 Pets.start({S:S,save:save,speak:speak});
 Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 setBand(S.band||'p2');
 App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 var KIT={S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS};
-Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);TMap.start(KIT);Users.start(KIT);Guide.start(KIT);
+Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);TMap.start(KIT);Map3D.start(KIT);Users.start(KIT);Guide.start(KIT);Lang.start();
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>

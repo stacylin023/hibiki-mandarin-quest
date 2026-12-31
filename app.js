@@ -39,7 +39,7 @@ function sfx(k){beep(SFX[k],k==='no'||k==='out'?'sawtooth':'triangle',k==='no'||
 /* ---------- hooks into the pets ---------- */
 var cheer0=Pets.cheer,gain0=Pets.gain;
 Pets.cheer=function(k){if(SFX[k])sfx(k);cheer0(k)};
-Pets.gain=function(n,a,b){var m=gain0(n,a,b),ar=window.TMap?TMap.arrive(Pets.learner(a),Pets.learner(b)):'',w=week();if(ar)m=(m?m+' · ':'')+ar;var t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(function(){bar();if(window.TMap)TMap.card()},0);if(note){m=(m?m+' · ':'')+note;note=''}
+Pets.gain=function(n,a,b){var m=gain0(n,a,b),ar=window.TMap?TMap.arrive(Pets.learner(a),Pets.learner(b)):'',w=week();if(ar)m=(m?m+' · ':'')+ar;var t0=tier(w.xp);w.xp+=n;var t1=tier(w.xp);setTimeout(function(){bar();if(window.TMap)TMap.card();if(window.Map3D&&!$('header').hidden)Map3D.update()},0);if(note){m=(m?m+' · ':'')+note;note=''}
  if(t1>t0){Pets.pay([30,60,100][t1-1]);sfx('win');m=(m?m+' · ':'')+CERT[t1-1][1]+' '+CERT[t1-1][2]+' certificate this week!'}return m};
 /* ---------- game levels: win rounds to level up a game and earn coins ---------- */
 var WIN={'speed challenge':['speed',25,'Speed challenge'],'dragon boat':['boat',30,'Dragon boat race'],'scissors, rock, paper':['rps',20,'Scissors, rock, paper'],'ring toss':['ring',17,'Ring toss'],shuttlecock:['kick',12,'Shuttlecock kick'],'lantern riddles':['lamp',16,'Lantern riddles'],review:['review',20,'Daily review'],'board cleared':['memory',0,'Memory match'],speaking:['talk',16,'Everyday speaking'],stall:['serve',19,'Night market stall'],ordering:['order',18,'Order food'],sentences:['sent',10,'Sentence building'],dialogue:['dial',10,'Dialogues']};
@@ -85,8 +85,8 @@ function race(L,me){var hard=1+.03*(Levels.of('speed')-1),st=$('#speedStage'),id
   $('.clock i',st).style.width=Math.max(0,left/T*100)+'%';$('.clock',st).classList.toggle('low',left<10);$('#sTime').textContent=Math.max(0,Math.ceil(left));
   if(left<=0)return end();requestAnimationFrame(loop)})(tm);
  function q(){if(run!==me||ended)return;var w;do{w=ws[Math.floor(Math.random()*ws.length)]}while(w.zh===last);last=w.zh;
-  var o=Q.shuffle([w].concat(Q.shuffle(ws.filter(function(x){return x.zh!==w.zh})).slice(0,3))),lock=false,bad=false;
-  $('#sq').innerHTML='<p class="ask">'+(L.id==='s1'?w.pic+' '+w.en:L.id==='s2'?'<span class="zh">'+w.zh+'</span>':w.py)+'</p><div class="opts" style="margin-top:6px">'+o.map(function(x,i){return '<button class="opt'+(L.id==='s2'?'':' zhopt')+'" data-i="'+i+'">'+(L.id==='s2'?x.pic+' '+x.en:x.zh)+'</button>'}).join('')+'</div>';
+  var o=Q.shuffle([w].concat(Q.shuffle(ws.filter(function(x){return x.zh!==w.zh&&x.pic!==w.pic})).slice(0,3))),lock=false,bad=false;
+  $('#sq').innerHTML='<p class="ask"'+(L.id==='s3'?' data-raw':'')+'>'+(L.id==='s1'?w.pic+' '+w.en:L.id==='s2'?'<span class="zh">'+w.zh+'</span>':w.py)+'</p><div class="opts" style="margin-top:6px">'+o.map(function(x,i){return '<button class="opt'+(L.id==='s2'?'':' zhopt')+'" data-i="'+i+'">'+(L.id==='s2'?x.pic+' '+x.en:x.zh)+'</button>'}).join('')+'</div>';
   all('#sq .opt').forEach(function(b){b.onclick=function(){if(lock||ended||run!==me)return;
    if(o[b.dataset.i]===w){lock=true;b.classList.add('good');ok++;combo=bad?0:combo+1;sc[0]+=combo>5?2:1;Q.correct(w.u);Pets.cheer('yes');draw();setTimeout(q,260)}
    else{bad=true;combo=0;hp--;b.classList.add('bad');b.disabled=true;$('#sHp').innerHTML=Pets.hearts(hp);if(miss.indexOf(w)<0)miss.push(w);Pets.cheer(hp?'no':'out');draw();
@@ -102,7 +102,7 @@ function race(L,me){var hard=1+.03*(Levels.of('speed')-1),st=$('#speedStage'),id
 window.App={bar:function(){bar()},start:function(q){Q=q;S=q.S;week();
  var on=$('header nav');if(on)on.remove();
  document.body.insertAdjacentHTML('afterbegin','<div class="top"><div><span class="face" id="topFace"></span><b>Hibiki and Friends\'<br>Mandarin Quest</b><span class="pill" id="topXp" title="XP"></span><button class="pill coin" id="topCoin" title="Coins: open the special garage"></button><button class="mute" id="mute"></button></div></div><nav class="tabsbar" aria-label="Main">'+TABS.map(function(t){return '<a href="#'+t[0]+'" data-v="'+t[0]+'"><span aria-hidden="true">'+t[1]+'</span>'+t[2]+'</a>'}).join('')+'</nav>');
- $('#play').insertAdjacentHTML('beforebegin','<section id="lobby"><div class="wrap"><h2 class="h2">Choose a game <span class="zh">選遊戲</span></h2><p class="lead">Words come from the year you picked on Home.</p><div class="lobby" id="lobbyGrid"></div></div></section><div id="gbar"><div class="wrap gbar"><button class="btn ghost" id="gback">◀ All games</button><h2 id="gname"></h2></div></div><section id="speed"><div class="wrap"><div class="cheer"></div><div class="stage" id="speedStage"></div></div></section>');
+ $('#play').insertAdjacentHTML('beforebegin','<section id="lobby"><div class="wrap"><h2 class="h2">Choose a game <span class="zh">選遊戲</span></h2><p class="lead">Words come from the level you picked on Home.</p><div class="lobby" id="lobbyGrid"></div></div></section><div id="gbar"><div class="wrap gbar"><button class="btn ghost" id="gback">◀ All games</button><h2 id="gname"></h2></div></div><section id="speed"><div class="wrap"><div class="cheer"></div><div class="stage" id="speedStage"></div></div></section>');
  $('#lvlBadge').parentNode.insertAdjacentHTML('afterend','<div class="goal" id="goal"></div><button class="btn go" id="goPlay">⚡ Play a speed challenge</button>');
  $('#goPlay').onclick=function(){location.hash='play';show('play');play('speed')};
  $('#topCoin').onclick=function(){location.hash='home';show('home');$('[data-s=garage]').click();setTimeout(function(){$('#petSlots').scrollIntoView();window.scrollBy(0,-130)},60)};
