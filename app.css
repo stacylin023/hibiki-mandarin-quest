@@ -386,5 +386,6 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .brand .bname{justify-content:center}
 .goalrow{background:var(--surface2);border-radius:16px;padding:12px;margin-top:10px;display:grid;gap:8px}.goalrow b{font-size:18px}.g3 span{font-weight:800;font-size:15px}.g3 .ybar{height:12px;margin-top:3px}
 /* messages drop in under the top bar so they never cover the buttons */
-#toast{bottom:auto!important;top:74px;pointer-events:none;z-index:9}
+#toast{bottom:auto!important;top:74px;pointer-events:none;z-index:9;transform:translate(-50%,-24px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 @media(min-width:800px){#toast{top:118px}}
