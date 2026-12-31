@@ -30,12 +30,18 @@ function mark(id,x,y,z){var g=new T.Group(),a=function(geo,c,px,py,pz){var m=new
  g.position.set(x,y,z);scene.add(g)}
 function where(l){var P=PLACES,k=0;P.forEach(function(p,i){if(l>=p.lv)k=i});return k+(P[k+1]?(l-P[k].lv)/(P[k+1].lv-P[k].lv):0)}
 function at(u){var P=PLACES,i=Math.min(P.length-1,Math.floor(u)),f=u-i,a=xz(P[i].at),b=P[i+1]?xz(P[i+1].at):a,x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;return new T.Vector3(x,Math.max(.12,high(x,z)),z)}
-function face(){var s=Pets.mini(null,false).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" ').replace(/class="[^"]*"/g,''),im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);if(petTex)petTex.dispose();petTex=new T.CanvasTexture(c);pet.material.map=petTex;pet.material.needsUpdate=true;kick()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+var turn=0,ride='';
+function skin(c,w,h,low){if(petTex)petTex.dispose();petTex=new T.CanvasTexture(c);petTex.anisotropy=4;pet.material.map=petTex;pet.material.needsUpdate=true;pet.scale.set(w,h,1);pet.center.set(.5,low);kick()}
+// the pet on foot, or riding whatever vehicle it has on
+function face(){var me=++turn,on=Pets.riderCanvas(function(c){if(me===turn)skin(c,6,4.5,.07)});if(on)return;
+ var s=Pets.mini(null,false).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" ').replace(/class="[^"]*"/g,''),im=new Image();im.onload=function(){if(me!==turn)return;var c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,0,0,256,256);skin(c,3.3,3.3,.02)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+// a new vehicle gets a short test drive along the route
+function drive(){var r=((S.wear||{})[S.buddy]||{}).ride||'',k=S.buddy+r;if(ride&&k!==ride&&r&&!trip&&pet){var u=pet.userData.u;trip={a:u>=1?u-1:u+1,b:u,t:0};kick()}ride=k}
 function build(){T=window.THREE;box=$('#map3d');ren=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));box.insertBefore(ren.domElement,box.firstChild);ren.domElement.setAttribute('aria-hidden','true');
  scene=new T.Scene();cam=new T.PerspectiveCamera(38,1,.5,200);scene.add(new T.HemisphereLight(0xffffff,0x9db8a0,.66));var sun=new T.DirectionalLight(0xfff2d8,.6);sun.position.set(14,22,10);scene.add(sun);
  var g=new T.PlaneGeometry(150,150,44,44);g.rotateX(-Math.PI/2);water=new T.Mesh(g,mat(0x4fb6dc,{transparent:true,opacity:.9}));wave=g.attributes.position;scene.add(land(),water);scene.fog=new T.Fog(0xbfe9f7,58,95);
  var trees=new T.InstancedMesh(new T.ConeGeometry(.17,.5,5),mat(0x3f8a52),170),m=new T.Matrix4(),n=0;for(var i=0;i<4000&&n<170;i++){var x=(rnd(i,1)-.5)*22,z=(rnd(i,2)-.5)*34,h=high(x,z);if(h>.4&&h<1.6&&sd(x,z)>.6){m.makeTranslation(x,h+.2,z);trees.setMatrixAt(n++,m)}}trees.count=n;scene.add(trees);
- pins();pet=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false}));pet.scale.set(3.3,3.3,1);pet.center.set(.5,.02);pet.renderOrder=9;scene.add(pet);var l=Pets.learner(S.xp),u=where(Math.min(l,S.mapAt||1)),to=where(l);pet.position.copy(at(u));pet.userData.u=u;face();
+ pins();pet=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false}));pet.scale.set(3.3,3.3,1);pet.center.set(.5,.02);pet.renderOrder=9;scene.add(pet);var l=Pets.learner(S.xp),u=where(Math.min(l,S.mapAt||1)),to=where(l);pet.position.copy(at(u));pet.userData.u=u;face();drive();
  focus=new T.Vector3(.2,0,.6);look=focus.clone();size();fit(true);if(to>u)trip={a:u,b:to,t:0};
  new ResizeObserver(function(){size();fit();kick()}).observe(box);new IntersectionObserver(function(e){visible=e[0].isIntersecting;kick()}).observe(box);
  var el=ren.domElement;el.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,yaw:yaw,p:pitch};el.setPointerCapture(e.pointerId)});
@@ -63,7 +69,7 @@ window.Map3D={start:function(q){Q=q;S=q.S;var old=$('#mapCard');if(old)old.remov
  var c=document.createElement('canvas'),ok=false;try{ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}if(!ok)return flat();
  var go=function(){if(loading)return;loading=true;var s=document.createElement('script');s.src='three.min.js';s.onload=function(){try{build()}catch(e){flat()}};s.onerror=flat;document.head.appendChild(s)};
  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}}).observe($('#map3d'));
- document.addEventListener('visibilitychange',kick);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petPick,#petItems,#petPaint'))setTimeout(function(){info();if(pet)face()},0)});
+ document.addEventListener('visibilitychange',kick);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petPick,#petItems,#petPaint,#petSay,#prize,#dream'))setTimeout(function(){info();if(pet){face();drive()}},0)});
  window.addEventListener('hashchange',function(){Map3D.update()})},
  update:function(){if(!Q)return;info();if(!pet)return;var l=Pets.learner(S.xp),to=where(l);pins();face();if(Math.abs(to-pet.userData.u)>.001&&!trip)trip={a:pet.userData.u,b:to,t:0};S.mapAt=l;kick()}};
 })();

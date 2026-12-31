@@ -83,6 +83,8 @@ var ITEMS=[
 // real vehicles from cars.js
 ITEMS=ITEMS.concat(Cars.data.map(function(x){return{id:'r-'+x.id,slot:'ride',xp:1e9,zh:x.zh,py:x.py,en:x.en,lv:999,pl:0,cost:x.cost,car:x}}).sort(function(a,b){return a.cost-b.cost}));
 var ITEM={};ITEMS.forEach(function(i){ITEM[i.id]=i});
+var SWAP={city:'jazz',small:'corolla',hatch:'mazda3',box:'nbox',hot:'civic',coupe:'m2f',saloon:'m3f',apex:'gt4',nova:'r8',escoot:'limes',ebike:'limeb',moped:'kymco'}; // earlier cartoon vehicle -> real one
+ITEMS=ITEMS.filter(function(i){return !SWAP[i.id]});
 var PAINT=[['#d23b34','紅色','hóngsè','red'],['#2f6fc4','藍色','lánsè','blue'],['#f1bd2c','黃色','huángsè','yellow'],['#2f9460','綠色','lǜsè','green'],['#f4f4f0','白色','báisè','white'],['#2c2e33','黑色','hēisè','black'],
  ['#e8792b','橘色','júsè','orange'],['#7d4fc4','紫色','zǐsè','purple'],['#ef7fa6','粉紅色','fěnhóngsè','pink'],['#8a5a38','咖啡色','kāfēisè','brown'],['#8d959f','灰色','huīsè','grey'],['#d9a520','金色','jīnsè','gold']];
 // the main colour of each piece of clothing, so it can be changed
@@ -288,11 +290,36 @@ function mini(id,plain,mood){id=id||S.buddy;var glow=mood==='happy'?'<g class="g
 function hearts(n){return '<p class="hearts" role="img" aria-label="'+n+' of 3 hearts left">'+[0,1,2].map(function(i){return '<span'+(i<n?'':' class="lost"')+'>❤️</span>'}).join('')+'</p>'}
 var tapT;
 function petTap(){var d=PETS[S.buddy].dog;H.speak(d?'汪汪':'喵');cheer('pet');$('#petScene').innerHTML=sceneSvg(S.buddy,'happy');clearTimeout(tapT);tapT=setTimeout(function(){$('#petScene').innerHTML=sceneSvg(S.buddy)},1600)}
-function sceneSvg(id,mood){var w=wear(id),X=w.ride&&ITEM[w.ride].car;if(X&&!Cars.bad[X.id])return photoScene(id,w,X,mood);if(X)w.ride=X.like;var R=RIDES[w.ride]||{s:.92,x:200,y:266,a:226},s=R.s*sizeOf(id),spark='';
+// the vehicle with the pet riding it, on a 400 x 300 board. o.bare leaves out pictures, so the 3D map can paint the car itself
+function carBox(X){var k=Math.min(322/X.cut[0],158/X.cut[1]),W=X.cut[0]*k,H=X.cut[1]*k;return{k:k,x:200-W/2,y:276-H,w:W,h:H}}
+function tag(X,B,t){if(!t)return '';var q=X.pl;if(!q)return r(146,264,120,28,'#23262b',6)+r(149,267,114,22,'#f7f7f2',4)+'<text x="206" y="284" text-anchor="middle" font-size="17" font-weight="800" fill="#1d2a4a">'+safe(t)+'</text>';
+ var w=q[2]*B.k,h=q[3]*B.k;return '<g transform="translate('+(B.x+q[0]*B.k)+' '+(B.y+q[1]*B.k)+') rotate('+q[4]+')">'+r(-w/2,-h/2,w,h,'#fdfdf8',1.5)+'<text y="'+h*.32+'" text-anchor="middle" font-size="'+Math.min(h*.86,w*1.55/Math.max(3,String(t).length))+'" font-weight="800" fill="#1d2a4a">'+safe(t)+'</text></g>'}
+function riding(id,w,mood,o){o=o||{};var X=w.ride&&ITEM[w.ride].car,R,s,P;CO=null;
+ if(X&&X.cut&&!Cars.bad[X.id]){var B=carBox(X),px=B.x+X.cut[2]*B.k,py=B.y+X.cut[3]*B.k+5;s=.6*sizeOf(id);
+  P='<g transform="translate('+(px-100*s)+' '+(py-140*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g>';
+  return el(200,274,w.gl?186:160,w.gl?17:8,w.gl?(w.gl==='blue'?'#3fc4ff':'#ff6fc0'):'#000',w.gl?'opacity=".75"':'opacity=".22"')+(o.bare?P:'<g class="bob">'+P+'<image href="'+X.img+'" x="'+B.x+'" y="'+B.y+'" width="'+B.w+'" height="'+B.h+'" data-car="'+X.id+'" onerror="Cars.miss(this);Pets.redraw()"/>'+tag(X,B,w.plate)+'</g>')}
+ var q=X?X.like:w.ride;R=RIDES[q]||{s:.92,x:200,y:266,a:226};s=R.s*sizeOf(id);w=Object.assign({},w,{ride:q});CO=Object.assign({car:CARS[q]||q==='sedan'||q==='sport'},w);
+ return el(200,268,q==='ship'?0:q?160:70,7,'#000','opacity=".2"')+'<g class="bob">'+(R.b?R.b(w.paint,w):'')+'<g transform="translate('+(R.x-100*s)+' '+(R.y-R.a*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g>'+(R.f?R.f(w.paint,w,s):'')+'</g>'}
+// stickers around a cut-out car
+function around(st){var h='',i,at=[[28,60],[66,120],[30,190],[118,34],[372,56],[340,116],[374,186],[290,30]];
+ if(st==='race')for(i=0;i<34;i++)h+=r(i*12,i%2?284:292,12,8,'#23262b')+r(i*12,i%2?292:284,12,8,'#fff');
+ if(st==='paw')h=at.map(function(q){return el(q[0],q[1]+4,8,7,'#fff')+[[-9,-5],[-3,-10],[4,-10],[10,-5]].map(function(t){return c(q[0]+t[0],q[1]+t[1],3.3,'#fff')}).join('')}).join('');
+ if(st==='flame')for(i=0;i<9;i++)h+=p('M'+(18+i*44)+' 292q-6 -26 14 -44q2 16 10 20q6 -8 6 -18q18 20 12 42Z','#ff8a1f')+p('M'+(28+i*44)+' 292q0 -14 8 -22q10 8 12 22Z','#ffd95e');
+ if(st==='sakura')h=at.map(function(q){return [0,72,144,216,288].map(function(a){return c(q[0]+7*Math.cos(a/57.3),q[1]+7*Math.sin(a/57.3),5.4,'#ffb3cd')}).join('')+c(q[0],q[1],3.2,'#e0557f')}).join('');
+ return h}
+function sceneSvg(id,mood){var w=wear(id),X=w.ride&&ITEM[w.ride].car;if(X&&!Cars.bad[X.id])return X.cut?svg('0 0 400 300',SCENES[w.scene]()+(w.st==='flame'?'':around(w.st))+riding(id,w,mood)+(w.st==='flame'?'<g opacity=".95">'+around('flame')+'</g>':''),PETS[id].name+' the '+PETS[id].en+' riding in a '+X.en):photoScene(id,w,X,mood);if(X)w.ride=X.like;var R=RIDES[w.ride]||{s:.92,x:200,y:266,a:226},s=R.s*sizeOf(id),spark='';
  if(level(S.pxp[id])>=5)spark=[[52,90],[346,74],[74,190],[330,180]].map(function(q){return p('M'+q[0]+' '+(q[1]-12)+'l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z','#ffe36b','stroke="#c98d10" stroke-width="1.2"')}).join('');
  return svg('0 0 400 300',SCENES[w.scene]()+spark+el(200,268,w.ride==='ship'?0:w.ride?160:70,7,'#000','opacity=".2"')+'<g class="bob">'+(CO=Object.assign({car:CARS[w.ride]||w.ride==='sedan'||w.ride==='sport'},w),R.b?R.b(w.paint,w):'')+'<g transform="translate('+(R.x-100*s)+' '+(R.y-R.a*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g>'+(R.f?R.f(w.paint,w,s):'')+'</g>',PETS[id].name+' the '+PETS[id].en+(w.ride?' with a '+ITEM[w.ride].en:''))}
 // a real vehicle: its photo stands in the scene with the pet in front
-function photoScene(id,w,X,mood){var s=.4*sizeOf(id)+.06,u='ph'+(++uid);CO=null;return svg('0 0 400 300',SCENES[w.scene]()+r(8,8,384,250,'#fff',14)+'<defs><clipPath id="'+u+'"><rect x="14" y="14" width="372" height="238" rx="10"/></clipPath></defs><image href="'+Cars.url(X,960)+'" x="14" y="14" width="372" height="238" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+u+')" data-car="'+X.id+'" onerror="Cars.miss(this);Pets.redraw()"/>'+el(58,290,34,6,'#000','opacity=".25"')+'<g class="bob"><g transform="translate('+(58-100*s)+' '+(292-226*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g></g>',PETS[id].name+' the '+PETS[id].en+' with a '+X.en)}
+function photoScene(id,w,X,mood){var s=.4*sizeOf(id)+.06,u='ph'+(++uid),W=S.wear[id]||{},g=w.gl==='blue'?'#3fc4ff':'#ff6fc0';CO=null;
+ return svg('0 0 400 300',SCENES[w.scene]()+(w.gl?r(-2,-2,404,262,g,20)+r(3,3,394,252,'#fff',18):'')+r(8,8,384,250,W.paint||'#fff',14)+trim(w.st)+'<defs><clipPath id="'+u+'"><rect x="22" y="22" width="356" height="222" rx="8"/></clipPath></defs><image href="'+Cars.url(X,960)+'" x="22" y="22" width="356" height="222" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+u+')" data-car="'+X.id+'" onerror="Cars.miss(this);Pets.redraw()" class="toon"/>'+(w.plate?r(146,250,120,30,'#23262b',6)+r(149,253,114,24,'#f7f7f2',4)+'<text x="206" y="271" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a4a" letter-spacing="1.5">'+safe(w.plate)+'</text>':'')+el(58,290,34,6,'#000','opacity=".25"')+'<g class="bob"><g transform="translate('+(58-100*s)+' '+(292-226*s)+') scale('+s+')">'+pet(id,w,false,mood)+'</g></g>',PETS[id].name+' the '+PETS[id].en+' with a '+X.en)}
+// stickers around the photo frame
+function trim(st){var h='',i,at=[[15,15],[110,15],[205,15],[300,15],[385,15],[385,90],[385,170],[385,250],[15,90],[15,170],[300,251]];
+ if(st==='race')for(i=0;i<32;i++)h+=r(8+i*12,i%2?8:14,12,6,'#23262b')+r(8+i*12,i%2?246:252,12,6,'#23262b');
+ if(st==='paw')h=at.map(function(q){return el(q[0],q[1]+2,4,3.4,'#23262b')+[[-5,-2],[-2,-5],[2,-5],[5,-2]].map(function(t){return c(q[0]+t[0],q[1]+t[1],1.7,'#23262b')}).join('')}).join('');
+ if(st==='flame')for(i=0;i<16;i++)h+=p('M'+(10+i*24)+' 256q-2 -12 7 -20q1 7 5 9q3 -4 3 -8q8 9 6 19Z','#ff8a1f')+p('M'+(15+i*24)+' 256q0 -6 4 -10q5 4 6 10Z','#ffd95e');
+ if(st==='sakura')h=at.map(function(q){return [0,72,144,216,288].map(function(a){return c(q[0]+3.6*Math.cos(a/57.3),q[1]+3.6*Math.sin(a/57.3),3,'#ff9dbd')}).join('')+c(q[0],q[1],1.8,'#e0557f')}).join('');
+ return h}
 function thumb(it){if(it.car)return Cars.photo(it.car,500,1);var o=wear(S.buddy),k=o.paint,h;CO=null;h=it.slot==='ride'?RIDES[it.id].b(k)+RIDES[it.id].f(k):it.slot==='scene'?SCENES[it.id]():dress(it.id,o);return svg(it.vb,h)}
 function word(i){return '<span class="zh">'+i.zh+'</span> '+i.py+' · '+i.en}
 
@@ -310,7 +337,7 @@ function drawItems(){var w=wear(S.buddy);
  $('#petSlots').innerHTML=SLOTS.concat([['garage','特別車庫','Special garage']]).map(function(s){return '<button data-s="'+s[0]+'" aria-pressed="'+(s[0]===slot)+'"><span class="zh">'+s[1]+'</span> '+s[2]+'</button>'}).join('');
  document.querySelectorAll('#petSlots button').forEach(function(b){b.onclick=function(){slot=b.dataset.s;drawItems();$('#petSlots [data-s="'+slot+'"]').focus()}});
  $('#petItems').classList.toggle('gar',slot==='garage');
- $('#petItems').innerHTML=(slot==='garage'?[['真車','Real vehicles',1],['卡通車','Cartoon vehicles to customise',0]]:[0]).map(function(g){return (g?'<h4 class="ghead">'+g[1]+' <span class="zh">'+g[0]+'</span></h4>':'')+ITEMS.filter(function(i){return g?i.cost&&!!i.car===!!g[2]:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+(i.car?i.car.card[0]:i.zh)+'</b><i>'+(i.car?i.car.card[1]:i.py)+'</i><span>'+i.en+'</span>'+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('')}).join('')+(slot==='garage'?'<div class="ghead"><button class="btn ghost" id="toBrand">🚗 Learn the car brands</button>'+Cars.credits()+'</div>':'');
+ $('#petItems').innerHTML=(slot==='garage'?[1]:[0]).map(function(g){return (g?'<p class="ghead hint">Every game pays coins: 2 for each XP, plus 100 for your first game each day.</p>':'')+ITEMS.filter(function(i){return g?i.cost:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+(i.car?i.car.card[0]:i.zh)+'</b><i>'+(i.car?i.car.card[1]:i.py)+'</i><span>'+i.en+'</span>'+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('')}).join('')+(slot==='garage'?'<div class="ghead"><button class="btn ghost" id="toBrand">🚗 Learn the car brands</button>'+Cars.credits()+'</div>':'');
  if($('#toBrand'))$('#toBrand').onclick=function(){Shell.play('brand')};
  document.querySelectorAll('#petItems .item').forEach(function(b){b.onclick=function(){tap(b.dataset.i)}});
  custom(w)}
@@ -319,10 +346,9 @@ function swatches(cur,key){return PAINT.map(function(q){return '<button class="s
 function custom(w){var pt=$('#petPaint'),W=S.wear[S.buddy]||{},car=(slot==='ride'||slot==='garage')&&w.ride,h='',it=w[slot];
  if(car&&ITEM[w.ride].car){var B=Cars.brands[ITEM[w.ride].car.b],L=[['這是我的'+B[0]+'。','zhè shì wǒ de '+B[1],'This is my '+B[2]+'.'],['我的'+B[0]+'很漂亮。','wǒ de '+B[1]+' hěn piàoliang','My '+B[2]+' looks great.']];
   h='<h4>Say it <span class="zh">說說看</span></h4>'+L.map(function(l,i){return '<button class="ownsay" data-o="'+i+'"><b class="zh">🔊 '+l[0]+'</b><span>'+l[1]+'</span> <span>'+l[2]+'</span></button>'}).join('')+'<p class="hint" data-raw>'+Cars.credit(ITEM[w.ride].car)+'</p>'}
- else if(car){h='<h4>Colour <span class="zh">顏色</span></h4><div class="sws">'+swatches(w.paint,'p')+'</div>';
-  if(CARS[w.ride]){Object.keys(PARTS).forEach(function(k){var P=PARTS[k];h+='<h4>'+P[0]+' <span class="zh">'+P[1]+'</span></h4><div class="slots">'+P[2].map(function(o){var own=!o[0]||all||S.own.indexOf(k+':'+o[0])>-1;return '<button data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(w[k]===o[0])+'"><span class="zh">'+o[2]+'</span> '+o[4]+(own?'':' 🪙'+o[1])+'</button>'}).join('')+'</div>'});
-   h+='<h4><label for="plate">Number plate <span class="zh">車牌</span></label></h4><input id="plate" maxlength="7" autocomplete="off" placeholder="HIBIKI" value="'+safe(w.plate)+'">'}
-  else if(slot==='garage')h+='<p class="hint">Wheels, stickers, wings and number plates fit the special cars.</p>'}
+ if(car){if(!(ITEM[w.ride].car&&ITEM[w.ride].car.cut))h+='<h4>Colour <span class="zh">顏色</span></h4><div class="sws">'+swatches(w.paint,'p')+'</div>';
+  if(ITEM[w.ride].car){['st','gl'].forEach(function(k){var P=PARTS[k];h+='<h4>'+P[0]+' <span class="zh">'+P[1]+'</span></h4><div class="slots">'+P[2].map(function(o){var own=!o[0]||all||S.own.indexOf(k+':'+o[0])>-1;return '<button data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(w[k]===o[0])+'"><span class="zh">'+o[2]+'</span> '+o[4]+(own?'':' 🪙'+o[1])+'</button>'}).join('')+'</div>'});
+   h+='<h4><label for="plate">Number plate <span class="zh">車牌</span></label></h4><input id="plate" maxlength="7" autocomplete="off" placeholder="HIBIKI" value="'+safe(w.plate)+'">'}}
  else if(it&&MAIN[it])h='<h4>Colour <span class="zh">顏色</span></h4><div class="sws">'+swatches((w.tint||{})[it]||MAIN[it],'t')+'</div>';
  pt.innerHTML=h;pt.hidden=!h;
  function q(sel,f){pt.querySelectorAll(sel).forEach(function(b){b.onclick=function(){f(b)}})}
@@ -335,9 +361,9 @@ function custom(w){var pt=$('#petPaint'),W=S.wear[S.buddy]||{},car=(slot==='ride
  var n=$('#plate');if(n)n.oninput=function(){W.plate=n.value.trim();H.save();drawPet()}}
 function refocus(s){var b=document.querySelector('#petPaint '+s);if(b)b.focus()}
 // buying: say the price in Chinese, then ask once before spending
-function offer(i){var short=i.cost-S.coins;H.speak(i.zh+'，'+price(i.cost));
- say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by levelling up in games.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
- var b=$('#buy');if(b){b.focus();b.onclick=function(){if(S.coins<i.cost||S.own.indexOf(i.id)>-1)return;S.coins-=i.cost;S.own.push(i.id);var W=S.wear[S.buddy];if(i.part)W[i.part[0]]=i.part[1];else W.ride=i.id;H.save();redraw();cheer('yes');H.speak('我要買這個，謝謝');say('🎉 It\'s yours! '+word(i)+' · 🪙 '+S.coins+' left');if(i.car)$('#petScene').scrollIntoView({block:'center'});if(window.App&&App.bar)App.bar()}}}
+function offer(i){var short=i.cost-S.coins,yr=window.Path&&Path.dream?Path.dream(i.id):0;H.speak(i.zh+'，'+price(i.cost));
+ say(word(i)+' · <span class="zh">'+price(i.cost)+'</span> · 🪙 '+i.cost+'<br>'+(yr?'<span data-raw>🎯 '+(Lang.zh?'這是你的夢想車。完成那一年，就是你的！':'This is your Year '+yr+' dream car. Finish the year to win it for free.')+'</span><br>':'')+(short>0?'You have '+S.coins+' coins. Earn '+short+' more by playing games.':'<button class="btn" id="buy" style="margin-top:8px">Buy it <span class="zh">我要買這個</span></button>'));
+ var b=$('#buy');if(b){b.focus();b.onclick=function(){if(S.coins<i.cost||S.own.indexOf(i.id)>-1)return;S.coins-=i.cost;S.own.push(i.id);var W=S.wear[S.buddy];if(i.part)W[i.part[0]]=i.part[1];else W.ride=i.id;H.save();redraw();cheer('yes');H.speak('我要買這個，謝謝');say('🎉 It\'s yours! '+word(i)+' · 🪙 '+S.coins+' left');if(i.car)$('#petScene').scrollIntoView({block:'center'});if(window.Path)Path.draw();if(window.App&&App.bar)App.bar()}}}
 function say(t){$('#petSay').innerHTML=t}
 function tap(id){var i=ITEM[id];H.speak(i.zh);
  if(!open_(i)&&i.cost)return offer(i);
@@ -356,6 +382,9 @@ window.Pets={
   if(!PETS[S.buddy])S.buddy='hibiki';if(!S.wear)S.wear={};
   if(!S.own)S.own=[];
   if(S.coins===undefined)S.coins=200+100*(learner(S.xp)-1); // a welcome gift, plus coins for levels already reached
+  // cartoon vehicles bought earlier become the real make and model, and wheels and wings are paid back
+  S.own=S.own.filter(function(k){var a=k.split(':'),o=a[1]&&(a[0]==='wh'||a[0]==='sp')&&({wh:{star:100,gold:200,neon:250},sp:{duck:120,big:250}})[a[0]][a[1]];if(o)S.coins+=o;return !o}).map(function(k){return SWAP[k]?'r-'+SWAP[k]:k}).filter(function(k,i,a){return a.indexOf(k)===i});
+  Object.keys(S.wear).forEach(function(k){var w=S.wear[k];if(SWAP[w.ride])w.ride='r-'+SWAP[w.ride];delete w.wh;delete w.sp});
   if(!S.keep)S.keep=ITEMS.filter(function(i){return S.xp>=i.xp}).map(function(i){return i.id}); // items earned under the earlier, faster rules
   if(!S.pxp){S.pxp={};S.pxp[S.buddy]=S.xp} // progress made before pets existed goes to the first buddy
   css();theme();
@@ -369,6 +398,11 @@ window.Pets={
   if(b>a)m.push('🐾 '+PETS[id].name+' is now level '+b);
   var cash=100*(l1-l0)+50*(b-a);if(cash){pay(cash);m.push('🪙 +'+cash+' coins')}
   drawPet();drawPicker();if(got.length)drawItems();return m.join(' · ')},
+ garage:function(){return ITEMS.filter(function(i){return i.cost})},item:function(id){return ITEM[id]},owns:function(id){return S.own.indexOf(id)>-1},pic:function(id){return thumb(ITEM[id])},give:function(id){if(S.own.indexOf(id)<0)S.own.push(id);S.wear[S.buddy]=S.wear[S.buddy]||{};S.wear[S.buddy].ride=id;H.save();redraw()},use:function(id){S.wear[S.buddy].ride=id;H.save();redraw()},rider:function(){var w=wear(S.buddy);return w.ride?svg('0 0 400 300',riding(S.buddy,w)):''},
+ // the same picture on a canvas, for the 3D map: cb(canvas), or false when the pet is on foot
+ riderCanvas:function(cb){var id=S.buddy,w=wear(id);if(!w.ride)return false;var X=ITEM[w.ride].car,cut=X&&X.cut&&!Cars.bad[X.id],cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=800;cv.height=600;
+  function put(h,next){var i=new Image();i.onload=function(){x.drawImage(i,0,0,800,600);next()};i.onerror=next;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg('0 0 400 300',h).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" ').replace(/class="[^"]*"/g,''))}
+  put(riding(id,w,'',{bare:cut}),function(){if(!cut)return cb(cv);var im=new Image(),B=carBox(X);im.onload=function(){x.drawImage(im,B.x*2,B.y*2,B.w*2,B.h*2);var g=tag(X,B,w.plate);g?put(g,function(){cb(cv)}):cb(cv)};im.onerror=function(){Cars.bad[X.id]=1;Pets.riderCanvas(cb)};im.src=X.img});return true},
  redraw:redraw,ride:function(id){CO=null;return svg(ITEM[id].vb,RIDES[id].b('#2f6fc4')+RIDES[id].f('#2f6fc4'))},cheer:cheer,mini:mini,hearts:hearts,xpFor:xpFor,pay:pay,learner:learner,all:function(){return all},name:function(){return PETS[S.buddy].name}
 };
 })();

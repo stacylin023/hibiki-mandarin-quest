@@ -11,7 +11,7 @@ var STEPS=[
  ['🗺️','Follow your 40-week plan','Each week has three small tasks. Do your Daily review too, so you don\'t forget old words.','See my plan',function(){Shell.go('home');at('#plan')},function(){return S.last||Object.keys(S.path||{}).some(function(k){return S.path[k].w>0||S.path[k].ok})}],
  ['🎮','Play games','You have three hearts. Win rounds to level up a game and earn coins.','Choose a game',function(){Shell.go('play')},function(){return Object.keys(S.gl||{}).length>0}],
  ['🏮','Travel around Taiwan','Your buddy moves across the map when you level up. Learn about each place, the festivals and the food.','Open the map',function(){Shell.go('taiwan')},function(){return Object.keys(S.stamps||{}).length>0}],
- ['🪙','Spend your coins','Unlock special vehicles, then change the colours, wheels and number plate.','Visit the garage',function(){$('#topCoin').click()},function(){return (S.own||[]).length>0}]
+ ['🪙','Spend your coins','Every game pays coins. Buy real cars, then add stickers, lights and your own number plate.','Visit the garage',function(){$('#topCoin').click()},function(){return (S.own||[]).length>0}]
 ];
 function at(q){setTimeout(function(){var e=$(q);if(e){e.scrollIntoView();window.scrollBy(0,-130)}},60)}
 function left(){return STEPS.filter(function(s){return !s[5]()}).length}

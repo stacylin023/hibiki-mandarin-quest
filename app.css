@@ -327,3 +327,19 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 .ownsay{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:8px 12px;cursor:pointer}
 .paint .ownsay{width:100%;height:auto;border-radius:14px;border-width:2px;padding:8px 12px;font-weight:700}.ownsay b{display:block;font-size:19px}
 .cred{font-size:13px;color:var(--muted);margin-top:12px;text-align:left}.cred summary{cursor:pointer;font-weight:800;padding:8px 0}.cred ul{margin:0;padding-left:18px}.cred a,.hint a{color:var(--blue)}
+
+/* dream cars, one for each year */
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:12px}
+.years button{font:inherit;color:var(--ink);background:var(--surface2);border:3px solid transparent;border-radius:16px;padding:8px;cursor:pointer;text-align:center;min-width:0;display:flex;flex-direction:column;gap:3px}
+.years button.now{border-color:var(--red)}.years button.won{background:color-mix(in srgb,var(--gold) 34%,var(--surface))}
+.years b{font-size:17px;line-height:1.1}.years small{font-size:13px;color:var(--muted);font-weight:700}
+.years .cpic,.years svg,.years .noc{width:100%;aspect-ratio:3/2;border-radius:10px;margin:3px 0}.years .cpic em{display:none}
+.years .noc{display:grid;place-items:center;font-size:34px;border:2px dashed var(--line)}
+.years em{font-style:normal;font-weight:800;font-size:14px;line-height:1.25;margin-bottom:auto;overflow-wrap:anywhere}
+.years button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ybar{height:8px;border-radius:99px;background:var(--surface);overflow:hidden;margin-top:4px}.ybar i{display:block;height:100%;background:var(--green)}
+.dlg.wide{width:min(760px,calc(100vw - 24px))}.dlg .item{min-width:0}
+.winc{text-align:center}.winc h2{margin:0 40px 10px}.winc .cpic,.winc svg{width:min(420px,100%);margin:0 auto;border-radius:16px}
+
+.cpic.cut{object-fit:contain;padding:5px;background:linear-gradient(#bfe6f5 0 62%,#9fd08a 62% 74%,#8d949c 74%)}
+.toon{filter:url(#toonify)}

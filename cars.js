@@ -1,6 +1,7 @@
 /* Real vehicles and their brand names in Mandarin.
    BRANDS: the names to learn. CARS: one row per vehicle in the garage and the Car brands game.
    To use your own photo, put it in the cars folder and write by:'Our own photo', img:'cars/your-photo.jpg' instead of by, lic and src. A 960 x 640 picture fits best. Cover number plates first.
+   The cartoon cut-outs also have cut:[width, height, x of the roof, y of the roof], where the pet sits, and pl:[x, y, width, height, tilt], where the number plate goes.
    Other photos are free-licence pictures from Wikimedia Commons. Each one keeps its photographer and licence, so leave those in. */
 (function(){
 var BRANDS={
@@ -17,21 +18,21 @@ var BRANDS={
 };
 var CARS=[
  {id:'jazz',b:'honda',m:'Jazz',cost:800,like:'small',by:'Charles from Port Chester, New York',lic:'CC BY 2.0',src:'4/48/Honda_Jazz_e_HEV_(2022)_(53322700161).jpg'},
- {id:'corolla',b:'toyota',m:'Corolla',cost:900,like:'hatch',by:'OSX',lic:'Public domain',img:'cars/corolla.jpg',src:'x/xx/2007-2009_Toyota_Corolla_(ZRE152R)_Levin_ZR_5-door_hatchback_04.jpg'},
+ {id:'corolla',b:'toyota',m:'Corolla',cost:900,like:'hatch',by:'OSX',lic:'Public domain',img:'cars/corolla.webp',cut:[760,501,342,2],pl:[636,236,74,46,-6],src:'x/xx/2007-2009_Toyota_Corolla_(ZRE152R)_Levin_ZR_5-door_hatchback_04.jpg'},
  {id:'mazda3',b:'mazda',m:'Mazda3',cost:1000,like:'hatch',by:'Tokumeigakarinoaoshima',lic:'CC BY-SA 4.0',src:'c/c5/Mazda3_FASTBACK_15S_Touring_(6BA-BP5P)_front.jpg'},
  {id:'nbox',b:'honda',m:'N-BOX',cost:1100,like:'box',by:'Tokumeigakarinoaoshima',lic:'CC BY-SA 4.0',src:'2/26/Honda_N-BOX_(6BA-JF5)_front.jpg'},
- {id:'civic',b:'honda',m:'Civic Type R',cost:1600,like:'hot',by:'Our own photo',img:'cars/civic.jpg'},
- {id:'m2f',b:'bmw',m:'M2 (F87)',cost:1800,like:'coupe',by:'Our own photo',img:'cars/m2.jpg'},
+ {id:'civic',b:'honda',m:'Civic Type R',cost:1600,like:'hot',by:'Our own photo',img:'cars/civic.webp',cut:[760,485,319,2],pl:[272,320,108,36,5]},
+ {id:'m2f',b:'bmw',m:'M2 (F87)',cost:1800,like:'coupe',by:'Our own photo',img:'cars/m2.webp',cut:[760,461,342,3],pl:[476,324,130,26,0]},
  {id:'m2g',b:'bmw',m:'M2 (G87)',cost:2000,like:'coupe',by:'Ethan Llamas',lic:'CC BY-SA 4.0',src:'1/11/2024_BMW_M2_G87,_front_left,_05-31-2024.jpg'},
  {id:'m3f',b:'bmw',m:'M3 (F80)',cost:2100,like:'saloon',by:'Charles from Port Chester, New York',lic:'CC0',src:'c/c2/BMW_M3_(F80,_2016)_(55207495748).jpg'},
  {id:'m3g',b:'bmw',m:'M3 (G80)',cost:2300,like:'saloon',by:'Charles from Port Chester, New York',lic:'CC BY 2.0',src:'2/2d/BMW_M3_(G80,_2022)_(52226831912).jpg'},
- {id:'gt4',b:'porsche',m:'718 Cayman GT4 RS',cost:2800,like:'apex',by:'Our own photo',img:'cars/gt4.jpg'},
- {id:'gt3',b:'porsche',m:'911 GT3 RS',cost:3200,like:'apex',by:'Our own photo',img:'cars/gt3.jpg'},
+ {id:'gt4',b:'porsche',m:'718 Cayman GT4 RS',cost:2800,like:'apex',by:'Our own photo',img:'cars/gt4.webp',cut:[760,360,425,3],pl:[68,251,57,33,8]},
+ {id:'gt3',b:'porsche',m:'911 GT3 RS',cost:3200,like:'apex',by:'Our own photo',img:'cars/gt3.webp',cut:[760,370,456,6],pl:[171,272,98,27,1]},
  {id:'r8',b:'audi',m:'R8',cost:3500,like:'nova',by:'1994McLarenF1',lic:'CC BY-SA 4.0',src:'8/87/Audi-R8-V10-Front.jpg'},
- {id:'superone',b:'honda',m:'Super-ONE',cost:1200,like:'box',by:'Our own photo',img:'cars/superone.jpg'},
- {id:'s3',b:'audi',m:'S3',cost:1700,like:'hot',by:'Our own photo',img:'cars/s3.jpg'},
- {id:'m3t',b:'bmw',m:'M3 Touring (G81)',cost:2500,like:'hatch',by:'Our own photo',img:'cars/m3t.jpg'},
- {id:'f40',b:'ferrari',m:'F40',cost:5000,like:'nova',by:'Our own photo',img:'cars/f40.jpg'},
+ {id:'superone',b:'honda',m:'Super-ONE',cost:1200,like:'box',by:'Our own photo',img:'cars/superone.webp',cut:[760,610,288,8],pl:[582,399,92,42,-8]},
+ {id:'s3',b:'audi',m:'S3',cost:1700,like:'hot',by:'Our own photo',img:'cars/s3.webp',cut:[760,357,319,10],pl:[660,267,50,27,2]},
+ {id:'m3t',b:'bmw',m:'M3 Touring (G81)',cost:2500,like:'hatch',by:'Our own photo',img:'cars/m3t.webp',cut:[760,360,319,5],pl:[575,244,94,23,1]},
+ {id:'f40',b:'ferrari',m:'F40',cost:5000,like:'nova',by:'Our own photo',img:'cars/f40.webp',cut:[760,558,326,39]},
  {id:'limes',b:'lime',m:'e-scooter',cost:400,like:'escoot',by:'Ser Amantio di Nicolao',lic:'CC BY-SA 4.0',src:'a/af/Lime_scooter_in_rainbow_colors.jpg'},
  {id:'limeb',b:'lime',m:'e-bike',cost:500,like:'ebike',by:'MB-one',lic:'CC BY-SA 4.0',src:'9/9e/Lime-E,_Berlin_2018.jpeg'},
  {id:'kymco',b:'kymco',m:'scooter',cost:600,like:'moped',by:'JohnHoHoHo',lic:'Public domain',src:'6/66/Kymco_scooter.jpg',full:1},
@@ -45,12 +46,12 @@ function all(q){return [].slice.call(document.querySelectorAll(q))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function by(id){return CARS.filter(function(x){return x.id===id})[0]}
 function url(x,w){var U='https://upload.wikimedia.org/wikipedia/commons/';return x.img||(x.full?U+x.src:U+'thumb/'+x.src+'/'+w+'px-'+x.src.split('/').pop())}
-function photo(x,w,quiet){return bad[x.id]?standin(x,quiet):'<img class="cpic" src="'+url(x,w||500)+'" alt="'+(quiet?'':x.en)+'" data-car="'+x.id+'" loading="lazy" onerror="Cars.miss(this)">'}
+function photo(x,w,quiet){return bad[x.id]?standin(x,quiet):'<img class="cpic '+(x.cut?'cut':'toon')+'" src="'+url(x,w||500)+'" alt="'+(quiet?'':x.en)+'" data-car="'+x.id+'" loading="lazy" onerror="Cars.miss(this)">'}
 // when a photo can't load (offline, for example) show the drawn vehicle with its name
 function standin(x){return '<span class="cpic cno">'+(window.Pets&&Pets.ride?Pets.ride(x.like):'')+'<em data-raw>'+x.en+'</em></span>'}
 function miss(el){var x=by(el.getAttribute('data-car'));bad[x.id]=1;if(el.outerHTML&&el.tagName==='IMG')el.outerHTML=standin(x)}
 function credit(x){return !x.src?'📷 '+(window.Lang&&Lang.zh?'自己拍的':x.by):'📷 <a href="https://commons.wikimedia.org/wiki/File:'+x.src.split('/').pop()+'" target="_blank" rel="noopener">'+x.by+'</a>, '+x.lic}
-function credits(){return '<details class="cred" data-raw><summary>📷 '+(window.Lang&&Lang.zh?'照片是誰拍的':'Photo credits')+'</summary><p>'+(window.Lang&&Lang.zh?'有的是自己拍的，有的來自 Wikimedia Commons。照片有裁切，車牌有遮住。':'Some photos are our own and some are from Wikimedia Commons. They are cropped to fit, and number plates on our copies are covered. This site is not connected with any of these brands.')+'</p><ul>'+CARS.map(function(x){return '<li>'+x.en+': '+credit(x)+'</li>'}).join('')+'</ul></details>'}
+function credits(){return '<details class="cred" data-raw><summary>📷 '+(window.Lang&&Lang.zh?'照片是誰拍的':'Photo credits')+'</summary><p>'+(window.Lang&&Lang.zh?'有的是自己拍的，有的來自 Wikimedia Commons。照片有裁切，也變成卡通的樣子，車牌有遮住。':'Some photos are our own and some are from Wikimedia Commons. They are cropped and shown with a cartoon effect, and number plates on our copies are covered. This site is not connected with any of these brands.')+'</p><ul>'+CARS.map(function(x){return '<li>'+x.en+': '+credit(x)+'</li>'}).join('')+'</ul></details>'}
 function note(b){return '<span data-raw>'+(Lang.zh?b[7]:b[6])+'</span>'}
 
 /* ---------- lesson: every brand with its cars ---------- */
@@ -84,5 +85,5 @@ function round(lv){var me=Shell.stop(),st=$('#speedStage'),order=Q.shuffle(QUIZ.
 function today(){var d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 
 window.Cars={data:CARS,brands:BRANDS,by:by,url:url,photo:photo,credits:credits,credit:credit,miss:miss,bad:bad,menu:menu,start:function(q){Q=q;S=q.S},
- words:function(){return QUIZ.map(function(k){var b=BRANDS[k],x=CARS.filter(function(c){return c.b===k}).pop();return{zh:b[0],py:b[1],en:b[2],pic:'<img class="cpic" src="'+url(x,500)+'" alt="'+b[2]+'">',u:'cars',b:'brand',k:'c:'+b[0]}})}};
+ words:function(){return QUIZ.map(function(k){var b=BRANDS[k],x=CARS.filter(function(c){return c.b===k}).pop();return{zh:b[0],py:b[1],en:b[2],pic:'<img class="cpic '+(x.cut?'cut':'toon')+'" src="'+url(x,500)+'" alt="'+b[2]+'">',u:'cars',b:'brand',k:'c:'+b[0]}})}};
 })();
