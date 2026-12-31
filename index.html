@@ -48,7 +48,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px">
 <div id="lvlBadge" title="Level" style="width:58px;height:58px;border-radius:50%;background:var(--gold);color:#2b2118;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none">1</div>
 <div style="flex:1;min-width:190px">
-<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800"><span id="rank"><span class="zh">小腳印</span> Little Paw</span><span id="xpText" style="color:var(--muted);font-weight:700">0 / 100 XP</span></div>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800"><span id="rank"><span class="zh">小腳印</span> Little Paw ★</span><span id="xpText" style="color:var(--muted);font-weight:700">0 / 100 XP</span></div>
 <div style="height:14px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:6px"><div id="xpBar" style="height:100%;width:4%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .5s"></div></div>
 <div id="badges" style="margin-top:8px;font-size:14px;color:var(--muted)">Badges: none yet. Get 10 right in a topic to earn one.</div>
 </div>
@@ -70,7 +70,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 .lead{margin:0 0 14px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .unit{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:opacity .2s}
-.unit.off{opacity:.45}
+.unit.off{display:none}
 .unit h3{margin:0;font-size:20px}
 .band{margin:2px 0 10px;font-size:13px;font-weight:800;color:var(--muted)}
 .words{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -83,7 +83,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <section id="units">
 <div class="wrap">
 <h2 class="h2">Topics <span class="zh">主題</span></h2>
-<p class="lead">Tap any word to hear it. Topics for your year are highlighted.</p>
+<p class="lead">Tap any word to hear it. These are the topics for the year you picked on Home. Choose All topics there to see the rest.</p>
 <div class="grid">
 
 <article class="unit" data-unit="greet" data-band="p2" data-zh="問候" data-en="Greetings">
@@ -139,6 +139,59 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 </ul>
 </article>
 
+<article class="unit" data-unit="body" data-band="p2" data-zh="身體" data-en="My body">
+<h3><span class="zh">身體</span> My body</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="眼睛" data-py="yǎnjing" data-en="eyes" data-pic="👀"><b>眼睛</b><i>yǎnjing</i><span>👀 eyes</span></li>
+<li data-zh="耳朵" data-py="ěrduo" data-en="ear" data-pic="👂"><b>耳朵</b><i>ěrduo</i><span>👂 ear</span></li>
+<li data-zh="鼻子" data-py="bízi" data-en="nose" data-pic="👃"><b>鼻子</b><i>bízi</i><span>👃 nose</span></li>
+<li data-zh="嘴巴" data-py="zuǐba" data-en="mouth" data-pic="👄"><b>嘴巴</b><i>zuǐba</i><span>👄 mouth</span></li>
+<li data-zh="手" data-py="shǒu" data-en="hand" data-pic="✋"><b>手</b><i>shǒu</i><span>✋ hand</span></li>
+<li data-zh="腳" data-py="jiǎo" data-en="foot" data-pic="🦶"><b>腳</b><i>jiǎo</i><span>🦶 foot</span></li>
+<li data-zh="牙齒" data-py="yáchǐ" data-en="teeth" data-pic="🦷"><b>牙齒</b><i>yáchǐ</i><span>🦷 teeth</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="toy" data-band="p2" data-zh="玩具" data-en="Toys">
+<h3><span class="zh">玩具</span> Toys</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="球" data-py="qiú" data-en="ball" data-pic="⚽"><b>球</b><i>qiú</i><span>⚽ ball</span></li>
+<li data-zh="娃娃" data-py="wáwa" data-en="doll" data-pic="🪆"><b>娃娃</b><i>wáwa</i><span>🪆 doll</span></li>
+<li data-zh="積木" data-py="jīmù" data-en="building blocks" data-pic="🧱"><b>積木</b><i>jīmù</i><span>🧱 building blocks</span></li>
+<li data-zh="氣球" data-py="qìqiú" data-en="balloon" data-pic="🎈"><b>氣球</b><i>qìqiú</i><span>🎈 balloon</span></li>
+<li data-zh="風箏" data-py="fēngzhēng" data-en="kite" data-pic="🪁"><b>風箏</b><i>fēngzhēng</i><span>🪁 kite</span></li>
+<li data-zh="拼圖" data-py="pīntú" data-en="puzzle" data-pic="🧩"><b>拼圖</b><i>pīntú</i><span>🧩 puzzle</span></li>
+<li data-zh="玩具熊" data-py="wánjù xióng" data-en="teddy bear" data-pic="🧸"><b>玩具熊</b><i>wánjù xióng</i><span>🧸 teddy bear</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="fruit" data-band="p2" data-zh="水果" data-en="Fruit">
+<h3><span class="zh">水果</span> Fruit</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="香蕉" data-py="xiāngjiāo" data-en="banana" data-pic="🍌"><b>香蕉</b><i>xiāngjiāo</i><span>🍌 banana</span></li>
+<li data-zh="西瓜" data-py="xīguā" data-en="watermelon" data-pic="🍉"><b>西瓜</b><i>xīguā</i><span>🍉 watermelon</span></li>
+<li data-zh="草莓" data-py="cǎoméi" data-en="strawberry" data-pic="🍓"><b>草莓</b><i>cǎoméi</i><span>🍓 strawberry</span></li>
+<li data-zh="葡萄" data-py="pútáo" data-en="grapes" data-pic="🍇"><b>葡萄</b><i>pútáo</i><span>🍇 grapes</span></li>
+<li data-zh="橘子" data-py="júzi" data-en="mandarin orange" data-pic="🍊"><b>橘子</b><i>júzi</i><span>🍊 mandarin orange</span></li>
+<li data-zh="芒果" data-py="mángguǒ" data-en="mango" data-pic="🥭"><b>芒果</b><i>mángguǒ</i><span>🥭 mango</span></li>
+<li data-zh="鳳梨" data-py="fènglí" data-en="pineapple" data-pic="🍍"><b>鳳梨</b><i>fènglí</i><span>🍍 pineapple</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="act" data-band="p2" data-zh="動作" data-en="Actions">
+<h3><span class="zh">動作</span> Actions</h3><p class="band">Prep – Year 2</p>
+<ul class="words">
+<li data-zh="跑" data-py="pǎo" data-en="run" data-pic="🏃"><b>跑</b><i>pǎo</i><span>🏃 run</span></li>
+<li data-zh="跳" data-py="tiào" data-en="jump" data-pic="🤸"><b>跳</b><i>tiào</i><span>🤸 jump</span></li>
+<li data-zh="走" data-py="zǒu" data-en="walk" data-pic="🚶"><b>走</b><i>zǒu</i><span>🚶 walk</span></li>
+<li data-zh="坐" data-py="zuò" data-en="sit" data-pic="🧘"><b>坐</b><i>zuò</i><span>🧘 sit</span></li>
+<li data-zh="看" data-py="kàn" data-en="look" data-pic="🔍"><b>看</b><i>kàn</i><span>🔍 look</span></li>
+<li data-zh="聽" data-py="tīng" data-en="listen" data-pic="🎧"><b>聽</b><i>tīng</i><span>🎧 listen</span></li>
+<li data-zh="說" data-py="shuō" data-en="speak" data-pic="💬"><b>說</b><i>shuō</i><span>💬 speak</span></li>
+<li data-zh="睡覺" data-py="shuìjiào" data-en="sleep" data-pic="😴"><b>睡覺</b><i>shuìjiào</i><span>😴 sleep</span></li>
+</ul>
+</article>
+
 <article class="unit" data-unit="family" data-band="34" data-zh="家人" data-en="Family">
 <h3><span class="zh">家人</span> Family</h3><p class="band">Years 3 – 4</p>
 <ul class="words">
@@ -156,10 +209,88 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <ul class="words">
 <li data-zh="米飯" data-py="mǐfàn" data-en="rice" data-pic="🍚"><b>米飯</b><i>mǐfàn</i><span>🍚 rice</span></li>
 <li data-zh="麵" data-py="miàn" data-en="noodles" data-pic="🍜"><b>麵</b><i>miàn</i><span>🍜 noodles</span></li>
-<li data-zh="水果" data-py="shuǐguǒ" data-en="fruit" data-pic="🍇"><b>水果</b><i>shuǐguǒ</i><span>🍇 fruit</span></li>
+<li data-zh="水果" data-py="shuǐguǒ" data-en="fruit" data-pic="🧺"><b>水果</b><i>shuǐguǒ</i><span>🧺 fruit</span></li>
 <li data-zh="蘋果" data-py="píngguǒ" data-en="apple" data-pic="🍎"><b>蘋果</b><i>píngguǒ</i><span>🍎 apple</span></li>
 <li data-zh="牛奶" data-py="niúnǎi" data-en="milk" data-pic="🥛"><b>牛奶</b><i>niúnǎi</i><span>🥛 milk</span></li>
 <li data-zh="水" data-py="shuǐ" data-en="water" data-pic="💧"><b>水</b><i>shuǐ</i><span>💧 water</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="weather" data-band="34" data-zh="天氣" data-en="Weather">
+<h3><span class="zh">天氣</span> Weather</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="晴天" data-py="qíngtiān" data-en="sunny day" data-pic="🌞"><b>晴天</b><i>qíngtiān</i><span>🌞 sunny day</span></li>
+<li data-zh="陰天" data-py="yīntiān" data-en="cloudy day" data-pic="☁️"><b>陰天</b><i>yīntiān</i><span>☁️ cloudy day</span></li>
+<li data-zh="下雨" data-py="xià yǔ" data-en="rain" data-pic="☔"><b>下雨</b><i>xià yǔ</i><span>☔ rain</span></li>
+<li data-zh="下雪" data-py="xià xuě" data-en="snow" data-pic="❄️"><b>下雪</b><i>xià xuě</i><span>❄️ snow</span></li>
+<li data-zh="颳風" data-py="guā fēng" data-en="windy" data-pic="💨"><b>颳風</b><i>guā fēng</i><span>💨 windy</span></li>
+<li data-zh="熱" data-py="rè" data-en="hot" data-pic="🥵"><b>熱</b><i>rè</i><span>🥵 hot</span></li>
+<li data-zh="冷" data-py="lěng" data-en="cold" data-pic="🥶"><b>冷</b><i>lěng</i><span>🥶 cold</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="clothes" data-band="34" data-zh="衣服" data-en="Clothes">
+<h3><span class="zh">衣服</span> Clothes</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="帽子" data-py="màozi" data-en="hat" data-pic="🧢"><b>帽子</b><i>màozi</i><span>🧢 hat</span></li>
+<li data-zh="褲子" data-py="kùzi" data-en="pants" data-pic="👖"><b>褲子</b><i>kùzi</i><span>👖 pants</span></li>
+<li data-zh="裙子" data-py="qúnzi" data-en="skirt" data-pic="👗"><b>裙子</b><i>qúnzi</i><span>👗 skirt</span></li>
+<li data-zh="鞋子" data-py="xiézi" data-en="shoes" data-pic="👟"><b>鞋子</b><i>xiézi</i><span>👟 shoes</span></li>
+<li data-zh="襪子" data-py="wàzi" data-en="socks" data-pic="🧦"><b>襪子</b><i>wàzi</i><span>🧦 socks</span></li>
+<li data-zh="外套" data-py="wàitào" data-en="jacket" data-pic="🧥"><b>外套</b><i>wàitào</i><span>🧥 jacket</span></li>
+<li data-zh="襯衫" data-py="chènshān" data-en="shirt" data-pic="👔"><b>襯衫</b><i>chènshān</i><span>👔 shirt</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="house" data-band="34" data-zh="家裡" data-en="At home">
+<h3><span class="zh">家裡</span> At home</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="門" data-py="mén" data-en="door" data-pic="🚪"><b>門</b><i>mén</i><span>🚪 door</span></li>
+<li data-zh="床" data-py="chuáng" data-en="bed" data-pic="🛏️"><b>床</b><i>chuáng</i><span>🛏️ bed</span></li>
+<li data-zh="椅子" data-py="yǐzi" data-en="chair" data-pic="🪑"><b>椅子</b><i>yǐzi</i><span>🪑 chair</span></li>
+<li data-zh="窗戶" data-py="chuānghù" data-en="window" data-pic="🪟"><b>窗戶</b><i>chuānghù</i><span>🪟 window</span></li>
+<li data-zh="電視" data-py="diànshì" data-en="TV" data-pic="📺"><b>電視</b><i>diànshì</i><span>📺 TV</span></li>
+<li data-zh="浴室" data-py="yùshì" data-en="bathroom" data-pic="🛁"><b>浴室</b><i>yùshì</i><span>🛁 bathroom</span></li>
+<li data-zh="廚房" data-py="chúfáng" data-en="kitchen" data-pic="🍳"><b>廚房</b><i>chúfáng</i><span>🍳 kitchen</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="travel" data-band="34" data-zh="交通" data-en="Getting around">
+<h3><span class="zh">交通</span> Getting around</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="公車" data-py="gōngchē" data-en="bus" data-pic="🚌"><b>公車</b><i>gōngchē</i><span>🚌 bus</span></li>
+<li data-zh="火車" data-py="huǒchē" data-en="train" data-pic="🚆"><b>火車</b><i>huǒchē</i><span>🚆 train</span></li>
+<li data-zh="飛機" data-py="fēijī" data-en="plane" data-pic="✈️"><b>飛機</b><i>fēijī</i><span>✈️ plane</span></li>
+<li data-zh="船" data-py="chuán" data-en="boat" data-pic="⛵"><b>船</b><i>chuán</i><span>⛵ boat</span></li>
+<li data-zh="腳踏車" data-py="jiǎotàchē" data-en="bicycle" data-pic="🚲"><b>腳踏車</b><i>jiǎotàchē</i><span>🚲 bicycle</span></li>
+<li data-zh="汽車" data-py="qìchē" data-en="car" data-pic="🚗"><b>汽車</b><i>qìchē</i><span>🚗 car</span></li>
+<li data-zh="捷運" data-py="jiéyùn" data-en="metro" data-pic="🚇"><b>捷運</b><i>jiéyùn</i><span>🚇 metro</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="feel" data-band="34" data-zh="心情" data-en="Feelings">
+<h3><span class="zh">心情</span> Feelings</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="開心" data-py="kāixīn" data-en="happy" data-pic="😄"><b>開心</b><i>kāixīn</i><span>😄 happy</span></li>
+<li data-zh="難過" data-py="nánguò" data-en="sad" data-pic="😢"><b>難過</b><i>nánguò</i><span>😢 sad</span></li>
+<li data-zh="生氣" data-py="shēngqì" data-en="angry" data-pic="😠"><b>生氣</b><i>shēngqì</i><span>😠 angry</span></li>
+<li data-zh="累" data-py="lèi" data-en="tired" data-pic="😩"><b>累</b><i>lèi</i><span>😩 tired</span></li>
+<li data-zh="餓" data-py="è" data-en="hungry" data-pic="🤤"><b>餓</b><i>è</i><span>🤤 hungry</span></li>
+<li data-zh="渴" data-py="kě" data-en="thirsty" data-pic="🥤"><b>渴</b><i>kě</i><span>🥤 thirsty</span></li>
+<li data-zh="害怕" data-py="hàipà" data-en="scared" data-pic="😨"><b>害怕</b><i>hàipà</i><span>😨 scared</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="day" data-band="34" data-zh="日期和時間" data-en="Days and time">
+<h3><span class="zh">日期和時間</span> Days and time</h3><p class="band">Years 3 – 4</p>
+<ul class="words">
+<li data-zh="今天" data-py="jīntiān" data-en="today" data-pic="📅"><b>今天</b><i>jīntiān</i><span>📅 today</span></li>
+<li data-zh="明天" data-py="míngtiān" data-en="tomorrow" data-pic="⏭️"><b>明天</b><i>míngtiān</i><span>⏭️ tomorrow</span></li>
+<li data-zh="昨天" data-py="zuótiān" data-en="yesterday" data-pic="⏮️"><b>昨天</b><i>zuótiān</i><span>⏮️ yesterday</span></li>
+<li data-zh="早上" data-py="zǎoshang" data-en="morning" data-pic="🌄"><b>早上</b><i>zǎoshang</i><span>🌄 morning</span></li>
+<li data-zh="中午" data-py="zhōngwǔ" data-en="noon" data-pic="🕛"><b>中午</b><i>zhōngwǔ</i><span>🕛 noon</span></li>
+<li data-zh="晚上" data-py="wǎnshang" data-en="night" data-pic="🌙"><b>晚上</b><i>wǎnshang</i><span>🌙 night</span></li>
+<li data-zh="生日" data-py="shēngrì" data-en="birthday" data-pic="🎂"><b>生日</b><i>shēngrì</i><span>🎂 birthday</span></li>
 </ul>
 </article>
 
@@ -184,6 +315,85 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <li data-zh="我喜歡狗" data-py="wǒ xǐhuan gǒu" data-en="I like dogs" data-pic="❤️"><b>我喜歡狗</b><i>wǒ xǐhuan gǒu</i><span>❤️ I like dogs</span></li>
 <li data-zh="今天很熱" data-py="jīntiān hěn rè" data-en="it's very hot today" data-pic="☀️"><b>今天很熱</b><i>jīntiān hěn rè</i><span>☀️ it's very hot today</span></li>
 <li data-zh="下雨了" data-py="xià yǔ le" data-en="it's raining" data-pic="🌧️"><b>下雨了</b><i>xià yǔ le</i><span>🌧️ it's raining</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="place" data-band="56" data-zh="地方" data-en="Places">
+<h3><span class="zh">地方</span> Places</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="公園" data-py="gōngyuán" data-en="park" data-pic="🏞️"><b>公園</b><i>gōngyuán</i><span>🏞️ park</span></li>
+<li data-zh="圖書館" data-py="túshūguǎn" data-en="library" data-pic="📚"><b>圖書館</b><i>túshūguǎn</i><span>📚 library</span></li>
+<li data-zh="醫院" data-py="yīyuàn" data-en="hospital" data-pic="🏥"><b>醫院</b><i>yīyuàn</i><span>🏥 hospital</span></li>
+<li data-zh="超市" data-py="chāoshì" data-en="supermarket" data-pic="🛒"><b>超市</b><i>chāoshì</i><span>🛒 supermarket</span></li>
+<li data-zh="餐廳" data-py="cāntīng" data-en="restaurant" data-pic="🍽️"><b>餐廳</b><i>cāntīng</i><span>🍽️ restaurant</span></li>
+<li data-zh="海邊" data-py="hǎibiān" data-en="beach" data-pic="🏖️"><b>海邊</b><i>hǎibiān</i><span>🏖️ beach</span></li>
+<li data-zh="動物園" data-py="dòngwùyuán" data-en="zoo" data-pic="🦁"><b>動物園</b><i>dòngwùyuán</i><span>🦁 zoo</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="hobby" data-band="56" data-zh="興趣" data-en="Hobbies">
+<h3><span class="zh">興趣</span> Hobbies</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="游泳" data-py="yóuyǒng" data-en="swim" data-pic="🏊"><b>游泳</b><i>yóuyǒng</i><span>🏊 swim</span></li>
+<li data-zh="畫畫" data-py="huàhuà" data-en="draw" data-pic="🎨"><b>畫畫</b><i>huàhuà</i><span>🎨 draw</span></li>
+<li data-zh="唱歌" data-py="chànggē" data-en="sing" data-pic="🎤"><b>唱歌</b><i>chànggē</i><span>🎤 sing</span></li>
+<li data-zh="跳舞" data-py="tiàowǔ" data-en="dance" data-pic="💃"><b>跳舞</b><i>tiàowǔ</i><span>💃 dance</span></li>
+<li data-zh="打籃球" data-py="dǎ lánqiú" data-en="play basketball" data-pic="🏀"><b>打籃球</b><i>dǎ lánqiú</i><span>🏀 play basketball</span></li>
+<li data-zh="彈鋼琴" data-py="tán gāngqín" data-en="play the piano" data-pic="🎹"><b>彈鋼琴</b><i>tán gāngqín</i><span>🎹 play the piano</span></li>
+<li data-zh="看電影" data-py="kàn diànyǐng" data-en="watch a movie" data-pic="🎬"><b>看電影</b><i>kàn diànyǐng</i><span>🎬 watch a movie</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="shop" data-band="56" data-zh="買東西" data-en="Shopping">
+<h3><span class="zh">買東西</span> Shopping</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="買" data-py="mǎi" data-en="buy" data-pic="🛍️"><b>買</b><i>mǎi</i><span>🛍️ buy</span></li>
+<li data-zh="賣" data-py="mài" data-en="sell" data-pic="🏪"><b>賣</b><i>mài</i><span>🏪 sell</span></li>
+<li data-zh="錢" data-py="qián" data-en="money" data-pic="💰"><b>錢</b><i>qián</i><span>💰 money</span></li>
+<li data-zh="多少錢" data-py="duōshǎo qián" data-en="how much is it?" data-pic="🏷️"><b>多少錢</b><i>duōshǎo qián</i><span>🏷️ how much is it?</span></li>
+<li data-zh="貴" data-py="guì" data-en="expensive" data-pic="💎"><b>貴</b><i>guì</i><span>💎 expensive</span></li>
+<li data-zh="便宜" data-py="piányi" data-en="cheap" data-pic="🪙"><b>便宜</b><i>piányi</i><span>🪙 cheap</span></li>
+<li data-zh="商店" data-py="shāngdiàn" data-en="shop" data-pic="🏬"><b>商店</b><i>shāngdiàn</i><span>🏬 shop</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="fest" data-band="56" data-zh="節日" data-en="Festivals">
+<h3><span class="zh">節日</span> Festivals</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="農曆新年" data-py="nónglì xīnnián" data-en="Lunar New Year" data-pic="🧨"><b>農曆新年</b><i>nónglì xīnnián</i><span>🧨 Lunar New Year</span></li>
+<li data-zh="紅包" data-py="hóngbāo" data-en="red envelope" data-pic="🧧"><b>紅包</b><i>hóngbāo</i><span>🧧 red envelope</span></li>
+<li data-zh="燈籠" data-py="dēnglóng" data-en="lantern" data-pic="🏮"><b>燈籠</b><i>dēnglóng</i><span>🏮 lantern</span></li>
+<li data-zh="粽子" data-py="zòngzi" data-en="sticky rice dumpling" data-pic="🍙"><b>粽子</b><i>zòngzi</i><span>🍙 sticky rice dumpling</span></li>
+<li data-zh="月餅" data-py="yuèbǐng" data-en="mooncake" data-pic="🥮"><b>月餅</b><i>yuèbǐng</i><span>🥮 mooncake</span></li>
+<li data-zh="龍舟" data-py="lóngzhōu" data-en="dragon boat" data-pic="🐉"><b>龍舟</b><i>lóngzhōu</i><span>🐉 dragon boat</span></li>
+<li data-zh="中秋節" data-py="Zhōngqiūjié" data-en="Moon Festival" data-pic="🌕"><b>中秋節</b><i>Zhōngqiūjié</i><span>🌕 Moon Festival</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="describe" data-band="56" data-zh="形容" data-en="Describing things">
+<h3><span class="zh">形容</span> Describing things</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="大" data-py="dà" data-en="big" data-pic="🐘"><b>大</b><i>dà</i><span>🐘 big</span></li>
+<li data-zh="小" data-py="xiǎo" data-en="small" data-pic="🐁"><b>小</b><i>xiǎo</i><span>🐁 small</span></li>
+<li data-zh="高" data-py="gāo" data-en="tall" data-pic="🦒"><b>高</b><i>gāo</i><span>🦒 tall</span></li>
+<li data-zh="快" data-py="kuài" data-en="fast" data-pic="🐆"><b>快</b><i>kuài</i><span>🐆 fast</span></li>
+<li data-zh="慢" data-py="màn" data-en="slow" data-pic="🐢"><b>慢</b><i>màn</i><span>🐢 slow</span></li>
+<li data-zh="新" data-py="xīn" data-en="new" data-pic="✨"><b>新</b><i>xīn</i><span>✨ new</span></li>
+<li data-zh="舊" data-py="jiù" data-en="old" data-pic="🏚️"><b>舊</b><i>jiù</i><span>🏚️ old</span></li>
+<li data-zh="漂亮" data-py="piàoliang" data-en="beautiful" data-pic="🌸"><b>漂亮</b><i>piàoliang</i><span>🌸 beautiful</span></li>
+</ul>
+</article>
+
+<article class="unit" data-unit="job" data-band="56" data-zh="職業" data-en="Jobs">
+<h3><span class="zh">職業</span> Jobs</h3><p class="band">Years 5 – 6</p>
+<ul class="words">
+<li data-zh="醫生" data-py="yīshēng" data-en="doctor" data-pic="🩺"><b>醫生</b><i>yīshēng</i><span>🩺 doctor</span></li>
+<li data-zh="護士" data-py="hùshì" data-en="nurse" data-pic="💉"><b>護士</b><i>hùshì</i><span>💉 nurse</span></li>
+<li data-zh="廚師" data-py="chúshī" data-en="chef" data-pic="👨‍🍳"><b>廚師</b><i>chúshī</i><span>👨‍🍳 chef</span></li>
+<li data-zh="警察" data-py="jǐngchá" data-en="police officer" data-pic="👮"><b>警察</b><i>jǐngchá</i><span>👮 police officer</span></li>
+<li data-zh="司機" data-py="sījī" data-en="driver" data-pic="🚕"><b>司機</b><i>sījī</i><span>🚕 driver</span></li>
+<li data-zh="消防員" data-py="xiāofángyuán" data-en="firefighter" data-pic="🚒"><b>消防員</b><i>xiāofángyuán</i><span>🚒 firefighter</span></li>
+<li data-zh="科學家" data-py="kēxuéjiā" data-en="scientist" data-pic="🔬"><b>科學家</b><i>kēxuéjiā</i><span>🔬 scientist</span></li>
 </ul>
 </article>
 
@@ -256,6 +466,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <button class="chip tab" data-game="pic" aria-pressed="false">🖼️ Picture quiz</button>
 <button class="chip tab" data-game="listen" aria-pressed="false">👂 Listen and pick</button>
 <button class="chip tab" data-game="tone" aria-pressed="false">🎵 Tone detective</button>
+<button class="chip tab" data-game="read" aria-pressed="false">📗 Read it</button>
 <button class="chip tab" data-game="memory" aria-pressed="false">🧠 Memory match</button>
 </div>
 <div id="cheer" class="cheer"></div>
@@ -319,11 +530,12 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <div class="card">
 <ul>
 <li>Topics follow the everyday themes taught in primary Chinese programs across NSW, VIC and QLD: greetings, numbers, colours, animals, family, food, school and simple sentences. I grouped them into Prep–2, Years 3–4 and Years 5–6 myself, and they aren't matched to specific syllabus outcomes yet.</li>
+<li>The year plan has 40 weeks in four terms. Each term goes back over the same eight topics in a harder way: pictures, listening, reading, then tones. A learner can finish up to two plan weeks in one calendar week, so they can catch up but not rush through. Daily review brings words back after 1, 3, 7, 14 and 30 days.</li>
 <li>All characters are Traditional (繁體字) with Hanyu Pinyin. Words follow Taiwan usage, such as 無尾熊 for koala and 澳洲 for Australia.</li>
 <li>Sound uses one gentle female Taiwan Mandarin voice where there is one: Google's in Chrome, or the device's own in other browsers. Some devices have no Chinese voice installed.</li>
 <li><b>Put it on your phone like an app.</b> iPhone or iPad: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the menu, then Install app or Add to Home screen. Do this first, because the app may keep its own XP, separate from the browser.</li>
 <li>XP, levels, badges, pets and outfits are saved in this browser only.</li>
-<li>XP goes to whichever pet is chosen at the time, so each pet has its own level. Outfits and rides unlock by total XP and are shared by all four. Every item says its Chinese name when tapped.</li>
+<li>XP goes to whichever pet is chosen at the time, so each pet has its own level. There are 40 learner levels, about one for each school week, and most outfits and rides unlock with them. The gold collar, cape and wings are earned by levelling up a pet. Every item says its Chinese name when tapped.</li>
 </ul>
 <p style="margin:14px 0 0"><button class="btn ghost" id="petAll" aria-pressed="false">Preview every item</button></p>
 </div>
@@ -333,6 +545,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <script src="pets.js"></script>
 <script src="learn.js"></script>
 <script src="app.js"></script>
+<script src="path.js"></script>
 
 <script>
 (function(){
@@ -344,7 +557,8 @@ try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k i
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 
-var RANKS=[[0,'小腳印','Little Paw'],[100,'好奇寶寶','Curious Cub'],[250,'小幫手','Little Helper'],[450,'冒險家','Explorer'],[700,'中文高手','Mandarin Pro'],[1000,'中文大師','Mandarin Master'],[1500,'超級明星','Superstar']];
+// 10 ranks with 4 stars each = 40 levels, about one per school week
+var RANKS=[];[['小腳印','Little Paw'],['好奇寶寶','Curious Cub'],['小幫手','Little Helper'],['冒險家','Explorer'],['說話高手','Super Speaker'],['故事大王','Story Star'],['小隊長','Team Captain'],['中文高手','Mandarin Pro'],['中文大師','Mandarin Master'],['超級明星','Superstar']].forEach(function(r,i){for(var k=0;k<4;k++)RANKS.push([Pets.xpFor(i*4+k+1),r[0],r[1]+' '+'★'.repeat(k+1)])});
 function rankOf(xp){var i=0;for(var j=0;j<RANKS.length;j++)if(xp>=RANKS[j][0])i=j;return i}
 function render(){var i=rankOf(S.xp),r=RANKS[i],next=RANKS[i+1];
 $('#lvlBadge').textContent=i+1;
@@ -355,9 +569,9 @@ var b=Object.keys(S.badges).filter(function(id){return byId[id]}).map(function(i
 $('#badges').innerHTML=b.length?'Badges: '+b.join(' '):'Badges: none yet. Get 10 right in a topic to earn one.'}
 var toastT;
 function toast(msg,big){var t=$('#toast');t.innerHTML=msg;t.className='show'+(big?' big':'');clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},big?2800:1300)}
-function addXP(n,why){var before=rankOf(S.xp),was=S.xp;S.xp+=n;var news=Pets.gain(n,was,S.xp);save();render();var after=rankOf(S.xp);
+function addXP(n,why){if(window.Path)Path.did(why);var before=rankOf(S.xp),was=S.xp;S.xp+=n;var news=Pets.gain(n,was,S.xp);save();render();var after=rankOf(S.xp);
 if(after>before)toast('🎉 Level up! You are now <span class="zh">'+RANKS[after][1]+'</span> '+RANKS[after][2]+(news?'<br>'+news:''),true);else if(news)toast(news,true);else toast('+'+n+' XP'+(why?' · '+why:''))}
-function correct(id){S.right[id]=(S.right[id]||0)+1;if(S.right[id]>=10&&!S.badges[id]){S.badges[id]=1;save();render();toast('🏅 New badge: '+byId[id].en+'!',true)}else save()}
+function correct(id,kind){if(window.Path)Path.right(id,kind);S.right[id]=(S.right[id]||0)+1;if(S.right[id]>=10&&!S.badges[id]){S.badges[id]=1;save();render();toast('🏅 New badge: '+byId[id].en+'!',true)}else save()}
 
 var voice=null,hasTTS='speechSynthesis' in window;
 // Browsers don't say whether a voice is female, so known voice names are used. Order: female Taiwan, female Mandarin, unknown, male.
@@ -377,7 +591,7 @@ $$('.words li').forEach(function(li){li.title='Tap to hear';li.onclick=function(
 var game='cards';
 function unit(){return byId[$('#gameUnit').value]||UNITS[0]}
 function startGame(){$$('#tabs .tab').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.game===game?'true':'false')});
-({cards:cards,pic:function(){quiz('pic')},listen:function(){quiz('listen')},tone:function(){quiz('tone')},memory:memory})[game]()}
+({cards:cards,pic:function(){quiz('pic')},listen:function(){quiz('listen')},tone:function(){quiz('tone')},read:function(){quiz('read')},memory:memory})[game]()}
 
 function cards(){var u=unit(),i=0,flipped=false,st=$('#stage');
 function draw(){var w=u.words[i];
@@ -392,17 +606,18 @@ function quiz(kind){var u=unit(),st=$('#stage'),order=shuffle(u.words.slice()).s
 function ask(){if(q>=order.length)return done();
 var w=order[q],opts,prompt,cls='opt zhopt';
 if(kind==='tone'){opts=shuffle(toneVariants(w.py));cls='opt';prompt='<span class="big">'+w.zh+'</span><p class="en">'+w.pic+' '+w.en+'</p><p class="hint">Which pinyin has the right tone?</p>'}
+else if(kind==='read'){opts=shuffle([w].concat(shuffle(u.words.filter(function(x){return x!==w})).slice(0,3))).map(function(x){return x.en});cls='opt';prompt='<span class="big">'+w.zh+'</span><p class="hint">What does it mean?</p>'}
 else{var others=shuffle(u.words.filter(function(x){return x!==w})).slice(0,3);opts=shuffle([w].concat(others)).map(function(x){return x.zh});
 if(kind==='pic')prompt='<div class="huge">'+w.pic+'</div><p class="en">'+w.en+'</p><p class="hint">Find the Chinese word</p>';
 else prompt=(hasTTS?'<div class="row"><button class="btn" id="again">🔊 Play again</button></div>':'<p class="big2">'+w.py+'</p>')+'<p class="hint">'+(hasTTS?'Listen, then pick the word you heard':'Sound is off on this device, so read the pinyin instead')+'</p>'}
-var answer=kind==='tone'?w.py:w.zh;
+var answer=kind==='tone'?w.py:kind==='read'?w.en:w.zh;
 st.innerHTML='<div id="hearts">'+Pets.hearts(hearts)+'</div><p class="hint">Question '+(q+1)+' of '+order.length+' · score '+score+'</p>'+prompt+'<div class="opts">'+opts.map(function(o){return '<button class="'+cls+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div><p id="fb" class="fb" aria-live="polite"></p>';
 if(kind==='listen'){speak(w.zh);var a=$('#again');if(a)a.onclick=function(){speak(w.zh)}}
 var locked=false,missed=false,live=$('#fb');
 $$('.opt',st).forEach(function(b){b.onclick=function(){if(locked)return;locked=true;var ok=b.dataset.v===answer;
 if(!ok){missed=true;hearts--;$('#hearts').innerHTML=Pets.hearts(hearts);if(hearts){b.classList.add('bad');b.disabled=true;Pets.cheer('no');$('#fb').textContent='Not that one. You have '+hearts+(hearts===1?' heart':' hearts')+' left. Try again!';if(kind==='listen')speak(w.zh);locked=false;return}}
 $$('.opt',st).forEach(function(x){if(x.dataset.v===answer)x.classList.add('good')});
-if(ok){if(!missed)score++;addXP(missed?5:10);correct(u.id);Pets.cheer('yes');$('#fb').innerHTML='✅ Great! <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
+if(ok){if(!missed)score++;addXP(missed?5:10);correct(u.id,kind);Pets.cheer('yes');$('#fb').innerHTML='✅ Great! <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
 else{b.classList.add('bad');Pets.cheer('out');$('#fb').innerHTML='Out of hearts! It was <span class="zh">'+w.zh+'</span> · '+w.py+' · '+w.en}
 speak(w.zh);setTimeout(function(){if(!st.contains(live))return;q++;if(hearts)ask();else done()},ok?1400:2600)}})}
 function done(){var perfect=score===order.length;
@@ -441,7 +656,7 @@ function fill(sel){sel.innerHTML=UNITS.map(function(u){return '<option value="'+
 function setBand(b){if(b!=='all'&&!UNITS.some(function(u){return u.band===b}))b='p2';S.band=b;save();
 $$('#bands .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.band===b?'true':'false')});
 UNITS.forEach(function(u){u.el.classList.toggle('off',b!=='all'&&u.band!==b)});
-var first=UNITS.filter(function(u){return b==='all'||u.band===b})[0]||UNITS[0];$('#gameUnit').value=first.id;$('#sheetUnit').value=first.id;startGame();makeSheet();Learn.band(b)}
+var first=UNITS.filter(function(u){return b==='all'||u.band===b})[0]||UNITS[0];$('#gameUnit').value=first.id;$('#sheetUnit').value=first.id;startGame();makeSheet();Learn.band(b);if(window.Path)Path.draw()}
 
 fill($('#gameUnit'));fill($('#sheetUnit'));render();
 $$('#bands .chip').forEach(function(c){c.onclick=function(){setBand(c.dataset.band)}});
@@ -452,6 +667,7 @@ Pets.start({S:S,save:save,speak:speak});
 Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 setBand(S.band||'p2');
 App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
+Path.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>

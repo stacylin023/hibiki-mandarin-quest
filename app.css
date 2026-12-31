@@ -72,3 +72,20 @@ button{touch-action:manipulation}
 .tabsbar a:focus-visible,.game:focus-visible,.level:focus-visible,.mute:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media print{.top,.tabsbar,#lobby,#speed,#gbar{display:none!important}body{padding:0}}
 #gback{white-space:nowrap;flex:none}
+/* year plan */
+.plan .wk{font-size:24px;font-weight:900;color:var(--ink);margin:2px 0 8px}
+.todo{display:grid;gap:8px}
+.todo button{font:inherit;display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);cursor:pointer}
+.todo b{flex:1;min-width:0;line-height:1.25}
+.todo i{font-style:normal;font-weight:900}
+.todo .ok{opacity:.65}
+.plan details{margin-top:12px}
+.plan summary{cursor:pointer;font-weight:800;min-height:32px}
+.map{display:grid;gap:8px;margin-top:6px}
+.map>div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.map b,.map .zh{grid-column:span 5;font-size:14px}
+.map .zh{text-align:right;color:var(--muted)}
+.map i{font-style:normal;font-weight:800;font-size:14px;aspect-ratio:1;max-height:46px;width:100%;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--surface2);color:var(--muted)}
+.map .ok{background:var(--gold)}
+.map .now{outline:3px solid var(--red);outline-offset:-3px;color:var(--ink)}
+.todo button:focus-visible{outline:3px solid var(--blue)}

@@ -74,7 +74,7 @@ function sh(a){return Q.shuffle(a.slice())}
 function rivals(){return Object.keys(NAMES).filter(function(i){return i!==S.buddy})}
 // redraw, keeping keyboard focus inside the box
 function put(el,h){var had=el.contains(document.activeElement);el.innerHTML=h;if(had){var f=$('.opt,.tile,.btn',el);if(f)f.focus({preventScroll:true})}}
-function forBand(list){return list.filter(function(x){return S.band==='all'||x.band===S.band})}
+function forBand(list){var l=list.filter(function(x){return S.band==='all'||x.band===S.band});return l.length?l:list} // a year with none of its own yet shows them all
 function done(k,id){return S[k]&&S[k][id]}
 function mark(k,id){(S[k]||(S[k]={}))[id]=1;Q.save()}
 function chips(box,list,cur,k,cb){box.innerHTML=forBand(list).map(function(x){return '<button class="chip" data-id="'+x.id+'" aria-pressed="'+(x===cur)+'">'+(x.pic?x.pic+' ':'')+'<span class="zh">'+x.zh+'</span> <small>'+x.en+(done(k,x.id)?' ✓':'')+'</small></button>'}).join('');

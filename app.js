@@ -7,6 +7,8 @@ var GAMES=[
  ['speed','#speed','⚡','Speed challenge','極速挑戰','#c2322b'],
  ['pic','#play','🖼️','Picture quiz','看圖選字','#1f6fb2'],
  ['listen','#play','👂','Listen and pick','聽一聽','#7a45b8'],
+ ['review','#speed','🔁','Daily review','每日複習','#2f6b3f'],
+ ['read','#play','📗','Read it','讀一讀','#00696e'],
  ['tone','#play','🎵','Tone detective','聲調偵探','#a3491a'],
  ['memory','#play','🧠','Memory match','記憶配對','#1d7a55'],
  ['cards','#play','🃏','Flashcards','字卡','#a8326e'],
@@ -43,6 +45,7 @@ function week(){var d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);var k=d
 /* ---------- shell ---------- */
 function bar(){if(!Q)return;$('#topFace').innerHTML=Pets.mini();$('#topXp').textContent='⭐ '+S.xp+' XP';var w=week().xp,n=CERT[tier(w)];
  $('#goal').innerHTML='<h2>This week\'s certificate <span class="zh">獎狀</span></h2><p>'+(n?(n[0]-w)+' XP to go for '+n[1]+' '+n[2]+'. It starts again every Monday.':'🥇 Gold for this week. Amazing work!')+'</p><div class="steps">'+CERT.map(function(c,i){var lo=i?CERT[i-1][0]:0;return '<span><div><i style="width:'+Math.max(0,Math.min(100,(w-lo)/(c[0]-lo)*100))+'%"></i></div>'+c[1]+' '+c[2]+' '+c[0]+'</span>'}).join('')+'</div>'}
+window.Shell={play:function(id,unit){if(location.hash!=='#play'){view='play';location.hash='play';}show('play');if(unit)$('#gameUnit').value=unit;play(id)},go:function(v){location.hash=v;show(v)},id:function(){return run},stop:function(){return ++run}};
 function show(v){if(!VIEWS[v])v='home';view=v;stop();
  Object.keys(VIEWS).forEach(function(k){VIEWS[k].forEach(function(s){$(s).hidden=k!==v})});
  if(v==='play')lobby();
@@ -54,7 +57,7 @@ function lobby(){game=null;['#gbar','#speed','#play','#fest'].forEach(function(s
  all('.game').forEach(function(b){b.onclick=function(){play(b.dataset.g)}})}
 function play(id){var g=GAMES.filter(function(x){return x[0]===id})[0];game=id;run++;sfx('tick');$('#lobby').hidden=true;
  ['#speed','#play','#fest'].forEach(function(s){$(s).hidden=s!==g[1]});$('#gbar').hidden=false;$('#gname').innerHTML=g[2]+' '+g[3]+' <span class="zh">'+g[4]+'</span>';
- if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else menu();
+ if(g[1]==='#play')$('#tabs [data-game="'+id+'"]').click();else if(g[1]==='#fest')$('#festPick [data-g="'+id+'"]').click();else if(id==='review')Path.review();else menu();
  window.scrollTo(0,0);$('#gback').focus({preventScroll:true})}
 
 /* ---------- speed challenge ---------- */

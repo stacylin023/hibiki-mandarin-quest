@@ -14,7 +14,9 @@ var PETS={
 };
 var IDS=Object.keys(PETS);
 var SLOTS=[['ride','車','Rides'],['hat','帽子','Hats'],['face','眼鏡','Glasses'],['neck','脖子','Neck'],['top','衣服','Clothes'],['scene','地方','Places']];
-// id, slot, XP needed, Chinese, pinyin, English, thumbnail viewBox
+// learner level that unlocks each of the first items
+var LV={tie: 2, glasses: 2, skate: 3, cap: 4, tee: 5, bike: 6, beach: 7, scarf: 8, party: 9, shades: 12, moto: 13, knit: 14, sedan: 17, city: 19, helmet: 21, medal: 22, suit: 23, sport: 24, track: 25, race: 30, crown: 35, space: 38, ship: 40, bow: 1, harness: 1, park: 1};
+// id, slot, old XP rule (kept so nobody loses an item they already earned), Chinese, pinyin, English, thumbnail viewBox, learner level, pet level
 var ITEMS=[
  ['skate','ride',40,'滑板','huábǎn','skateboard','90 215 220 60'],
  ['bike','ride',100,'腳踏車','jiǎotàchē','bicycle','55 115 290 155'],
@@ -41,8 +43,29 @@ var ITEMS=[
  ['beach','scene',120,'海邊','hǎibiān','beach','0 0 400 300'],
  ['city','scene',380,'城市','chéngshì','city','0 0 400 300'],
  ['track','scene',800,'賽車場','sàichēchǎng','race track','0 0 400 300'],
- ['space','scene',1300,'太空','tàikōng','outer space','0 0 400 300']
-].map(function(a){return{id:a[0],slot:a[1],xp:a[2],zh:a[3],py:a[4],en:a[5],vb:a[6]}});
+ ['space','scene',1300,'太空','tàikōng','outer space','0 0 400 300'],
+ ['bus','ride',1e9,'公車','gōngchē','bus','15 80 370 190',10,0],
+ ['train','ride',1e9,'火車','huǒchē','train','15 90 370 180',20,0],
+ ['balloon','ride',1e9,'熱氣球','rèqìqiú','hot-air balloon','100 -10 200 285',28,0],
+ ['plane','ride',1e9,'飛機','fēijī','plane','15 110 370 150',33,0],
+ ['straw','hat',1e9,'草帽','cǎomào','straw hat','36 4 128 62',11,0],
+ ['chef','hat',1e9,'廚師帽','chúshīmào','chef\'s hat','50 -26 100 86',16,0],
+ ['phones','hat',1e9,'耳機','ěrjī','headphones','34 14 132 92',31,0],
+ ['wizard','hat',1e9,'巫師帽','wūshīmào','wizard hat','34 -44 132 108',34,0],
+ ['grad','hat',1e9,'博士帽','bóshìmào','graduation cap','36 2 128 62',39,0],
+ ['hearts','face',1e9,'愛心眼鏡','àixīn yǎnjìng','heart glasses','48 62 104 46',26,0],
+ ['flowers','neck',1e9,'花圈','huāquān','flower garland','50 118 100 60',18,0],
+ ['tang','top',1e9,'唐裝','tángzhuāng','Tang jacket','36 116 128 78',29,0],
+ ['astro','top',1e9,'太空衣','tàikōngyī','space suit','36 116 128 78',37,0],
+ ['night','scene',1e9,'夜市','yèshì','night market','0 0 400 300',15,0],
+ ['snow','scene',1e9,'雪山','xuěshān','snowy mountains','0 0 400 300',27,0],
+ ['sea','scene',1e9,'海底','hǎidǐ','under the sea','0 0 400 300',32,0],
+ ['rainbow','scene',1e9,'彩虹','cǎihóng','rainbow','0 0 400 300',36,0],
+ // the last number is the pet level that earns it
+ ['collar','neck',1e9,'金項圈','jīn xiàngquān','gold collar','50 122 100 50',99,10],
+ ['cape','top',1e9,'披風','pīfēng','cape','20 112 160 116',99,15],
+ ['wings','top',1e9,'翅膀','chìbǎng','wings','-20 90 240 130',99,20]
+].map(function(a){return{id:a[0],slot:a[1],xp:a[2],zh:a[3],py:a[4],en:a[5],vb:a[6],lv:a[7]||LV[a[0]],pl:a[8]||0}}).sort(function(a,b){return (a.lv+a.pl)-(b.lv+b.pl)});
 var ITEM={};ITEMS.forEach(function(i){ITEM[i.id]=i});
 var PAINT=[['#d23b34','紅色','hóngsè','red'],['#2f6fc4','藍色','lánsè','blue'],['#f1bd2c','黃色','huángsè','yellow'],['#2f9460','綠色','lǜsè','green'],['#f4f4f0','白色','báisè','white'],['#2c2e33','黑色','hēisè','black']];
 
@@ -56,6 +79,18 @@ function ln(d,s,w,e){return '<path d="'+d+'" fill="none" stroke="'+s+'" stroke-w
 /* ---------- accessories, drawn in the pet's own 200 x 230 space ---------- */
 var TOP='M100 122C68 122 53 150 48 188Q100 200 152 188C147 150 132 122 100 122Z';
 var DRAW={
+ straw:function(){return el(100,52,60,11,'#e2b65a','stroke="#b98a30" stroke-width="2"')+p('M68 50Q68 12 100 12T132 50Q100 58 68 50Z','#efca75','stroke="#b98a30" stroke-width="2"')+p('M67 42Q100 52 133 42L133 51Q100 60 67 51Z','#d23b34')},
+ chef:function(){return p('M72 26Q50 22 58 2Q66 -14 82 -8Q100 -30 118 -8Q134 -14 142 2Q150 22 128 26V54Q100 62 72 54Z','#fff','stroke="#c9ccd2" stroke-width="2.5"')+ln('M84 32V50M100 32V52M116 32V50','#d9dce1',2.5)},
+ phones:function(){return ln('M48 82Q44 22 100 22T152 82','#2f6fc4',9)+r(36,70,20,34,'#ffcf40',9)+r(144,70,20,34,'#ffcf40',9)},
+ wizard:function(){return p('M100 -40L136 50Q100 60 64 50Z','#4a3a9c')+el(100,53,62,10,'#3a2c80')+p('M100 6L104 16L115 16L106 23L109 34L100 27L91 34L94 23L85 16L96 16Z','#ffd34d')+c(84,40,3,'#ffd34d')+c(118,38,3,'#ffd34d')},
+ grad:function(){return p('M68 36H132V56Q100 66 68 56Z','#23262b')+p('M100 8L162 32L100 54L38 32Z','#33373e')+ln('M100 32L150 38V58','#ffcf40',3)+c(150,60,4.5,'#ffcf40')},
+ hearts:function(){var H=function(x){return p('M'+x+' 100Q'+(x-22)+' 84 '+(x-16)+' 73Q'+(x-6)+' 64 '+x+' 75Q'+(x+6)+' 64 '+(x+16)+' 73Q'+(x+22)+' 84 '+x+' 100Z','#ff9fb8','fill-opacity=".45" stroke="#d8325f" stroke-width="4" stroke-linejoin="round"')};return ln('M96 80H104M62 78L52 76M138 78L148 76','#d8325f',4)+H(79)+H(121)},
+ flowers:function(){return [[62,132,'#ef5a7a'],[74,144,'#ffd34d'],[88,151,'#8b5bd0'],[103,153,'#ef5a7a'],[118,149,'#36a0a8'],[130,141,'#ffd34d'],[140,130,'#ef5a7a']].map(function(f){return [0,72,144,216,288].map(function(a){return c(f[0]+6*Math.cos(a/57.3),f[1]+6*Math.sin(a/57.3),4.6,f[2])}).join('')+c(f[0],f[1],3.4,'#fff6d8')}).join('')},
+ tang:function(){return p(TOP,'#b8262b')+p('M76 126Q100 146 124 126L120 122Q100 130 80 122Z','#f4bd2f')+ln('M100 140V194M90 152H110M90 168H110M90 184H110','#f4bd2f',4)+c(66,166,7,'none','stroke="#f4bd2f" stroke-width="2.5"')+c(134,166,7,'none','stroke="#f4bd2f" stroke-width="2.5"')},
+ astro:function(){return p(TOP,'#eef1f5','stroke="#b9c0ca" stroke-width="2"')+ln('M74 128Q100 146 126 128','#8d949c',9)+r(82,154,36,24,'#5d636b',5)+c(91,162,3.5,'#ff6a5a')+c(101,162,3.5,'#5fe0a0')+c(111,162,3.5,'#ffcf40')+ln('M88 172H112','#bfe0f2',3)+ln('M52 172L66 176M148 172L134 176','#2f6fc4',5)},
+ collar:function(){return ln('M62 134Q100 158 138 134','#d99a10',11)+ln('M62 133Q100 156 138 133','#ffd95e',6)+c(100,157,11,'#ffcf40','stroke="#b97f0a" stroke-width="2.5"')+p('M100 149L103 155L109 156L104 160L106 166L100 163L94 166L96 160L91 156L97 155Z','#fff')},
+ cape:function(){return p('M66 128Q30 170 26 226Q46 216 58 224Q58 170 78 136ZM134 128Q170 170 174 226Q154 216 142 224Q142 170 122 136Z','#7a2fb0','stroke="#ffcf40" stroke-width="3"')+ln('M66 130Q100 152 134 130','#7a2fb0',10)+c(100,144,8,'#ffcf40','stroke="#b97f0a" stroke-width="2"')},
+ wings:function(){var w=p('M58 160Q30 96 -14 100Q-6 116 2 122Q-10 124 -14 132Q0 142 10 144Q2 150 2 158Q30 176 60 178Z','#fff','stroke="#ffcf40" stroke-width="3.5" stroke-linejoin="round"')+ln('M46 158Q26 132 4 122M48 166Q30 152 12 146','#f1dfa0',3);return w+'<g transform="translate(200 0) scale(-1 1)">'+w+'</g>'},
  bow:function(){return p('M124 36L104 22Q100 36 106 50ZM124 36L146 22Q150 36 144 50Z','#ef5a7a')+c(125,36,6,'#c8385a')},
  cap:function(){return p('M62 54Q62 12 100 12T138 54Z','#2f6fc4')+p('M96 54Q140 42 160 58Q130 64 96 58Z','#1f4f94')+c(100,12,4,'#1f4f94')+ln('M100 14V52','#1f4f94',2)},
  party:function(){return p('M100 -14L126 50Q100 60 74 50Z','#8b5bd0')+ln('M88 18L112 30M80 36L120 48','#ffd34d',6)+c(100,-14,7,'#ffd34d')},
@@ -146,6 +181,10 @@ function spokes(x,y,R){return '<g class="spin">'+c(x,y,R,'none','stroke="#22252a
 // b = behind the pet, f = in front; the pet's own y=a line rests at scene y
 var EDGE='stroke="#00000055" stroke-width="2.5" stroke-linejoin="round"';
 var RIDES={
+ bus:{s:.62,x:150,y:108,a:140,b:function(){return ''},f:function(k){return r(22,100,356,136,k,20)+r(22,196,356,40,'#00000026',10)+[40,102,164,226].map(function(x){return r(x,120,52,46,'#bfe0f2',7)}).join('')+r(292,120,70,60,'#bfe0f2',8)+ln('M22 184H378','#fff',6)+r(360,196,18,14,'#fff3b8',4)+r(22,196,12,14,'#ff6a5a',3)+wheel(96,236,27)+wheel(304,236,27)}},
+ train:{s:.64,x:104,y:158,a:172,b:function(k){return r(38,84,8,80,'#33363c')+r(160,84,8,80,'#33363c')},f:function(k){return r(26,74,154,14,'#33363c',6)+r(34,152,138,76,k,8)+r(168,150,178,72,k,30)+r(168,150,178,22,'#ffffff44',11)+p('M292 152L286 112H330L324 152Z','#33363c')+r(282,104,52,12,'#f4bd2f',5)+c(228,146,14,'#f4bd2f')+c(346,186,14,'#fff3b8',EDGE)+r(30,222,330,12,'#33363c',4)+p('M352 222L384 250H352Z','#f4bd2f')+wheel(72,236,24,'#f4bd2f')+wheel(138,236,24,'#f4bd2f')+wheel(224,240,19,'#f4bd2f')+wheel(274,240,19,'#f4bd2f')+wheel(322,240,19,'#f4bd2f')}},
+ balloon:{s:.46,x:200,y:222,a:172,b:function(k){return ln('M150 126L164 218M250 126L236 218','#7a5a3a',3)+p('M200 -8Q292 -4 290 68Q286 108 244 140H156Q114 108 110 68Q108 -4 200 -8Z',k,EDGE)+p('M200 -8Q236 60 220 140H180Q164 60 200 -8Z','#fff3d6')+p('M156 -2Q120 60 156 140H166Q136 60 176 -7ZM244 -2Q280 60 244 140H234Q264 60 224 -7Z','#ffffff55')},f:function(){return p('M158 214H242L234 262H166Z','#b9773f',EDGE)+ln('M162 228H238M164 244H236M184 216V260M216 216V260','#8a5228',3)+r(154,208,92,10,'#8a5228',5)}},
+ plane:{s:.7,x:186,y:180,a:172,b:function(k){return p('M34 196L22 132H54L88 180Z',k,EDGE)},f:function(k){return p('M24 192Q40 176 120 172H262Q346 176 352 204Q346 236 250 238H140Q50 232 24 192Z',k,EDGE)+p('M240 174L258 146L266 148L268 176Z','#bfe0f2',EDGE)+p('M128 206H262L232 228H96Z','#fff',EDGE)+ln('M292 192H336','#ffffff88',5)+c(354,204,9,'#33363c')+'<g class="spin">'+el(360,204,5,42,'#8d949c')+'</g>'+ln('M160 236V250M236 236V250','#33363c',6)+c(160,254,9,'#1f2125')+c(236,254,9,'#1f2125')}},
  skate:{s:.9,x:200,y:238,a:226,b:function(){return ''},f:function(k){return ln('M106 232Q114 240 126 240H274Q286 240 294 232',k,11)+c(142,254,9,'#fff',EDGE)+c(258,254,9,'#fff',EDGE)}},
  bike:{s:.66,x:166,y:176,a:226,b:function(k){return spokes(108,224,38)+spokes(290,224,38)+ln('M108 224L160 180L196 224ZM160 180H262M196 224L266 176',k,8)+ln('M290 224L258 146',k,8)+ln('M258 146Q246 134 276 136','#33363c',7)+ln('M142 176H182','#33363c',11)+c(196,224,11,'#8d949c')},f:function(){return p('M272 150H322L314 184H280Z','#c89a5c',EDGE)+ln('M276 161H318M279 172H316','#94683a',2.5)}},
  moto:{s:.66,x:164,y:182,a:226,b:function(){return ln('M296 226L262 146','#9aa1aa',10)+ln('M262 146L240 136','#2b2e33',8)+p('M96 176Q150 192 214 178L212 194H104Z','#2b2e33')},f:function(k){return p('M88 190Q92 178 116 186H206Q222 154 256 164L276 190Q244 226 204 230H146Q110 226 88 190Z',k,EDGE)+c(186,222,20,'#8d949c',EDGE)+c(186,222,9,'#5d636b')+ln('M176 240H84','#a9b0b8',9)+wheel(104,228,34)+wheel(300,228,34)+c(276,160,12,'#fff3b8',EDGE)}},
@@ -157,6 +196,10 @@ var RIDES={
 var road=r(0,240,400,60,'#6c7078')+ln('M10 280H390','#fff',5,'stroke-dasharray="34 24"');
 function stars(n){var s='';for(var i=0;i<n;i++)s+=c((i*97+31)%400,(i*53+17)%230,i%4?1.4:2.6,'#fff');return s}
 var SCENES={
+ night:function(){var o=r(0,0,400,300,'#2a1f4d')+stars(18)+ln('M0 60Q100 96 200 62T400 60','#e8c98a',2.5),i;for(i=0;i<8;i++){var x=22+i*51,y=70+(i%2?14:4);o+=el(x,y+12,13,15,'#ef5340')+r(x-7,y-4,14,4,'#ffcf40')+r(x-7,y+25,14,4,'#ffcf40')}['#d8574c','#36a0a8','#e0a02a'].forEach(function(k,j){var x=6+j*133;o+=r(x+6,150,110,90,'#f6e3bd')+r(x+14,176,94,30,'#7a4b2a')+[0,1,2,3,4].map(function(n){return p('M'+(x+n*24.4)+' 132h24.4v22q-12.2 12-24.4 0Z',n%2?'#fff':k)}).join('')});return o+r(0,238,400,62,'#5b4a6b')},
+ snow:function(){return r(0,0,400,300,'#cfe6f7')+p('M-20 240L90 70L200 240Z','#8fa9c9')+p('M58 120L90 70L122 120L106 112L92 126L76 112Z','#fff')+p('M130 240L270 40L420 240Z','#7b97bb')+p('M228 100L270 40L316 100L294 92L272 112L250 92Z','#fff')+p('M0 228Q110 204 220 226T400 218V300H0Z','#fff')+[[40,214],[354,206],[320,222]].map(function(t){return p('M'+t[0]+' '+(t[1]-54)+'l20 40h-40Z','#3d7a5c')+p('M'+t[0]+' '+(t[1]-34)+'l25 42h-50Z','#3d7a5c')+r(t[0]-4,t[1]+6,8,12,'#7a5a3a')}).join('')+stars(30)},
+ sea:function(){return r(0,0,400,300,'#1f86b5')+p('M60 0L20 240H90L110 0ZM230 0L250 240H330L280 0Z','#ffffff18')+p('M0 250Q100 230 200 248T400 244V300H0Z','#efd9a0')+ln('M36 254Q24 220 40 196T34 146M60 256Q74 230 60 206','#3f9a6a',9)+ln('M356 252V206M356 226L336 208M356 220L376 200','#ef6f7f',10)+[[70,70,'#ffcf40',1],[322,104,'#ff8a5a',-1],[300,50,'#f4f4f0',-1]].map(function(f){return '<g transform="translate('+f[0]+' '+f[1]+') scale('+f[3]+' 1)">'+el(0,0,20,12,f[2])+p('M-16 0L-32 -11V11Z',f[2])+c(9,-3,2.5,'#222')+'</g>'}).join('')+[[120,60,6],[132,36,4],[260,150,6],[270,120,4],[24,110,5]].map(function(b){return c(b[0],b[1],b[2],'none','stroke="#d6f1ff" stroke-width="2"')}).join('')},
+ rainbow:function(){return r(0,0,400,300,'#bfe6f5')+['#e8504a','#f39a3d','#f7d54a','#5cb86a','#4a90d9','#8b5bd0'].map(function(k,i){return ln('M'+(18+i*13)+' 230A'+(182-i*13)+' '+(190-i*13)+' 0 0 1 '+(382-i*13)+' 230',k,13.5,'style="stroke-linecap:butt"')}).join('')+[[40,224],[360,224]].map(function(q){return el(q[0],q[1],56,22,'#fff')+el(q[0]-16,q[1]-14,26,18,'#fff')+el(q[0]+16,q[1]-16,28,20,'#fff')}).join('')+p('M0 238Q200 214 400 238V300H0Z','#7dbd6c')},
  park:function(){return r(0,0,400,300,'#bfe6f5')+c(338,50,26,'#ffe07a')+el(90,56,40,14,'#fff')+el(120,46,26,14,'#fff')+p('M0 190Q90 140 200 180T400 160V300H0Z','#9fd08a')+r(38,130,14,70,'#8a5f3c')+c(45,112,38,'#5da25a')+r(346,146,12,56,'#8a5f3c')+c(352,130,30,'#6db066')+r(0,236,400,64,'#7dbd6c')},
  beach:function(){return r(0,0,400,300,'#a8e4f4')+c(66,54,28,'#ffd765')+r(0,150,400,90,'#3fa9cf')+ln('M20 176q14-9 28 0t28 0M250 168q14-9 28 0t28 0M150 200q14-9 28 0t28 0','#dff6ff',4)+p('M0 226Q120 206 400 230V300H0Z','#f6dfa6')+ln('M344 236Q352 170 336 116','#96683e',11)+ln('M336 116Q306 92 284 112M336 116Q352 80 388 96M336 116Q374 120 382 146M336 116Q312 124 304 148','#3f9a5a',12)},
  city:function(){var b='',h=[96,140,70,120,160,90,130,104],i,j;for(i=0;i<8;i++){b+=r(i*50,240-h[i],46,h[i],i%2?'#3b4378':'#4c5592');for(j=0;j<h[i]/30-1;j++)b+=r(i*50+9,252-h[i]+j*28,9,13,(i+j)%3?'#ffdf80':'#6a73ad')+r(i*50+28,252-h[i]+j*28,9,13,(i*j)%2?'#6a73ad':'#ffdf80')}return r(0,0,400,300,'#232a57')+stars(16)+c(332,46,22,'#fff1c2')+b+road},
@@ -167,7 +210,10 @@ var SCENES={
 /* ---------- state ---------- */
 var S,H,all=false,slot='ride';
 function $(q){return document.querySelector(q)}
-function open_(it){return all||S.xp>=it.xp}
+function xpFor(L){return Math.round((100*(L-1)+18*(L-1)*(L-2))/10)*10} // XP needed for learner level L
+function learner(x){var l=1;while(l<40&&x>=xpFor(l+1))l++;return l}
+function open_(it){return all||S.keep.indexOf(it.id)>-1||(it.pl?level(S.pxp[S.buddy])>=it.pl:learner(S.xp)>=it.lv)}
+function need(it){return it.pl?'Pet level '+it.pl:'Level '+it.lv}
 function wear(id){var w=S.wear[id]||(S.wear[id]={}),o={paint:w.paint||PAINT[0][0]};SLOTS.forEach(function(s){var i=ITEM[w[s[0]]];if(i&&i.slot===s[0]&&open_(i))o[s[0]]=i.id});if(!o.scene)o.scene='park';return o}
 function level(x){return Math.min(20,Math.floor(Math.sqrt((x||0)/25))+1)}
 function sizeOf(id){return .8+.2*Math.min(1,(level(S.pxp[id])-1)/5)}
@@ -195,14 +241,14 @@ function drawPicker(){$('#petPick').innerHTML=IDS.map(function(id){return '<butt
 function drawItems(){var w=wear(S.buddy);
  $('#petSlots').innerHTML=SLOTS.map(function(s){return '<button data-s="'+s[0]+'" aria-pressed="'+(s[0]===slot)+'"><span class="zh">'+s[1]+'</span> '+s[2]+'</button>'}).join('');
  document.querySelectorAll('#petSlots button').forEach(function(b){b.onclick=function(){slot=b.dataset.s;drawItems();$('#petSlots [data-s="'+slot+'"]').focus()}});
- $('#petItems').innerHTML=ITEMS.filter(function(i){return i.slot===slot}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(ok?'':'<span>Unlocks at '+i.xp+' XP</span>')+'</button>'}).join('');
+ $('#petItems').innerHTML=ITEMS.filter(function(i){return i.slot===slot}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('');
  document.querySelectorAll('#petItems .item').forEach(function(b){b.onclick=function(){tap(b.dataset.i)}});
  var pt=$('#petPaint');pt.hidden=slot!=='ride';
  pt.innerHTML='<span>Paint</span>'+PAINT.map(function(q){return '<button data-p="'+q[0]+'" style="background:'+q[0]+'" aria-label="'+q[3]+' '+q[1]+'" aria-pressed="'+(w.paint===q[0])+'"></button>'}).join('');
  pt.querySelectorAll('button').forEach(function(b,n){b.onclick=function(){S.wear[S.buddy].paint=b.dataset.p;H.save();H.speak(PAINT[n][1]);drawPet();drawItems();say('<span class="zh">'+PAINT[n][1]+'</span> '+PAINT[n][2]+' · '+PAINT[n][3]);$('#petPaint [data-p="'+b.dataset.p+'"]').focus()}})}
 function say(t){$('#petSay').innerHTML=t}
 function tap(id){var i=ITEM[id];H.speak(i.zh);
- if(!open_(i)){say(word(i)+'. Earn '+(i.xp-S.xp)+' more XP to unlock it.');return}
+ if(!open_(i)){say(word(i)+'. '+(i.pl?'Get '+PETS[S.buddy].name+' to level '+i.pl+' to earn it.':'Reach level '+i.lv+' to unlock it. That is '+(xpFor(i.lv)-S.xp)+' more XP.'));return}
  var w=S.wear[S.buddy];if(w[i.slot]===id&&i.slot!=='scene')delete w[i.slot];else w[i.slot]=id;
  H.save();redraw();say(word(i));var b=$('#petItems [data-i="'+id+'"]');if(b)b.focus()}
 function pick(id){if(!S.picked){S.picked=1;S.pxp={};S.pxp[id]=S.xp}S.buddy=id;H.save();theme();redraw();say('You chose '+PETS[id].name+'! XP you earn now levels up '+PETS[id].name+'.');$('#petPick [data-pet="'+id+'"]').focus()}
@@ -215,6 +261,7 @@ function redraw(){drawPet();drawPicker();drawItems();cheer('hi')}
 window.Pets={
  start:function(h){H=h;S=h.S;
   if(!PETS[S.buddy])S.buddy='hibiki';if(!S.wear)S.wear={};
+  if(!S.keep)S.keep=ITEMS.filter(function(i){return S.xp>=i.xp}).map(function(i){return i.id}); // items earned under the earlier, faster rules
   if(!S.pxp){S.pxp={};S.pxp[S.buddy]=S.xp} // progress made before pets existed goes to the first buddy
   css();theme();
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petScene'))petTap()});
@@ -222,10 +269,10 @@ window.Pets={
   var t=$('#petAll');if(t)t.onclick=function(){all=!all;t.setAttribute('aria-pressed',all);t.textContent=all?'Lock items again':'Preview every item';redraw()};
   redraw()},
  gain:function(n,before,after){var id=S.buddy,a=level(S.pxp[id]);S.pxp[id]=(S.pxp[id]||0)+n;var b=level(S.pxp[id]);
-  var got=ITEMS.filter(function(i){return i.xp>before&&i.xp<=after}),m=[];
+  var l0=learner(before),l1=learner(after),got=ITEMS.filter(function(i){return S.keep.indexOf(i.id)<0&&(i.pl?i.pl>a&&i.pl<=b:i.lv>l0&&i.lv<=l1)}),m=[];
   if(got.length)m.push('🎁 Unlocked '+got.map(function(i){return '<span class="zh">'+i.zh+'</span> '+i.en}).join(', '));
   if(b>a)m.push('🐾 '+PETS[id].name+' is now level '+b);
   drawPet();drawPicker();if(got.length)drawItems();return m.join(' · ')},
- cheer:cheer,mini:mini,hearts:hearts
+ cheer:cheer,mini:mini,hearts:hearts,xpFor:xpFor
 };
 })();
