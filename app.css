@@ -343,3 +343,34 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 
 .cpic.cut{object-fit:contain;padding:5px;background:linear-gradient(#bfe6f5 0 62%,#9fd08a 62% 74%,#8d949c 74%)}
 .toon{filter:url(#toonify)}
+
+/* Learn page: a path of stops */
+.shut,.hide1{display:none!important}
+#units[data-mode=trail] .lead,#units[data-mode=trail] .grid,#units[data-mode=topic] .lead{display:none}
+#units[data-mode=topic] .grid{grid-template-columns:minmax(0,560px);justify-content:center}
+.tback{margin:0 0 14px}
+.tlev{justify-content:flex-start;margin:0 0 10px}
+.tterms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tterms button{font:inherit;font-weight:800;font-size:15px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:4px}
+.tterms button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.tgrid{display:grid;gap:18px;justify-items:center}
+@media(min-width:800px){.tgrid{grid-template-columns:320px minmax(0,1fr);align-items:start}.tgrid .tpath{order:-1}.tgrid .tcard{position:sticky;top:128px}}
+.tcard{width:100%;background:var(--surface);border:3px solid var(--red);border-radius:22px;padding:16px;box-sizing:border-box}
+.tcard h3{margin:2px 0 8px;font-size:25px;line-height:1.2}
+.tk{margin:0;font-weight:800;font-size:14px;color:var(--muted)}.tl{margin:6px 0;font-weight:700}
+.twords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.twords button{font:inherit;border:0;border-radius:14px;background:var(--surface2);color:var(--ink);padding:9px 4px;cursor:pointer;text-align:center;min-width:0}
+.twords b{display:block;font-size:23px;line-height:1.2}.twords i{display:block;font-style:normal;font-weight:800;color:var(--red);font-size:14px}.twords span{font-size:14px;color:var(--muted)}
+.tlink{font:inherit;font-weight:800;border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;min-height:44px;padding:4px 0}
+.tcard .todo{margin-top:8px}
+.tpath{position:relative;width:300px}.tpath>svg{position:absolute;left:0;top:0}
+.stop{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--surface2);box-shadow:0 6px 0 var(--line);display:grid;place-items:center;font-size:33px}
+.stop span{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--surface)}
+.stop.done{background:var(--gold)}.stop.now{background:conic-gradient(var(--green) var(--p),var(--red) 0);width:92px;height:92px;margin:-46px 0 0 -46px;font-size:36px}.stop.now span{width:74px;height:74px}
+.stop.lock{opacity:.78}.stop.lock span{background:transparent;font-size:24px}
+.stop em{position:absolute;right:-3px;bottom:-2px;width:27px;height:27px;border-radius:50%;background:var(--green);color:#fff;font:900 17px/27px var(--font);text-align:center}
+.stop[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}
+.stop:active{transform:translateY(4px);box-shadow:none}
+.tpet{position:absolute;width:112px;margin:-50px 0 0 -56px;pointer-events:none}.tpet svg{width:100%;display:block}
+@media(prefers-reduced-motion:no-preference){.stop.now{animation:tbob 1.8s ease-in-out infinite}@keyframes tbob{50%{transform:translateY(-6px)}}}
+.tmore{margin-top:18px}

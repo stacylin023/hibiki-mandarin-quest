@@ -58,7 +58,7 @@ function bar(){if(!Q)return;$('#topFace').innerHTML=Pets.mini();$('#topXp').text
 window.Shell={play:function(id,unit){if(location.hash!=='#play'){view='play';location.hash='play';}show('play');if(unit)$('#gameUnit').value=unit;play(id)},go:function(v){location.hash=v;show(v)},id:function(){return run},stop:function(){return ++run}};
 function show(v){if(!VIEWS[v])v='home';view=v;stop();
  Object.keys(VIEWS).forEach(function(k){VIEWS[k].forEach(function(s){$(s).hidden=k!==v})});
- if(v==='play')lobby();if(v==='taiwan'&&window.TMap&&Q)TMap.draw();
+ if(v==='play')lobby();if(v==='learn'&&window.Trail)Trail.draw();if(v==='taiwan'&&window.TMap&&Q)TMap.draw();
  all('.tabsbar a').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0)}
 function stop(){run++;var b=$('#festPick [aria-pressed=true]');if(b)b.click()} // also resets any traditional game that is running

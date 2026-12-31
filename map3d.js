@@ -69,7 +69,7 @@ window.Map3D={start:function(q){Q=q;S=q.S;var old=$('#mapCard');if(old)old.remov
  var c=document.createElement('canvas'),ok=false;try{ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}if(!ok)return flat();
  var go=function(){if(loading)return;loading=true;var s=document.createElement('script');s.src='three.min.js';s.onload=function(){try{build()}catch(e){flat()}};s.onerror=flat;document.head.appendChild(s)};
  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}}).observe($('#map3d'));
- document.addEventListener('visibilitychange',kick);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petPick,#petItems,#petPaint,#petSay,#prize,#dream'))setTimeout(function(){info();if(pet){face();drive()}},0)});
+ document.addEventListener('visibilitychange',kick);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#petPick,#petItems,#petPaint,#petSay,#prize,#dream'))setTimeout(function(){App.bar();info();if(pet){face();drive()}},0)},true);
  window.addEventListener('hashchange',function(){Map3D.update()})},
  update:function(){if(!Q)return;info();if(!pet)return;var l=Pets.learner(S.xp),to=where(l);pins();face();if(Math.abs(to-pet.userData.u)>.001&&!trip)trip={a:pet.userData.u,b:to,t:0};S.mapAt=l;kick()}};
 })();

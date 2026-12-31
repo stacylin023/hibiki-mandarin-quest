@@ -13,7 +13,7 @@ function monday(){var t=today();return t-(t+3)%7}
 function units(){return Q.UNITS.filter(function(u){return u.band===S.band})}
 function me(){S.path=S.path||{};var p=S.path[S.band]||(S.path[S.band]={w:0,c:{},m:0,n:0});if(p.m!==monday()){p.m=monday();p.n=0}return p}
 function week(w){var U=units(),t=TERMS[Math.floor(w/10)],i=w%10;
- if(i===4)return{zh:'說說看',en:'Talking week',k:[['speak',25,'Say 25 phrases in Everyday speaking',function(){Shell.go('talk')}],['talk',2,'Finish 2 dialogues',function(){Shell.go('talk');$('#talks').scrollIntoView();window.scrollBy(0,-120)}],['sent',1,'Finish a sentence set',function(){Shell.go('learn');$('#sent').scrollIntoView();window.scrollBy(0,-120)}]]};
+ if(i===4)return{zh:'說說看',en:'Talking week',k:[['speak',25,'Say 25 phrases in Everyday speaking',function(){Shell.go('talk')}],['talk',2,'Finish 2 dialogues',function(){Shell.go('talk');$('#talks').scrollIntoView();window.scrollBy(0,-120)}],['sent',1,'Finish a sentence set',function(){Trail.open('sent')}]]};
  if(i===9)return{zh:'大挑戰',en:'Challenge week',k:[['review',20,'Remember 20 words in Daily review',function(){Shell.play('review')}],['speak',20,'Say 20 phrases in Everyday speaking',function(){Shell.go('talk')}],['stamp',1,'Earn a Taiwan passport stamp',function(){Shell.go('taiwan')}]]};
  var u=U[(i>4?i-1:i)%U.length],first=w<10;
  return{zh:u.zh,en:u.en,u:u,mode:t[0],k:[['speak',15,'Say 15 phrases in Everyday speaking',function(){Shell.go('talk')}],first?['cards',u.words.length,'See all '+u.words.length+' flashcards',function(){Shell.play('cards',u.id)}]:['review',10,'Remember 10 words in Daily review',function(){Shell.play('review')}],['mode',10,'Get 10 right in '+t[1],function(){Shell.play(t[0],u.id)}]]}}
@@ -55,7 +55,7 @@ function award(b){var z=prize(b);if(z.got||!z.id||doneIn(b)<40)return;var x=Pets
  var d=dlg_('<div class="winc" data-raw><h2>🎉 '+T('Year '+n+' finished! ','')+'<span class="zh">恭喜你！</span></h2>'+Pets.pic(z.id)+'<h3><span class="zh">'+x.zh+'</span>'+T('<br>'+x.en,'')+'</h3><p>'+T('Forty weeks of Mandarin. This one is all yours!','四十週的中文，你做到了！')+'</p><button class="btn" id="dGo">'+T('Take it for a drive','開車去！')+'</button></div>');
  $('#dGo').onclick=function(){d.close();Pets.use(z.id);if($('header').hidden)Shell.go('home');setTimeout(function(){$('#petScene').scrollIntoView({block:'center'})},60)}}
 function claim(){if(S.band==='all'||!units().length||doneIn(S.band)<40)return;var z=prize(S.band);if(z.got)return;if(z.id)award(S.band);else if(!z.ask&&!document.querySelector('dialog[open]')){z.ask=1;Q.save();choose(S.band)}}
-function review_(){prizes();var b=$('#goReview');if(b){var n=due().length;b.innerHTML='🔁 Daily review'+(n?' · '+n+(n===1?' word':' words')+' ready':'')}}
+function review_(){prizes();if(window.Trail)Trail.draw();var b=$('#goReview');if(b){var n=due().length;b.innerHTML='🔁 Daily review'+(n?' · '+n+(n===1?' word':' words')+' ready':'')}}
 
 /* ---------- daily review ---------- */
 function words(){var o=[];Q.UNITS.forEach(function(u){u.words.forEach(function(w){o.push({zh:w.zh,py:w.py,en:w.en,pic:w.pic,u:u.id,b:u.band,k:u.id+':'+w.zh})})});return o.concat(window.Culture?Culture.words():[],window.Food?Food.words():[],window.Cars?Cars.words():[])}
@@ -89,6 +89,8 @@ window.Path={
   window.addEventListener('hashchange',function(){draw()});check()},
  right:function(u,kind){if(!Q)return;if(kind==='review'||kind==='speak')return add(kind);if(!kind)return add('game');var p=S.band!=='all'&&units().length?me():null;if(p&&p.w<40){var W=week(p.w);if(W.u&&W.u.id===u&&W.mode===kind)add('mode')}},
  did:function(why){if(!Q)return;var k={sentences:'sent',dialogue:'talk',worksheet:'sheet',stamp:'stamp'}[why];if(k)add(k);if(why==='new word')setTimeout(check,0)},
- draw:function(){if(Q)check()},dream:function(id){var y=0;years().forEach(function(b,i){var z=prize(b);if(z.id===id&&!z.got)y=i+1});return y},review:review
+ draw:function(){if(Q)check()},
+ // what the Learn page needs: the week the learner is on and a look at any other week
+ stops:function(){if(!Q||S.band==='all'||!units().length)return null;var p=me();return{w:p.w,ok:p.ok,done:Math.min(40,p.w+(p.ok?1:0)),terms:TERMS,week:week,have:function(W,k){return have(W,p,k)}}},dream:function(id){var y=0;years().forEach(function(b,i){var z=prize(b);if(z.id===id&&!z.got)y=i+1});return y},review:review
 };
 })();
