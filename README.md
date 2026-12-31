@@ -14,6 +14,7 @@ Play it: https://stacylin023.github.io/hibiki-mandarin-quest/
 - `food.js`: Taiwan food menu, the night market stall and the ordering game
 - `map.js`: the journey around Taiwan, with 18 places
 - `guide.js`: the How to play guide
+- `users.js`: separate learner profiles on one device
 - `path.js`: the 40-week year plan and daily review
 
 ## Adding high school years
@@ -34,4 +35,4 @@ There is nothing to install or build. It is plain HTML, CSS and JavaScript.
 
 To publish a change: open **Source Control**, write a short message, click **Commit**, then **Sync Changes**. GitHub Pages updates the live site a minute or two later.
 
-If you add a new file, add its name to the list in `sw.js` too, and raise the number in `hibiki-v6` so that phones pick up the change.
+If you add a new file, add its name to the list in `sw.js` too, so that it works offline.

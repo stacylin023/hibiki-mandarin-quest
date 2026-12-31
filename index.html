@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://stacylin023.github.io/hibiki-mandarin-quest/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://stacylin023.github.io/hibiki-mandarin-quest/","name":"Hibiki and Friends' Mandarin Quest","alternateName":["Hibiki Mandarin Quest","Learn Mandarin with Hibiki"]}</script>
-<link rel="stylesheet" href="pets.css">
-<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="pets.css?v=7">
+<link rel="stylesheet" href="learn.css?v=7">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=7">
 
 <style>
 :root{--bg:#fff8ef;--surface:#ffffff;--surface2:#fdeedd;--ink:#2b2118;--muted:#6f5f50;--line:#ecd9c3;--red:#d6453d;--red-ink:#ffffff;--gold:#f2b632;--green:#2f9e6b;--blue:#2f6fb8;
@@ -557,7 +557,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <li>All characters are Traditional (繁體字) with Hanyu Pinyin. Words follow Taiwan usage, such as 無尾熊 for koala and 澳洲 for Australia.</li>
 <li>Sound uses one gentle female Taiwan Mandarin voice where there is one: Google's in Chrome, or the device's own in other browsers. Some devices have no Chinese voice installed.</li>
 <li><b>Put it on your phone like an app.</b> iPhone or iPad: open this page in Safari, tap Share, then Add to Home Screen. Android: open it in Chrome, tap the menu, then Install app or Add to Home screen. Do this first, because the app may keep its own XP, separate from the browser.</li>
-<li>XP, levels, badges, pets and outfits are saved in this browser only.</li>
+<li>Each learner has their own profile with separate XP, coins, pets, outfits and plan. Tap the pet in the top corner to add or change learners. Profiles are saved in this browser only, with no passwords, so anyone using this device can open them. To carry a learner to another device, use Move to another device in the same window.</li>
 <li>XP goes to whichever pet is chosen at the time, so each pet has its own level. There are 40 learner levels, about one for each school week, and most outfits and transport unlock with them. The gold collar, cape and wings are earned by levelling up a pet. Every item says its Chinese name when tapped.</li>
 </ul>
 <p style="margin:14px 0 0"><button class="btn ghost" id="petAll" aria-pressed="false">Preview every item</button> <button class="btn ghost" id="micBtn" aria-pressed="false" hidden></button></p>
@@ -565,22 +565,23 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="pets.js"></script>
-<script src="learn.js"></script>
-<script src="app.js"></script>
-<script src="path.js"></script>
-<script src="speak.js"></script>
-<script src="map.js"></script>
-<script src="culture.js"></script>
-<script src="food.js"></script>
-<script src="guide.js"></script>
+<script src="users.js?v=7"></script>
+<script src="pets.js?v=7"></script>
+<script src="learn.js?v=7"></script>
+<script src="app.js?v=7"></script>
+<script src="path.js?v=7"></script>
+<script src="speak.js?v=7"></script>
+<script src="map.js?v=7"></script>
+<script src="culture.js?v=7"></script>
+<script src="food.js?v=7"></script>
+<script src="guide.js?v=7"></script>
 
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var UNITS=$$('.unit').map(function(u){return{id:u.dataset.unit,band:u.dataset.band,zh:u.dataset.zh,en:u.dataset.en,el:u,words:$$('li',u).map(function(li){return{zh:li.dataset.zh,py:li.dataset.py,en:li.dataset.en,pic:li.dataset.pic}})}});
 var byId={};UNITS.forEach(function(u){byId[u.id]=u});
-var KEY='mandarin-quest-v1',S={xp:0,seen:{},right:{},badges:{},band:'p2'};
+var KEY=Users.key(),S={xp:0,seen:{},right:{},badges:{},band:'p2'};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)S[k]=saved[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -696,7 +697,7 @@ Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuff
 setBand(S.band||'p2');
 App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 var KIT={S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS};
-Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);TMap.start(KIT);Guide.start(KIT);
+Path.start(KIT);Speak.start(KIT);Culture.start(KIT);Food.start(KIT);TMap.start(KIT);Users.start(KIT);Guide.start(KIT);
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>

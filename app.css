@@ -177,3 +177,26 @@ button{touch-action:manipulation}
 #guide li .btn{padding:7px 14px;min-height:44px}
 #guide li.ok{opacity:.75}
 .gx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+
+/* learner profiles */
+.who{font:inherit;display:flex;align-items:center;gap:8px;border:0;background:#ffffff26;color:inherit;border-radius:99px;padding:3px 14px 3px 3px;cursor:pointer;flex:none;min-height:50px}
+.who em{font-style:normal;font-weight:900;font-size:15px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.top b{display:none}.top>div{justify-content:space-between}.top .who .face,.top .who .face svg{display:block;width:38px;height:38px}.who{min-height:44px;padding-right:10px}.who em{font-size:14px;max-width:74px}}
+.dlg{border:0;border-radius:24px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:var(--surface);color:var(--ink);overflow:auto}
+.dlg::backdrop{background:#0009}
+.dlg h2{margin:0 48px 4px 0;font-size:24px}
+.ulist{display:grid;gap:8px;margin:12px 0}
+.urow{display:flex;gap:8px;align-items:stretch}
+.urow button{font:inherit;border:2px solid var(--line);border-radius:16px;background:var(--surface2);color:var(--ink);cursor:pointer}
+.urow button:first-child{flex:1;min-width:0;display:grid;grid-template-columns:56px 1fr;column-gap:12px;text-align:left;align-items:center;padding:8px 12px}
+.urow span{grid-row:span 2}.urow svg{width:56px;height:56px;display:block}
+.urow b{font-size:18px;align-self:end}.urow small{font-size:14px;color:var(--muted);align-self:start}
+.urow.on button:first-child{border-color:var(--red)}
+.urow .ed{width:50px;font-size:18px}
+.uf{background:var(--surface2);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.uf label{display:block;font-weight:700}
+.uf .row{margin-top:6px}
+.uf input,.uf textarea{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:240px}
+.uf textarea{max-width:none;font-size:13px;margin:6px 0;word-break:break-all}
+.dlg .btn{min-height:44px;margin-bottom:6px}
+.who:focus-visible,.urow button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

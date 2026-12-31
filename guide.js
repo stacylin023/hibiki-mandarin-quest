@@ -3,6 +3,7 @@
 var Q,S;
 function $(q){return document.querySelector(q)}
 var STEPS=[
+ ['🙋','Add your name','Everyone gets their own XP, coins and pets, even on a shared device.','Add my name',function(){Users.edit()},function(){return Users.named()}],
  ['🐾','Pick your buddy','Hibiki, Lupin, Mugi or Asher learns with you and levels up.','Choose a pet',function(){Shell.go('home');at('#petPick')},function(){return S.picked}],
  ['🎒','Choose your year','This sets which words, phrases and games you get.','Choose a year',function(){Shell.go('home');at('#bands')},function(){return S.yearset}],
  ['🗣️','Speak every day','Listen, repeat, then say it from memory. About five minutes. This is the most important step!','Start speaking',function(){Shell.go('talk');at('#speakBox')},function(){return S.spoke}],
@@ -19,7 +20,7 @@ function open(){S.guided=1;Q.save();mark();var d=$('#guide');
 function mark(){var b=$('#guideBtn');b.classList.toggle('new',!S.guided);var w=$('#welcome');if(w)w.hidden=!!S.guided||S.xp>0}
 window.Guide={start:function(q){Q=q;S=q.S;document.body.insertAdjacentHTML('beforeend','<dialog id="guide" aria-label="How to play"></dialog>');
  $('#mute').insertAdjacentHTML('beforebegin','<button class="guidebtn" id="guideBtn"><span aria-hidden="true">❗</span><em>How to play</em></button>');$('#guideBtn').setAttribute('aria-label','How to play');$('#guideBtn').onclick=open;
- $('#petPanel').insertAdjacentHTML('beforebegin','<div class="welcome" id="welcome" role="note"><span aria-hidden="true">❗</span><div><b>New here? Start with this!</b><p>See how to learn, play and unlock things in 7 quick steps.</p></div><button class="btn" id="welGo">Show me how</button></div>');$('#welGo').onclick=open;
+ $('#petPanel').insertAdjacentHTML('beforebegin','<div class="welcome" id="welcome" role="note"><span aria-hidden="true">❗</span><div><b>New here? Start with this!</b><p>See how to learn, play and unlock things in '+STEPS.length+' quick steps.</p></div><button class="btn" id="welGo">Show me how</button></div>');$('#welGo').onclick=open;
  $('#guide').addEventListener('click',function(e){if(e.target===this)this.close()});
  $('#bands').addEventListener('click',function(e){if(e.target.closest('.chip')){S.yearset=1;Q.save()}});mark()}};
 })();
