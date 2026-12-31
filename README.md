@@ -43,7 +43,7 @@ If you add a new file, add its name to the list in `sw.js` too, so that it works
 ## Cars and brand names
 
 `cars.js` holds the brand names (Chinese, pinyin, country and a short note) and one row per vehicle. The comment at the top explains each part.
-The cartoon cars in the `cars` folder are made from our own photos. The Corolla comes from a public domain photo by OSX on Wikimedia Commons.
+The Corolla picture is based on a public domain photo by OSX on Wikimedia Commons.
 
 ## Dream cars and coins
 

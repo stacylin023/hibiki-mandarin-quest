@@ -83,8 +83,8 @@ var ITEMS=[
 // real vehicles from cars.js
 ITEMS=ITEMS.concat(Cars.data.map(function(x){return{id:'r-'+x.id,slot:'ride',xp:1e9,zh:x.zh,py:x.py,en:x.en,lv:999,pl:0,cost:x.cost,car:x}}).sort(function(a,b){return a.cost-b.cost}));
 var ITEM={};ITEMS.forEach(function(i){ITEM[i.id]=i});
-var SWAP={city:'superone',small:'corolla',hatch:'mazda3',box:'superone',hot:'civic',coupe:'m2f',saloon:'m3t',apex:'gt4',nova:'f40'}; // earlier cartoon vehicle -> real one
-var BACK={escoot:400,ebike:500,moped:600,'r-limes':400,'r-limeb':500,'r-kymco':600,'r-gogoro':700,'r-jazz':800,'r-nbox':1100,'r-m2g':2000,'r-m3f':2100,'r-m3g':2300,'r-r8':3500}; // no longer in the garage, so the coins come back
+var SWAP={city:'superone',small:'corolla',hatch:'mazda2','r-mazda3':'mazda2',box:'superone',hot:'civic',coupe:'m2f',saloon:'m3t',apex:'gt4',nova:'f40'}; // earlier cartoon vehicle -> real one
+var BACK={escoot:400,ebike:500,moped:600,'r-limes':400,'r-limeb':500,'r-kymco':600,'r-gogoro':700,'r-jazz':800,'r-nbox':1100,'r-m2g':2000,'r-m3f':2100,'r-m3g':2300}; // no longer in the garage, so the coins come back
 ITEMS=ITEMS.filter(function(i){return !SWAP[i.id]&&!BACK[i.id]});
 var PAINT=[['#d23b34','紅色','hóngsè','red'],['#2f6fc4','藍色','lánsè','blue'],['#f1bd2c','黃色','huángsè','yellow'],['#2f9460','綠色','lǜsè','green'],['#f4f4f0','白色','báisè','white'],['#2c2e33','黑色','hēisè','black'],
  ['#e8792b','橘色','júsè','orange'],['#7d4fc4','紫色','zǐsè','purple'],['#ef7fa6','粉紅色','fěnhóngsè','pink'],['#8a5a38','咖啡色','kāfēisè','brown'],['#8d959f','灰色','huīsè','grey'],['#d9a520','金色','jīnsè','gold']];
@@ -292,7 +292,7 @@ function hearts(n){return '<p class="hearts" role="img" aria-label="'+n+' of 3 h
 var tapT;
 function petTap(){var d=PETS[S.buddy].dog;H.speak(d?'汪汪':'喵');cheer('pet');$('#petScene').innerHTML=sceneSvg(S.buddy,'happy');clearTimeout(tapT);tapT=setTimeout(function(){$('#petScene').innerHTML=sceneSvg(S.buddy)},1600)}
 // the vehicle with the pet riding it, on a 400 x 300 board. o.bare leaves out pictures, so the 3D map can paint the car itself
-function carBox(X){var k=Math.min(322/X.cut[0],158/X.cut[1]),W=X.cut[0]*k,H=X.cut[1]*k;return{k:k,x:200-W/2,y:276-H,w:W,h:H}}
+function carBox(X){var k=Math.min(322/X.cut[0],Math.min(182,146+X.cut[1]*.06)/X.cut[1]),W=X.cut[0]*k,H=X.cut[1]*k;return{k:k,x:200-W/2,y:276-H,w:W,h:H}}
 function tag(X,B,t){if(!t)return '';var q=X.pl;if(!q)return r(146,264,120,28,'#23262b',6)+r(149,267,114,22,'#f7f7f2',4)+'<text x="206" y="284" text-anchor="middle" font-size="17" font-weight="800" fill="#1d2a4a">'+safe(t)+'</text>';
  var w=q[2]*B.k,h=q[3]*B.k;return '<g transform="translate('+(B.x+q[0]*B.k)+' '+(B.y+q[1]*B.k)+') rotate('+q[4]+')">'+r(-w/2,-h/2,w,h,'#fdfdf8',1.5)+'<text y="'+h*.32+'" text-anchor="middle" font-size="'+Math.min(h*.86,w*1.55/Math.max(3,String(t).length))+'" font-weight="800" fill="#1d2a4a">'+safe(t)+'</text></g>'}
 function riding(id,w,mood,o){o=o||{};var X=w.ride&&ITEM[w.ride].car,R,s,P;CO=null;
@@ -328,7 +328,7 @@ function drawItems(){var w=wear(S.buddy);
  $('#petSlots').innerHTML=SLOTS.concat([['garage','特別車庫','Special garage']]).map(function(s){return '<button data-s="'+s[0]+'" aria-pressed="'+(s[0]===slot)+'"><span class="zh">'+s[1]+'</span> '+s[2]+'</button>'}).join('');
  document.querySelectorAll('#petSlots button').forEach(function(b){b.onclick=function(){slot=b.dataset.s;drawItems();$('#petSlots [data-s="'+slot+'"]').focus()}});
  $('#petItems').classList.toggle('gar',slot==='garage');
- $('#petItems').innerHTML=(slot==='garage'?[1]:[0]).map(function(g){return (g?'<p class="ghead hint">Every game pays coins: 2 for each XP, plus 100 for your first game each day.</p>':'')+ITEMS.filter(function(i){return g?i.cost:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+(i.car?i.car.card[0]:i.zh)+'</b><i>'+(i.car?i.car.card[1]:i.py)+'</i><span>'+i.en+'</span>'+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('')}).join('')+(slot==='garage'?'<div class="ghead"><button class="btn ghost" id="toBrand">🚗 Learn the car brands</button>'+Cars.credits()+'</div>':'');
+ $('#petItems').innerHTML=(slot==='garage'?[1]:[0]).map(function(g){return (g?'<p class="ghead hint">Every game pays coins: 2 for each XP, plus 100 for your first game each day.</p>':'')+ITEMS.filter(function(i){return g?i.cost:i.slot===slot&&!i.cost}).map(function(i){var ok=open_(i);return '<button class="item'+(ok?'':' lock')+'" data-i="'+i.id+'" aria-pressed="'+(w[i.slot]===i.id)+'">'+thumb(i)+'<b>'+i.zh+'</b><i>'+i.py+'</i><span>'+i.en+'</span>'+(i.car?'<span>'+Cars.land(i.car)+'</span>':'')+(ok?'':'<span>'+need(i)+'</span>')+'</button>'}).join('')}).join('')+(slot==='garage'?'<div class="ghead"><button class="btn ghost" id="toBrand">🚗 Learn the car brands</button>'+'</div>':'');
  if($('#toBrand'))$('#toBrand').onclick=function(){Shell.play('brand')};
  document.querySelectorAll('#petItems .item').forEach(function(b){b.onclick=function(){tap(b.dataset.i)}});
  custom(w)}
@@ -376,6 +376,7 @@ window.Pets={
   // cartoon vehicles bought earlier become the real make and model, and wheels and wings are paid back
   S.own=S.own.filter(function(k){var a=k.split(':'),o=a[1]&&(a[0]==='wh'||a[0]==='sp')&&({wh:{star:100,gold:200,neon:250},sp:{duck:120,big:250}})[a[0]][a[1]];o=o||BACK[k];if(o)S.coins+=o;return !o}).map(function(k){return SWAP[k]?'r-'+SWAP[k]:k}).filter(function(k,i,a){return a.indexOf(k)===i});
   Object.keys(S.wear).forEach(function(k){var w=S.wear[k];if(SWAP[w.ride])w.ride='r-'+SWAP[w.ride];if(BACK[w.ride])delete w.ride;delete w.wh;delete w.sp});
+  Object.keys(S.dream||{}).forEach(function(k){var z=S.dream[k];if(SWAP[z.id])z.id='r-'+SWAP[z.id]});
   if(!S.keep)S.keep=ITEMS.filter(function(i){return S.xp>=i.xp}).map(function(i){return i.id}); // items earned under the earlier, faster rules
   if(!S.pxp){S.pxp={};S.pxp[S.buddy]=S.xp} // progress made before pets existed goes to the first buddy
   css();theme();

@@ -8,7 +8,13 @@ function all(q){return [].slice.call(document.querySelectorAll(q))}
 function T(en,zh){return Lang.zh?zh:en}
 function raw(en,zh){return '<span data-raw>'+T(en,zh)+'</span>'}
 function icon(W,i){return i===4?'💬':i===9?'🏆':W.u.words[0].pic}
-function xy(i){return [150+[0,62,88,62,0,-62,-88,-62,0,62][i],52+i*104]}
+function xy(i){return [150+[0,62,88,62,0,-62,-88,-62,0,62][i],86+i*108]}
+// a chequered flag for the stop the learner is on
+var FLAG='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5v39" stroke="#2b2f38" stroke-width="4" stroke-linecap="round"/><path d="M13 7h30v24H13z" fill="#fff" stroke="#2b2f38" stroke-width="2"/>'+[0,1,2,3].map(function(r){return [0,1,2,3,4].map(function(c){return (r+c)%2?'':'<path d="M'+(13+c*6)+' '+(7+r*6)+'h6v6h-6z" fill="#2b2f38"/>'}).join('')}).join('')+'</svg>';
+// the road: red and white kerbs, white edges, tarmac, then a start line and a finish line
+function road(d,p0,p9,h){function line(p){var s='';for(var r=0;r<2;r++)for(var c=0;c<6;c++)s+='<path d="M'+(p[0]-24+c*8)+' '+(p[1]+r*8)+'h8v8h-8z" fill="'+((r+c)%2?'#fff':'#22252c')+'"/>';return s}
+ function st(k,w,x){return '<path d="'+d+'" fill="none" stroke="'+k+'" stroke-width="'+w+'" '+(x||'')+'/>'}
+ return '<svg viewBox="0 0 300 '+h+'" width="300" height="'+h+'" aria-hidden="true">'+st('#e23b34',62)+st('#fff',62,'stroke-dasharray="15 15"')+st('#fff',52)+st('#454a55',47)+st('#ffffffaa',3,'stroke-dasharray="11 13"')+line([p0[0],14])+line([p9[0],h-30])+'</svg>'}
 
 function overview(P,w){var W=P.week(w),i=w%10,st=w<P.done?'done':w===P.w&&!P.ok?'now':'lock',next=w===P.done&&P.ok;
  var h='<p class="tk">'+raw('Stop '+(i+1)+' of 10 · '+(st==='done'?'✅ Finished':st==='now'?'📍 You are here':'🔒 Coming up'),'第'+(i+1)+'站・'+(st==='done'?'✅ 完成了':st==='now'?'📍 你在這裡':'🔒 還沒到'))+'</p><h3><span aria-hidden="true">'+icon(W,i)+'</span> <span class="zh">'+W.zh+'</span> '+W.en+'</h3>';
@@ -22,11 +28,11 @@ function overview(P,w){var W=P.week(w),i=w%10,st=w<P.done?'done':w===P.w&&!P.ok?
 function trail(){var P=Path.stops(),el=$('#trail');
  if(!P){el.innerHTML='<div class="tcard"><h3>'+raw('Pick your level to start the path','選一個程度，就可以出發')+'</h3><div class="row" id="tLv"></div></div>';levels();return}
  var cur=Math.min(39,P.ok?P.w:P.w),t=term===null?Math.floor(cur/10):term,w=pick===null||Math.floor(pick/10)!==t?(Math.floor(cur/10)===t?cur:t*10):pick,here=P.w<40?P.w:39;
- var pts=[0,1,2,3,4,5,6,7,8,9].map(xy),d='M'+pts[0].join(' ');for(var j=1;j<10;j++)d+='C'+pts[j-1][0]+' '+(pts[j-1][1]+52)+' '+pts[j][0]+' '+(pts[j][1]-52)+' '+pts[j][0]+' '+pts[j][1];
+ var pts=[0,1,2,3,4,5,6,7,8,9].map(xy),d='M'+pts[0][0]+' 0V'+pts[0][1];for(var j=1;j<10;j++)d+='C'+pts[j-1][0]+' '+(pts[j-1][1]+52)+' '+pts[j][0]+' '+(pts[j][1]-52)+' '+pts[j][0]+' '+pts[j][1];d+='V'+(pts[9][1]+72);
  el.innerHTML='<div class="row tlev" id="tLv"></div><div class="tterms" role="group" aria-label="Terms">'+P.terms.map(function(x,k){var ok=P.done>=(k+1)*10;return '<button data-t="'+k+'" aria-pressed="'+(k===t)+'">'+raw('Term '+(k+1),'第'+'一二三四'[k]+'學期')+' '+(ok?'✅':k*10<=cur?'📍':'🔒')+'</button>'}).join('')+'</div>'+
- '<div class="tgrid"><div class="tcard" id="tCard" aria-live="polite">'+overview(P,w)+'</div><div class="tpath" style="height:'+(pts[9][1]+66)+'px"><svg viewBox="0 0 300 '+(pts[9][1]+66)+'" width="300" height="'+(pts[9][1]+66)+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--line)" stroke-width="13" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="var(--surface)" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>'+
+ '<div class="tgrid"><div class="tcard" id="tCard" aria-live="polite">'+overview(P,w)+'</div><div class="tpath" style="height:'+(pts[9][1]+72)+'px">'+road(d,pts[0],pts[9],pts[9][1]+72)+
  pts.map(function(p,i){var n=t*10+i,W=P.week(n),c=n<P.done?'done':n===P.w&&!P.ok?'now':'lock',pr=c==='now'?W.k.reduce(function(a,x){return a+Math.min(1,P.have(W,x[0])/x[1])},0)/3*100:0;
-  return '<button class="stop '+(c==='now'?'cur':c)+'" data-w="'+n+'" aria-pressed="'+(n===w)+'" style="left:'+p[0]+'px;top:'+p[1]+'px;--p:'+pr+'%" aria-label="'+(Lang.zh?'第'+(i+1)+'站：'+W.zh:'Stop '+(i+1)+': '+W.en+(c==='done'?', finished':c==='now'?', you are here':', locked'))+'"><span>'+(c==='lock'?'🔒':icon(W,i))+'</span>'+(c==='done'?'<em>✓</em>':'')+'</button>'+(n===here?'<div class="tpet" style="left:'+(p[0]+(p[0]>150?-104:104))+'px;top:'+p[1]+'px" aria-hidden="true">'+(Pets.rider()||Pets.mini())+'</div>':'')}).join('')+'</div></div>'+
+  return '<button class="stop '+(c==='now'?'cur':c)+'" data-w="'+n+'" aria-pressed="'+(n===w)+'" style="left:'+p[0]+'px;top:'+p[1]+'px;--p:'+pr+'%" aria-label="'+(Lang.zh?'第'+(i+1)+'站：'+W.zh:'Stop '+(i+1)+': '+W.en+(c==='done'?', finished':c==='now'?', you are here':', locked'))+'"><span>'+(c==='lock'?'🔒':c==='done'?'✓':FLAG)+'</span></button>'+(n===here?'<div class="tpet" style="left:'+(p[0]+(p[0]>150?-104:104))+'px;top:'+p[1]+'px" aria-hidden="true">'+(Pets.rider()||Pets.mini())+'</div>':'')}).join('')+'</div></div>'+
  '<div class="row tmore"><button class="btn ghost" id="tTopics">'+raw('📚 All topics','📚 全部主題')+'</button><button class="btn ghost" id="tSent">'+raw('🧩 Build sentences','🧩 做句子')+'</button></div>';
  levels();
  all('#trail [data-t]').forEach(function(b){b.onclick=function(){term=+b.dataset.t;pick=null;trail();$('#trail [data-t="'+term+'"]').focus()}});

@@ -389,3 +389,14 @@ header h1{font-size:clamp(26px,6vw,38px)!important}
 #toast{bottom:auto!important;top:74px;pointer-events:none;z-index:9;transform:translate(-50%,-24px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s}
 #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 @media(min-width:800px){#toast{top:118px}}
+
+.bfrom{margin:6px 0 0!important;font-weight:700}.brand .bcars{grid-template-columns:1fr 1fr;gap:10px}.brand .bcars figure:only-child{grid-column:1/-1}.brand .cpic{max-width:220px;margin:0 auto}.bcars figcaption{text-align:center;font-size:16px}
+
+/* the path is a race track */
+.tpath{background:#8cc97a;border-radius:26px;overflow:hidden}
+.stop{width:62px;height:62px;margin:-31px 0 0 -31px;background:#fff;box-shadow:0 4px 0 #0004;font-size:25px}.stop span{width:52px;height:52px;line-height:1}
+.stop.lock{opacity:1;background:#c9ced6}.stop.lock span{background:#eef0f3;font-size:23px}
+.stop.done{background:var(--green)}.stop.done span{background:var(--green);color:#fff;font-weight:900;font-size:32px}
+.stop.cur{width:84px;height:84px;margin:-42px 0 0 -42px;background:conic-gradient(var(--green) var(--p),var(--gold) 0)}.stop.cur span{width:68px;height:68px;background:#fff}.stop.cur svg{width:46px;height:46px;display:block}
+.stop[aria-pressed=true]{outline-color:#fff;outline-offset:2px}
+.tpet{margin-top:-46px}
