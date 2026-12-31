@@ -43,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 <div style="max-width:960px;margin:0 auto;padding:28px 16px 8px">
 <p style="margin:0 0 6px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--red)">Traditional Mandarin · Prep to Year 6</p>
 <h1 style="margin:0;font-size:clamp(30px,7vw,46px);line-height:1.15">Hibiki and Friends' <span style="display:block;font-size:.7em">Mandarin Quest <span class="zh" style="color:var(--red);white-space:nowrap">中文大冒險</span></span></h1>
-<p style="margin:10px 0 18px;color:var(--muted);max-width:620px">Pick a pet buddy, learn new words, build sentences, have a chat and race your friends. Every bit of XP levels your buddy up and unlocks clothes, bikes and cars. Made for primary students in NSW, VIC and QLD, starting from the very basics.</p>
+<p style="margin:10px 0 18px;color:var(--muted);max-width:620px">Learn to speak everyday Mandarin with a pet buddy: say it, remember it, and say it again. Play games, discover Taiwan and unlock clothes, bikes and cars. Made for primary students in NSW, VIC and QLD, starting from the very basics.</p>
 <div id="petPanel"></div>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px">
 <div id="lvlBadge" title="Level" style="width:58px;height:58px;border-radius:50%;background:var(--gold);color:#2b2118;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;flex:none">1</div>
@@ -446,6 +446,18 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 </div>
 </section>
 
+<section id="speak">
+<div class="wrap">
+<h2 class="h2">Everyday speaking <span class="zh">說說看</span></h2>
+<p class="lead">Short, useful phrases that people really say. Listen, repeat, then say them from memory.</p>
+<div class="cheer"></div>
+<div class="stage" id="speakBox"></div>
+<h3 class="h3">Phrases by situation. Tap one to see and hear them.</h3>
+<div class="pick" id="speakSets"></div>
+<div id="speakList"></div>
+</div>
+</section>
+
 <section id="talks">
 <div class="wrap">
 <h2 class="h2">Dialogues <span class="zh">對話</span></h2>
@@ -453,6 +465,14 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <div class="pick" id="talkPick"></div>
 <div><label class="tog"><input type="checkbox" id="tPy" checked> Show pinyin</label><label class="tog"><input type="checkbox" id="tEn" checked> Show English</label></div>
 <div class="panel" id="talkBox"></div>
+</div>
+</section>
+
+<section id="culture">
+<div class="wrap">
+<h2 class="h2">Discover Taiwan <span class="zh">認識台灣</span></h2>
+<p class="lead">Seasons, traditional festivals and everyday life, with words and phrases to go with them.</p>
+<div id="culBox"></div>
 </div>
 </section>
 
@@ -530,6 +550,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <div class="card">
 <ul>
 <li>Topics follow the everyday themes taught in primary Chinese programs across NSW, VIC and QLD: greetings, numbers, colours, animals, family, food, school and simple sentences. I grouped them into Prep–2, Years 3–4 and Years 5–6 myself, and they aren't matched to specific syllabus outcomes yet.</li>
+<li>Speaking comes first. Each session teaches a few everyday phrases by listening and repeating, asks for them again from memory a moment later, then brings them back after 1, 3, 7, 14 and 30 days. The microphone check is optional and off until someone turns it on. When it is on, the browser may send the sound to Google or Apple to turn it into text. This site doesn't record or keep it. It checks the words, not the finer points of tones.</li>
+<li>Taiwan pages follow the traditional calendar. Lunar festival dates are filled in up to 2030.</li>
 <li>The year plan has 40 weeks in four terms. Each term goes back over the same eight topics in a harder way: pictures, listening, reading, then tones. A learner can finish up to two plan weeks in one calendar week, so they can catch up but not rush through. Daily review brings words back after 1, 3, 7, 14 and 30 days.</li>
 <li>All characters are Traditional (繁體字) with Hanyu Pinyin. Words follow Taiwan usage, such as 無尾熊 for koala and 澳洲 for Australia.</li>
 <li>Sound uses one gentle female Taiwan Mandarin voice where there is one: Google's in Chrome, or the device's own in other browsers. Some devices have no Chinese voice installed.</li>
@@ -537,7 +559,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <li>XP, levels, badges, pets and outfits are saved in this browser only.</li>
 <li>XP goes to whichever pet is chosen at the time, so each pet has its own level. There are 40 learner levels, about one for each school week, and most outfits and rides unlock with them. The gold collar, cape and wings are earned by levelling up a pet. Every item says its Chinese name when tapped.</li>
 </ul>
-<p style="margin:14px 0 0"><button class="btn ghost" id="petAll" aria-pressed="false">Preview every item</button></p>
+<p style="margin:14px 0 0"><button class="btn ghost" id="petAll" aria-pressed="false">Preview every item</button> <button class="btn ghost" id="micBtn" aria-pressed="false" hidden></button></p>
 </div>
 </div>
 </section>
@@ -546,6 +568,8 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
 <script src="learn.js"></script>
 <script src="app.js"></script>
 <script src="path.js"></script>
+<script src="speak.js"></script>
+<script src="culture.js"></script>
 
 <script>
 (function(){
@@ -581,7 +605,7 @@ function pickVoice(){var vs=speechSynthesis.getVoices().filter(function(v){retur
 voice=vs[0]||null}
 function isMale(v){return MALE.test(v.name)&&!SOFT.test(v.name)}
 if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(t){if(!hasTTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'zh-TW';if(voice)u.voice=voice;u.rate=.75;u.pitch=voice&&isMale(voice)?1.4:1.05;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,rate){if(!hasTTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'zh-TW';if(voice)u.voice=voice;u.rate=rate||.75;u.pitch=voice&&isMale(voice)?1.4:1.05;speechSynthesis.speak(u)}catch(e){}}
 
 var TONES={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
 function toneVariants(py){for(var i=0;i<py.length;i++){var ch=py[i].toLowerCase();for(var v in TONES){if(TONES[v].indexOf(ch)>-1){var up=py[i]!==ch;return TONES[v].split('').map(function(m){return py.slice(0,i)+(up?m.toUpperCase():m)+py.slice(i+1)})}}}return [py]}
@@ -656,7 +680,7 @@ function fill(sel){sel.innerHTML=UNITS.map(function(u){return '<option value="'+
 function setBand(b){if(b!=='all'&&!UNITS.some(function(u){return u.band===b}))b='p2';S.band=b;save();
 $$('#bands .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.band===b?'true':'false')});
 UNITS.forEach(function(u){u.el.classList.toggle('off',b!=='all'&&u.band!==b)});
-var first=UNITS.filter(function(u){return b==='all'||u.band===b})[0]||UNITS[0];$('#gameUnit').value=first.id;$('#sheetUnit').value=first.id;startGame();makeSheet();Learn.band(b);if(window.Path)Path.draw()}
+var first=UNITS.filter(function(u){return b==='all'||u.band===b})[0]||UNITS[0];$('#gameUnit').value=first.id;$('#sheetUnit').value=first.id;startGame();makeSheet();Learn.band(b);if(window.Path)Path.draw();if(window.Speak)Speak.band()}
 
 fill($('#gameUnit'));fill($('#sheetUnit'));render();
 $$('#bands .chip').forEach(function(c){c.onclick=function(){setBand(c.dataset.band)}});
@@ -667,7 +691,8 @@ Pets.start({S:S,save:save,speak:speak});
 Learn.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
 setBand(S.band||'p2');
 App.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
-Path.start({S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS});
+var KIT={S:S,save:save,speak:speak,addXP:addXP,correct:correct,shuffle:shuffle,UNITS:UNITS};
+Path.start(KIT);Speak.start(KIT);Culture.start(KIT);
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>

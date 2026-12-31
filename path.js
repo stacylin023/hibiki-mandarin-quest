@@ -13,10 +13,10 @@ function monday(){var t=today();return t-(t+3)%7}
 function units(){return Q.UNITS.filter(function(u){return u.band===S.band})}
 function me(){S.path=S.path||{};var p=S.path[S.band]||(S.path[S.band]={w:0,c:{},m:0,n:0});if(p.m!==monday()){p.m=monday();p.n=0}return p}
 function week(w){var U=units(),t=TERMS[Math.floor(w/10)],i=w%10;
- if(i===4)return{zh:'說說看',en:'Talking week',k:[['sent',2,'Finish 2 sentence sets',function(){Shell.go('learn');$('#sent').scrollIntoView()}],['talk',2,'Finish 2 dialogues',function(){Shell.go('talk')}],['review',10,'Remember 10 words in Daily review',function(){Shell.play('review')}]]};
- if(i===9)return{zh:'大挑戰',en:'Challenge week',k:[['review',20,'Remember 20 words in Daily review',function(){Shell.play('review')}],['game',30,'Get 30 right in the speed challenge or traditional games',function(){Shell.play('speed')}],['sheet',1,'Finish a worksheet',function(){Shell.go('sheets')}]]};
+ if(i===4)return{zh:'說說看',en:'Talking week',k:[['speak',25,'Say 25 phrases in Everyday speaking',function(){Shell.go('talk')}],['talk',2,'Finish 2 dialogues',function(){Shell.go('talk');$('#talks').scrollIntoView();window.scrollBy(0,-120)}],['sent',1,'Finish a sentence set',function(){Shell.go('learn');$('#sent').scrollIntoView();window.scrollBy(0,-120)}]]};
+ if(i===9)return{zh:'大挑戰',en:'Challenge week',k:[['review',20,'Remember 20 words in Daily review',function(){Shell.play('review')}],['speak',20,'Say 20 phrases in Everyday speaking',function(){Shell.go('talk')}],['stamp',1,'Earn a Taiwan passport stamp',function(){Shell.go('taiwan')}]]};
  var u=U[(i>4?i-1:i)%U.length],first=w<10;
- return{zh:u.zh,en:u.en,u:u,mode:t[0],k:[first?['cards',u.words.length,'See all '+u.words.length+' flashcards',function(){Shell.play('cards',u.id)}]:['review',10,'Remember 10 words in Daily review',function(){Shell.play('review')}],['mode',15,'Get 15 right in '+t[1],function(){Shell.play(t[0],u.id)}],['game',10,'Get 10 right in the speed challenge or traditional games',function(){Shell.play('speed')}]]}}
+ return{zh:u.zh,en:u.en,u:u,mode:t[0],k:[['speak',15,'Say 15 phrases in Everyday speaking',function(){Shell.go('talk')}],first?['cards',u.words.length,'See all '+u.words.length+' flashcards',function(){Shell.play('cards',u.id)}]:['review',10,'Remember 10 words in Daily review',function(){Shell.play('review')}],['mode',10,'Get 10 right in '+t[1],function(){Shell.play(t[0],u.id)}]]}}
 function have(W,p,k){return k==='cards'?W.u.words.filter(function(w){return S.seen[W.u.id+':'+w.zh]}).length:p.c[k]||0}
 function add(k){if(S.band==='all'||!units().length)return;var p=me();if(p.w>=40)return;p.c[k]=(p.c[k]||0)+1;setTimeout(check,0)}
 function check(){if(!Q||S.band==='all'||!units().length)return draw();var p=me();if(p.w<40&&!p.ok){var W=week(p.w);if(W.k.every(function(x){return have(W,p,x[0])>=x[1]})){p.ok=1;p.n++;Q.save();setTimeout(function(){Q.addXP(50,'plan week '+(p.w+1)+' finished');Pets.cheer('yes')},1500)}}
@@ -36,7 +36,7 @@ function draw(){var el=$('#plan');if(!el)return;
 function review_(){var b=$('#goReview');if(b){var n=due().length;b.innerHTML='🔁 Daily review'+(n?' · '+n+(n===1?' word':' words')+' ready':'')}}
 
 /* ---------- daily review ---------- */
-function words(){var o=[];Q.UNITS.forEach(function(u){u.words.forEach(function(w){o.push({zh:w.zh,py:w.py,en:w.en,pic:w.pic,u:u.id,b:u.band,k:u.id+':'+w.zh})})});return o}
+function words(){var o=[];Q.UNITS.forEach(function(u){u.words.forEach(function(w){o.push({zh:w.zh,py:w.py,en:w.en,pic:w.pic,u:u.id,b:u.band,k:u.id+':'+w.zh})})});return window.Culture?o.concat(Culture.words()):o}
 function due(){var t=today();S.srs=S.srs||{};return words().filter(function(w){var r=S.srs[w.k];return r?r[1]<=t:S.seen[w.k]})}
 function deck(){var d=Q.shuffle(due()).sort(function(a,b){return (S.srs[a.k]||[0])[0]-(S.srs[b.k]||[0])[0]}).slice(0,10);if(d.length>=10)return d;
  // top up with new words from this week's topic, then this year's other topics
@@ -65,8 +65,8 @@ function review(){var run=Shell.stop(),d=Q.shuffle(deck()),n=0,first=0,st=$('#sp
 window.Path={
  start:function(q){Q=q;S=q.S;var x=$('#goal');x.insertAdjacentHTML('beforebegin','<div class="goal plan" id="plan"></div>');$('#goPlay').insertAdjacentHTML('beforebegin','<button class="btn ghost go" id="goReview"></button>');$('#goReview').onclick=function(){Shell.play('review')};
   window.addEventListener('hashchange',function(){draw()});check()},
- right:function(u,kind){if(!Q)return;if(kind==='review')return add('review');if(!kind)return add('game');var p=S.band!=='all'&&units().length?me():null;if(p&&p.w<40){var W=week(p.w);if(W.u&&W.u.id===u&&W.mode===kind)add('mode')}},
- did:function(why){if(!Q)return;var k={sentences:'sent',dialogue:'talk',worksheet:'sheet'}[why];if(k)add(k);if(why==='new word')setTimeout(check,0)},
+ right:function(u,kind){if(!Q)return;if(kind==='review'||kind==='speak')return add(kind);if(!kind)return add('game');var p=S.band!=='all'&&units().length?me():null;if(p&&p.w<40){var W=week(p.w);if(W.u&&W.u.id===u&&W.mode===kind)add('mode')}},
+ did:function(why){if(!Q)return;var k={sentences:'sent',dialogue:'talk',worksheet:'sheet',stamp:'stamp'}[why];if(k)add(k);if(why==='new word')setTimeout(check,0)},
  draw:function(){if(Q)check()},review:review
 };
 })();

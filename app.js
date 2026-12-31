@@ -1,7 +1,7 @@
 /* App shell: top bar, tabs, game lobby, sound effects, weekly certificates and the 60-second speed challenge. */
 (function(){
-var VIEWS={home:['header'],learn:['#units','#sent'],talk:['#talks'],play:['#lobby','#gbar','#speed','#play','#fest'],sheets:['#sheets','#about']};
-var TABS=[['home','🏠','Home'],['learn','📖','Learn'],['talk','💬','Talk'],['play','🎮','Play'],['sheets','📝','Sheets']];
+var VIEWS={home:['header'],learn:['#units','#sent'],talk:['#speak','#talks'],taiwan:['#culture'],play:['#lobby','#gbar','#speed','#play','#fest'],sheets:['#sheets','#about']};
+var TABS=[['home','🏠','Home'],['learn','📖','Learn'],['talk','🗣️','Speak'],['taiwan','🏮','Taiwan'],['play','🎮','Play'],['sheets','📝','Sheets']];
 // id, section, emoji, English, Chinese, tile colour (all dark enough for white text)
 var GAMES=[
  ['speed','#speed','⚡','Speed challenge','極速挑戰','#c2322b'],
